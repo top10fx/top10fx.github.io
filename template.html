@@ -9,6 +9,7 @@
   <meta name="keywords" content="top 10 currencies to buy today, top currencies to sell, forex momentum screener, top 10 crypto to buy, GBP exchange rate momentum, RSI currency screener" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="{{SITE_URL}}/" />
+  <link rel="manifest" href="manifest.json" /><link rel="alternate" type="application/rss+xml" title="Top 10 FX &amp; Crypto Hourly Feed" href="{{SITE_URL}}/feed.xml" />
 
   <!-- OpenGraph / Social Cards -->
   <meta property="og:type" content="website" />
@@ -294,7 +295,7 @@
           <button type="button" class="tab-btn" id="base-gbp">£ GBP</button>
         </div>
         <a href="platforms.html" class="btn" style="text-decoration:none;">⭐ Top 10 Sites</a><a href="guide.html" class="btn" style="text-decoration:none;">📘 Trading Guide</a><a href="resources.html" class="btn" style="text-decoration:none;">🛠️ Free Tools</a><a href="top10-fx-crypto.csv" download class="btn" style="text-decoration:none;">📥 CSV</a>
-        <input type="text" id="searchInput" class="search-box" placeholder="Search symbol or name..." />
+        <input type="text" id="searchInput" class="search-box" aria-label="Search currency or cryptocurrency symbol or name" placeholder="Search symbol or name..." />
         <a href="https://paypal.me/dungavhai" target="_blank" rel="noopener noreferrer" class="btn" style="text-decoration:none;border-color:#f59e0b;color:#d97706;">☕ Support</a>
         <button type="button" class="btn" id="themeBtn">🌙 Dark</button>
       </div>
@@ -346,13 +347,13 @@
         <div class="calc-box">
           <h4>💱 Instant FX &amp; Crypto Converter</h4>
           <div class="calc-row">
-            <input type="number" id="conv-amount" class="calc-input" value="1000" min="0" step="any" />
-            <select id="conv-from" class="calc-select">
+            <input type="number" id="conv-amount" class="calc-input" aria-label="Amount to convert" value="1000" min="0" step="any" />
+            <select id="conv-from" class="calc-select" aria-label="Source currency">
               <option value="GBP">GBP (£)</option>
               <option value="USD" selected>USD ($)</option>
               <option value="EUR">EUR (€)</option>
             </select>
-            <select id="conv-to" class="calc-select">
+            <select id="conv-to" class="calc-select" aria-label="Target currency">
               <option value="GBP" selected>GBP (£)</option>
               <option value="USD">USD ($)</option>
               <option value="EUR">EUR (€)</option>
@@ -721,6 +722,12 @@
     if (byId("themeBtn")) byId("themeBtn").addEventListener("click", toggleTheme);
     if (byId("searchInput")) byId("searchInput").addEventListener("input", renderAll);
 
+        var fromEl = byId("conv-from"), toEl = byId("conv-to");
+    if (fromEl && toEl && fromEl.options.length <= 3) {
+      var codes = Object.keys(FX_NAMES);
+      fromEl.innerHTML = codes.map(function(c) { return '<option value="' + c + '"' + (c === "USD" ? " selected" : "") + '>' + c + ' — ' + FX_NAMES[c] + '</option>'; }).join("");
+      toEl.innerHTML = codes.map(function(c) { return '<option value="' + c + '"' + (c === "GBP" ? " selected" : "") + '>' + c + ' — ' + FX_NAMES[c] + '</option>'; }).join("");
+    }
     ["conv-amount", "conv-from", "conv-to", "risk-balance", "risk-pct", "risk-stop"].forEach(function(id) {
       if (byId(id)) byId(id).addEventListener("input", updateCalculators);
     });
@@ -741,6 +748,7 @@
 </script>
 </body>
 </html>
+
 
 
 

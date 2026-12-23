@@ -1,0 +1,9 @@
+﻿{
+  "name": "Top 10 Currencies & Crypto Screener",
+  "short_name": "Top10FX",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "description": "Hourly automated Top 10 Fiat FX (USD & GBP) & Crypto momentum, RSI, and macro screener."
+}

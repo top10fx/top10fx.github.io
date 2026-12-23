@@ -1182,6 +1182,56 @@ def generate_top_platforms_directory(payload):
         sm = sm.replace("</urlset>", entry)
         with open("sitemap.xml", "w", encoding="utf-8") as smf:
             smf.write(sm)
+
+def finalize_clean_sitemap_and_subpages(payload):
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    import glob
+
+    # 1. Add automatic Dark Mode sync + Legal footer link to all standalone subpages
+    dark_sync_snippet = '<script>try{if(localStorage.getItem("fx_theme")==="dark"){document.body.style.background="#0f172a";document.body.style.color="#f8fafc";}}catch(e){}</script>'
+    legal_link_html = f'<p style="margin-top:6px;"><a href="{SITE_URL}/legal.html" style="color:#2563eb;text-decoration:none;font-weight:600;">Legal, Privacy Policy (GDPR) &amp; Regulatory Disclosures</a> &bull; <a href="{SITE_URL}/platforms.html" style="color:#64748b;text-decoration:none;">Top 10 Sites &amp; Banks</a> &bull; <a href="{SITE_URL}/guide.html" style="color:#64748b;text-decoration:none;">Trading Guide</a></p>'
+
+    html_files = sorted(glob.glob("*.html"))
+    urls = [
+        (f"{SITE_URL}/", "hourly", "1.0"),
+        (f"{SITE_URL}/platforms.html", "daily", "0.9"),
+        (f"{SITE_URL}/guide.html", "weekly", "0.85"),
+        (f"{SITE_URL}/resources.html", "daily", "0.85"),
+        (f"{SITE_URL}/legal.html", "monthly", "0.6"),
+        (f"{SITE_URL}/llms.txt", "hourly", "0.8"),
+        (f"{SITE_URL}/feed.xml", "hourly", "0.75")
+    ]
+
+    core_set = {"index.html", "template.html", "widget.html", "platforms.html", "guide.html", "resources.html", "legal.html"}
+    for hf in html_files:
+        if hf in core_set or hf.startswith("google"):
+            continue
+        urls.append((f"{SITE_URL}/{hf}", "hourly", "0.8"))
+
+    for hf in html_files:
+        if hf in {"index.html", "template.html", "widget.html"} or hf.startswith("google"):
+            continue
+        with open(hf, "r", encoding="utf-8") as f:
+            c = f.read()
+        if "fx_theme" not in c:
+            c = c.replace("</body>", f"  {dark_sync_snippet}\n</body>")
+        if "legal.html" not in c and "</footer>" in c:
+            c = c.replace("</footer>", f"  {legal_link_html}\n    </footer>")
+        with open(hf, "w", encoding="utf-8") as f:
+            f.write(c)
+
+    # 2. Write a 100% deduplicated, valid sitemap.xml
+    url_blocks = "\n".join([
+        f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{now_iso}</lastmod>\n    <changefreq>{freq}</changefreq>\n    <priority>{prio}</priority>\n  </url>"
+        for loc, freq, prio in urls
+    ])
+    sitemap_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://sitemaps.org">
+{url_blocks}
+</urlset>"""
+    with open("sitemap.xml", "w", encoding="utf-8") as smf:
+        smf.write(sitemap_xml)
+
 def main():
     macro_data = get_macro_and_sentiment()
     fx_date, usd_to_gbp, fx_data = get_fx_rankings()
@@ -1206,10 +1256,12 @@ def main():
     generate_educational_guide_page(payload)
     generate_legal_compliance_page(payload)
     generate_top_platforms_directory(payload)
+    finalize_clean_sitemap_and_subpages(payload)
     print(f"Generated full Macro + FX + Crypto + SEO suite ({payload['updated_utc']})")
 
 if __name__ == "__main__":
     main()
+
 
 
 
