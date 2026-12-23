@@ -232,6 +232,15 @@
     .partner-cta { display: inline-block; text-align: center; padding: 8px 14px; border-radius: 9px; background: var(--accent); color: #ffffff; text-decoration: none; font-size: 0.84rem; font-weight: 700; transition: opacity 0.15s; }
     .partner-cta:hover { opacity: 0.9; }
     .risk-note { font-size: 0.72rem; color: var(--muted); line-height: 1.45; border-top: 1px solid var(--border); padding-top: 8px; }
+      /* Educational Timeframe Examples Section */
+    .tf-section { margin-top: 24px; }
+    .tf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-bottom: 24px; }
+    .tf-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; }
+    .tf-badge { display: inline-block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 9px; border-radius: 999px; background: rgba(37,99,235,0.1); color: var(--accent); margin-bottom: 10px; width: fit-content; }
+    .tf-card h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 8px; }
+    .tf-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 10px; }
+    .tf-example { background: var(--card-header); border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 12px; font-size: 0.82rem; color: var(--text); line-height: 1.55; }
+    .tf-note { font-size: 0.74rem; color: var(--muted); margin-top: -12px; margin-bottom: 22px; }
   </style>
 </head>
 <body>
@@ -308,6 +317,47 @@
       <h3>How Today's Top 10 Buy & Sell Currency Rankings Are Calculated</h3>
       <p>{{SSR_SUMMARY_TEXT}}</p>
     </section>
+        <section class="tf-section" aria-label="Educational Timeframe Examples">
+      <h2 class="section-title">How to Apply These Signals: 1-Day, 1-Month & 1-Year Examples</h2>
+      <p class="section-sub">Practical, illustrative ways traders, investors, and businesses use momentum scores, RSI, and macro yields across different horizons.</p>
+
+      <div class="tf-grid">
+        <div class="tf-card">
+          <div>
+            <span class="tf-badge">1-Day Horizon • Short-Term Momentum</span>
+            <h3>Capturing Intraday & Daily Trend Continuation</h3>
+            <p>Short-term traders scan the <strong>Top 3 Buy</strong> or <strong>Top 3 Sell</strong> rows for strong 24-hour momentum where the <strong>14-period RSI</strong> has not yet hit extreme levels (&ge;75 or &le;25).</p>
+          </div>
+          <div class="tf-example">
+            <strong>Illustrative Example:</strong> Suppose <strong>NOK/USD</strong> ranks #1 Buy with a <strong>+0.85%</strong> 24h gain and an RSI of <strong>58</strong> (healthy upward room). A trader enters a trend-following position with a strict stop-loss below the prior day's low, aiming to capture a 0.5%–1.0% continuation move during the London/New York session.
+          </div>
+        </div>
+
+        <div class="tf-card">
+          <div>
+            <span class="tf-badge">1-Month Horizon • Swing & Business FX</span>
+            <h3>Multi-Week Swings & Corporate Invoice Timing</h3>
+            <p>Swing traders and international businesses look for pairs holding consistently above or below their <strong>5-to-7 day trend</strong> across multiple days rather than single-day spikes.</p>
+          </div>
+          <div class="tf-example">
+            <strong>Illustrative Example:</strong> A UK importer owes a <strong>$25,000</strong> supplier invoice due within 30 days. By checking the <strong>£ GBP</strong> tab and waiting until GBP ranks in the Top Buy list (up <strong>+1.8%</strong> over two weeks), converting £20,000 at the stronger rate saves roughly <strong>£350+</strong> compared to converting during a bearish dip.
+          </div>
+        </div>
+
+        <div class="tf-card">
+          <div>
+            <span class="tf-badge">1-Year Horizon • Macro & Sentiment</span>
+            <h3>Interest Rate Trends & Contrarian Accumulation</h3>
+            <p>Long-term investors pair the <strong>US 10-Year Treasury / Fed Rate</strong> bar with the <strong>Fear &amp; Greed Index</strong> to align with multi-quarter capital flows and avoid emotional entries.</p>
+          </div>
+          <div class="tf-example">
+            <strong>Illustrative Example:</strong> When central bank yields stay elevated (supporting higher-yielding currencies) or when crypto sentiment drops into <strong>Extreme Fear (&le;20/100)</strong>, long-term investors use dollar-cost averaging (DCA) into top-ranked assets showing early 7-day trend reversals rather than buying during Extreme Greed peaks.
+          </div>
+        </div>
+      </div>
+      <p class="tf-note">*Note: All scenarios and figures above are hypothetical educational examples showing how technical indicators work. Trading FX and cryptocurrencies carries significant risk of loss and past momentum does not guarantee future returns.</p>
+    </section>
+
     <section class="info-section" aria-label="How Traders and Businesses Use This Screener">
       <h2 class="section-title">Built for Global Currency Traders, Businesses & Analysts</h2>
       <p class="section-sub">Whether you manage international treasury payments or scan daily forex and crypto setups, our hourly momentum rankings turn raw exchange rate data into clear market insights.</p>
@@ -576,4 +626,5 @@
 </script>
 </body>
 </html>
+
 
