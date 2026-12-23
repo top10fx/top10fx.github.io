@@ -1,0 +1,102 @@
+﻿[
+  {
+    "name": "IG Markets",
+    "category": "Multi-Asset & FX Trading",
+    "regulators": "FCA (UK), BaFin, ASIC, CFTC/NFA",
+    "best_for": "UK & Global Traders Seeking Deep Liquidity",
+    "scores": { "regulation": 5.0, "fees": 4.5, "tools": 4.9, "breadth": 4.9, "trust": 4.6 },
+    "summary": "FTSE 250-listed broker founded in 1974 offering 80+ FX pairs, ProRealTime/MT4/TradingView integration, and strong FCA oversight.",
+    "url": "https://ig.com",
+    "warning": "CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage. 68% of retail investor accounts lose money when trading CFDs with this provider."
+  },
+  {
+    "name": "Wise (Business & Personal)",
+    "category": "Cross-Border FX Transfers",
+    "regulators": "FCA (UK), FinCEN (US), NBRB (EU)",
+    "best_for": "Businesses & Individuals Converting GBP/USD/EUR",
+    "scores": { "regulation": 4.9, "fees": 5.0, "tools": 4.6, "breadth": 4.7, "trust": 4.8 },
+    "summary": "Uses the real mid-market exchange rate with transparent upfront fees and local GBP, USD, and EUR receiving accounts in 40+ currencies.",
+    "url": "https://wise.com",
+    "warning": "International currency transfer & multi-currency account service (not a leveraged trading broker)."
+  },
+  {
+    "name": "OANDA",
+    "category": "Spot FX & API Trading",
+    "regulators": "FCA (UK), CFTC/NFA (US), ASIC, MAS",
+    "best_for": "Algorithmic & REST API Currency Traders",
+    "scores": { "regulation": 5.0, "fees": 4.4, "tools": 4.8, "breadth": 4.6, "trust": 4.5 },
+    "summary": "Renowned for institutional-grade historical FX data, flexible micro-unit position sizing, and well-documented REST APIs.",
+    "url": "https://oanda.com",
+    "warning": "CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage. 74.5% of retail investor accounts lose money when trading CFDs with this provider."
+  },
+  {
+    "name": "Pepperstone",
+    "category": "ECN-Style FX & MetaTrader/cTrader",
+    "regulators": "FCA (UK), ASIC, CySEC, BaFin, DFSA",
+    "best_for": "Active Momentum & Scalping Traders",
+    "scores": { "regulation": 4.8, "fees": 4.8, "tools": 4.8, "breadth": 4.5, "trust": 4.6 },
+    "summary": "Fast execution speeds with Razor raw-spread accounts across TradingView, cTrader, MT4, and MT5.",
+    "url": "https://pepperstone.com",
+    "warning": "CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage. 75.3% of retail investor accounts lose money when trading CFDs with this provider."
+  },
+  {
+    "name": "Interactive Brokers (IBKR)",
+    "category": "Institutional Interbank FX",
+    "regulators": "FCA (UK), SEC/CFTC (US), CBI (EU)",
+    "best_for": "Large Accounts & Direct Interbank Quotes",
+    "scores": { "regulation": 5.0, "fees": 4.9, "tools": 4.7, "breadth": 4.8, "trust": 4.4 },
+    "summary": "Direct interbank FX quotes with minimal commission markups, global multi-currency balances, and professional Trader Workstation tools.",
+    "url": "https://interactivebrokers.co.uk",
+    "warning": "Leveraged FX and margin trading involve substantial risk of loss and are not suitable for all investors."
+  },
+  {
+    "name": "CMC Markets",
+    "category": "FX & Index Charting",
+    "regulators": "FCA (UK), BaFin, ASIC, MAS",
+    "best_for": "Technical Charting & 300+ FX Pairs",
+    "scores": { "regulation": 4.9, "fees": 4.5, "tools": 4.8, "breadth": 4.9, "trust": 4.4 },
+    "summary": "UK-headquartered broker offering over 300 major, minor, and exotic currency pairs with Next Generation pattern-recognition charts.",
+    "url": "https://cmcmarkets.com",
+    "warning": "CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage. 69% of retail investor accounts lose money when trading CFDs with this provider."
+  },
+  {
+    "name": "Saxo Markets",
+    "category": "Multi-Currency & FX Options",
+    "regulators": "FCA (UK), FSA (Denmark), FINMA, MAS",
+    "best_for": "FX Options, Forwards & Portfolio Hedging",
+    "scores": { "regulation": 4.9, "fees": 4.3, "tools": 4.8, "breadth": 4.8, "trust": 4.4 },
+    "summary": "Provides spot FX, FX forwards, and vanilla FX options suitable for sophisticated traders and corporate treasury hedging.",
+    "url": "https://home.saxo",
+    "warning": "CFDs and FX derivatives are complex instruments and come with a high risk of losing money rapidly due to leverage."
+  },
+  {
+    "name": "Kraken",
+    "category": "Spot Crypto & Fiat On-Ramp",
+    "regulators": "FCA Registered (UK), FinCEN (US), CBI (EU)",
+    "best_for": "GBP/USD/EUR Spot Crypto Liquidity",
+    "scores": { "regulation": 4.6, "fees": 4.5, "tools": 4.6, "breadth": 4.7, "trust": 4.4 },
+    "summary": "Long-standing digital asset exchange supporting direct GBP Faster Payments, USD, and EUR spot pairs with Kraken Pro order books.",
+    "url": "https://kraken.com",
+    "warning": "Don't invest unless you're prepared to lose all the money you invest. Cryptoassets are high-risk and largely unregulated."
+  },
+  {
+    "name": "OFX",
+    "category": "Corporate & High-Value FX Transfers",
+    "regulators": "FCA (UK), ASIC, FinCEN (US), FINTRAC",
+    "best_for": "Importers/Exporters & Forward Contracts",
+    "scores": { "regulation": 4.7, "fees": 4.4, "tools": 4.2, "breadth": 4.4, "trust": 4.5 },
+    "summary": "Specialises in large international business transfers, forward exchange contracts, and dedicated currency specialists.",
+    "url": "https://ofx.com",
+    "warning": "Foreign exchange transfer service. Exchange rates fluctuate."
+  },
+  {
+    "name": "City Index",
+    "category": "UK FX & Spread Betting",
+    "regulators": "FCA (UK), ASIC, MAS",
+    "best_for": "UK Traders Using TradingView & Performance Analytics",
+    "scores": { "regulation": 4.8, "fees": 4.3, "tools": 4.5, "breadth": 4.4, "trust": 4.3 },
+    "summary": "Established UK provider offering 80+ FX pairs, TradingView integration, and built-in PlayMaker trade behavior analytics.",
+    "url": "https://cityindex.com",
+    "warning": "CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage. 69% of retail investor accounts lose money when trading CFDs with this provider."
+  }
+]

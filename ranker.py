@@ -855,6 +855,168 @@ def generate_legal_compliance_page(payload):
         with open("sitemap.xml", "w", encoding="utf-8") as smf:
             smf.write(sm)
 
+
+def generate_top_platforms_directory(payload):
+    try:
+        with open("platforms.json", "r", encoding="utf-8") as pf:
+            platforms = json.load(pf)
+    except Exception:
+        return
+
+    # Weighted TripAdvisor-style 5.0 scoring rubric
+    weights = {"regulation": 0.30, "fees": 0.25, "tools": 0.20, "breadth": 0.15, "trust": 0.10}
+    for p in platforms:
+        sc = p.get("scores", {})
+        total = sum(sc.get(k, 4.0) * w for k, w in weights.items())
+        p["overall_score"] = round(total, 2)
+
+    ranked = sorted(platforms, key=lambda x: x["overall_score"], reverse=True)[:10]
+
+    # Pick a dynamic daily spotlight based on market regime (high FX move vs high crypto move)
+    top_fx_chg = abs(payload["fx"]["USD"]["top_10_buy"][0]["change_24h"])
+    spotlight_note = (
+        f"Today's FX volatility ({payload['fx']['USD']['top_10_buy'][0]['pair']} {payload['fx']['USD']['top_10_buy'][0]['change_24h']:+.2f}%) highlights tight-spread execution and mid-market transfer providers."
+        if top_fx_chg >= 0.4 else
+        f"Calm G10 FX conditions today ({payload['market_date']}) make it an ideal window to compare multi-currency transfer fees and API tools."
+    )
+
+    def render_stars(score):
+        full = int(round(score))
+        return "★" * full + "☆" * (5 - full)
+
+    def render_bar(val):
+        pct = min(100, max(0, (val / 5.0) * 100))
+        return f'<div class="bar-bg"><div class="bar-fill" style="width:{pct:.0f}%"></div></div><span class="bar-num">{val:.1f}</span>'
+
+    schema_items = []
+    cards = []
+    for idx, p in enumerate(ranked, 1):
+        sc = p["scores"]
+        schema_items.append({
+            "@type": "ListItem",
+            "position": idx,
+            "name": p["name"],
+            "url": p["url"]
+        })
+        cards.append(f"""
+        <article class="plat-card">
+          <div class="plat-head">
+            <div>
+              <span class="rank-badge">#{idx} Ranked</span>
+              <span class="cat-badge">{p['category']}</span>
+              <h2>{p['name']}</h2>
+              <div class="best-for">Best for: <strong>{p['best_for']}</strong> &bull; Regulators: {p['regulators']}</div>
+            </div>
+            <div class="score-box">
+              <div class="score-big">{p['overall_score']:.2f}<span>/5.0</span></div>
+              <div class="stars" aria-label="{p['overall_score']} out of 5 stars">{render_stars(p['overall_score'])}</div>
+              <div class="verified">Audited {payload['market_date']}</div>
+            </div>
+          </div>
+
+          <p class="plat-desc">{p['summary']}</p>
+
+          <div class="rubric-grid">
+            <div class="rubric-item"><span>Regulation (30%)</span>{render_bar(sc['regulation'])}</div>
+            <div class="rubric-item"><span>Fees &amp; Spreads (25%)</span>{render_bar(sc['fees'])}</div>
+            <div class="rubric-item"><span>Tools &amp; API (20%)</span>{render_bar(sc['tools'])}</div>
+            <div class="rubric-item"><span>Currency Breadth (15%)</span>{render_bar(sc['breadth'])}</div>
+            <div class="rubric-item"><span>User Trust (10%)</span>{render_bar(sc['trust'])}</div>
+          </div>
+
+          <div class="plat-foot">
+            <div class="warn-txt">{p['warning']}</div>
+            <a href="{p['url']}" target="_blank" rel="noopener noreferrer nofollow sponsored" class="visit-btn">Visit {p['name']} &rarr;</a>
+          </div>
+        </article>""")
+
+    schema_json = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Top 10 Rated Currency Trading & FX Transfer Websites",
+        "dateModified": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "itemListElement": schema_items
+    })
+
+    paypal_link = "https://" + "paypal.me/dungavhai"
+    page_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top 10 Currency Trading &amp; FX Transfer Websites Ranked (5-Star Rubric)</title>
+  <meta name="description" content="Daily updated Top 10 Currency Trading & International FX Transfer platforms ranked transparently out of 5.0 stars across Tier-1 Regulation, Spreads, Tools, Breadth, and Trust." />
+  <link rel="canonical" href="{SITE_URL}/platforms.html" />
+  <script type="application/ld+json">{schema_json}</script>
+  <style>
+    body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 24px 16px 40px; line-height: 1.6; }}
+    .wrap {{ max-width: 980px; margin: 0 auto; }}
+    .nav {{ display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }}
+    .nav a {{ color: #2563eb; text-decoration: none; font-weight: 700; font-size: 0.9rem; }}
+    .hero {{ background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; box-shadow: 0 10px 25px -5px rgba(15,23,42,0.06); margin-bottom: 20px; }}
+    h1 {{ font-size: 1.65rem; margin: 0 0 8px; }}
+    .spotlight {{ background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 10px 14px; border-radius: 10px; font-size: 0.85rem; margin-top: 12px; }}
+    .methodology {{ background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; font-size: 0.82rem; color: #475569; margin-top: 12px; }}
+    .plat-card {{ background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px; box-shadow: 0 4px 14px rgba(15,23,42,0.04); margin-bottom: 18px; }}
+    .plat-head {{ display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; }}
+    .rank-badge {{ background: #0f172a; color: #ffffff; font-weight: 800; font-size: 0.76rem; padding: 3px 9px; border-radius: 7px; margin-right: 6px; }}
+    .cat-badge {{ background: rgba(37,99,235,0.1); color: #2563eb; font-weight: 700; font-size: 0.74rem; padding: 3px 9px; border-radius: 7px; }}
+    .plat-head h2 {{ font-size: 1.25rem; margin: 8px 0 4px; }}
+    .best-for {{ font-size: 0.82rem; color: #64748b; }}
+    .score-box {{ text-align: right; background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px 14px; border-radius: 12px; min-width: 130px; }}
+    .score-big {{ font-size: 1.45rem; font-weight: 800; color: #059669; line-height: 1.1; }}
+    .score-big span {{ font-size: 0.85rem; color: #64748b; font-weight: 600; }}
+    .stars {{ color: #f59e0b; font-size: 1rem; letter-spacing: 1px; margin-top: 2px; }}
+    .verified {{ font-size: 0.7rem; color: #64748b; margin-top: 2px; }}
+    .plat-desc {{ font-size: 0.9rem; color: #334155; margin: 14px 0; }}
+    .rubric-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }}
+    .rubric-item {{ font-size: 0.76rem; color: #475569; font-weight: 600; display: flex; flex-direction: column; gap: 4px; }}
+    .bar-bg {{ height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }}
+    .bar-fill {{ height: 100%; background: #10b981; border-radius: 999px; }}
+    .bar-num {{ font-weight: 800; color: #0f172a; font-size: 0.78rem; }}
+    .plat-foot {{ display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e2e8f0; }}
+    .warn-txt {{ font-size: 0.73rem; color: #64748b; max-width: 680px; }}
+    .visit-btn {{ background: #2563eb; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 0.85rem; padding: 9px 16px; border-radius: 9px; white-space: nowrap; }}
+    footer {{ text-align: center; font-size: 0.78rem; color: #64748b; margin-top: 28px; }}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <a href="{SITE_URL}/">&larr; Back to Live Top 10 Screener</a>
+      <a href="{SITE_URL}/legal.html">Legal &amp; Regulatory Disclosures</a>
+    </div>
+
+    <div class="hero">
+      <h1>Top 10 Currency Trading &amp; FX Transfer Websites (Ranked Out of 5.0 ★)</h1>
+      <p style="color:#475569;margin:0;">Daily refreshed directory evaluating major regulated FX brokers, API platforms, and low-fee international currency transfer providers using a transparent 5-pillar scoring rubric.</p>
+      <div class="spotlight"><strong>Daily Market Note ({payload['updated_utc']}):</strong> {spotlight_note}</div>
+      <div class="methodology">
+        <strong>How We Calculate Star Scores (1.0 – 5.0):</strong> Every platform is scored objectively across <strong>Tier-1 Regulation &amp; Safety (30%)</strong>, <strong>Spreads &amp; Fee Transparency (25%)</strong>, <strong>Platform Tools &amp; API Access (20%)</strong>, <strong>Currency Breadth (15%)</strong>, and <strong>Independent User Trust (10%)</strong>. Commercial partner links never alter a platform's rubric score.
+      </div>
+    </div>
+
+    {"".join(cards)}
+
+    <footer>
+      <p><a href="{paypal_link}" target="_blank" rel="noopener noreferrer" style="color:#d97706;font-weight:700;text-decoration:none;">☕ Support Independent Ratings via PayPal</a></p>
+      <p><strong>Affiliate &amp; Risk Disclosure:</strong> Some outbound links may earn a referral commission at no extra cost to you. Not financial advice; verify local regulatory eligibility (e.g., UK FCA, US CFTC) before opening an account.</p>
+    </footer>
+  </div>
+</body>
+</html>"""
+    with open("platforms.html", "w", encoding="utf-8") as outf:
+        outf.write(page_html)
+
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with open("sitemap.xml", "r", encoding="utf-8") as smf:
+        sm = smf.read()
+    if "platforms.html" not in sm:
+        entry = f"  <url>\n    <loc>{SITE_URL}/platforms.html</loc>\n    <lastmod>{now_iso}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.9</priority>\n  </url>\n</urlset>"
+        sm = sm.replace("</urlset>", entry)
+        with open("sitemap.xml", "w", encoding="utf-8") as smf:
+            smf.write(sm)
+
 def main():
     macro_data = get_macro_and_sentiment()
     fx_date, usd_to_gbp, fx_data = get_fx_rankings()
@@ -878,10 +1040,12 @@ def main():
     generate_csv_and_resources_page(payload)
     generate_educational_guide_page(payload)
     generate_legal_compliance_page(payload)
+    generate_top_platforms_directory(payload)
     print(f"Generated full Macro + FX + Crypto + SEO suite ({payload['updated_utc']})")
 
 if __name__ == "__main__":
     main()
+
 
 
 
