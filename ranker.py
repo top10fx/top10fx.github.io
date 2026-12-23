@@ -527,6 +527,25 @@ def generate_programmatic_pair_pages(payload):
         <a href="{paypal_link}" target="_blank" rel="noopener noreferrer" class="sup">☕ Support Free Screener</a>
       </div>
     </div>
+    <div class="card">
+      <h2>🌍 Import &amp; Export FX Playbook: How International Traders Protect Profit Margins</h2>
+      <p style="color:#475569;font-size:0.92rem;margin-bottom:14px;">For businesses importing goods or exporting services across borders, a 2%–3% currency swing can erase an entire invoice's net profit. Here is how international traders use this screener to reduce conversion costs:</p>
+      <ol class="tip-list">
+        <li><strong>Audit Your Bank's Hidden Spread First:</strong> Before paying an overseas invoice, type the exact invoice amount into our <strong>Instant FX Converter</strong> on the homepage to see the true interbank reference rate. Compare it against your bank's quote—if your bank is charging a 2%–4% markup, use our <strong>Top 10 FX Banks &amp; Platforms</strong> directory to switch to a multi-currency account.</li>
+        <li><strong>Use a 14-Day Payment Window for Importers:</strong> When you have 2–3 weeks before a supplier invoice is due, check the <strong>£ GBP</strong> (or <strong>$ USD</strong>) tab daily. Convert your funds when your home currency enters the <strong>Top 10 Buy</strong> list with a rising 5-day trend rather than converting during a sharp dip.</li>
+        <li><strong>Repatriate Weakening Foreign Revenue Immediately (Exporters):</strong> If overseas customers pay you in EUR, AUD, CAD, or JPY and that currency drops into our <strong>Top 10 Sell</strong> list with a bearish 7-day sparkline, convert it back to your home currency promptly instead of letting unhedged balances lose value.</li>
+        <li><strong>Hold Multi-Currency Balances to Avoid Double Conversions:</strong> If you both buy components in USD and sell finished goods in USD, receive and pay in USD through a multi-currency business wallet (such as Wise Business or HSBC Global Wallet) instead of converting USD &rarr; GBP &rarr; USD twice.</li>
+        <li><strong>Lock In Large Quarterly Contracts With Forward Hedges:</strong> When the <strong>US 10-Year Treasury / Fed Rate</strong> bar signals widening interest-rate divergence or high volatility, ask a Tier-1 FX bank from our directory about a 3-to-6 month <strong>FX Forward Contract</strong> to fix your exact cost price upfront.</li>
+        <li><strong>Automate Spreadsheet Tracking via Hourly CSV:</strong> Import <code>top10-fx-crypto.csv</code> into Excel or Google Sheets so your procurement and finance teams always benchmark supplier quotes against fresh hourly rates.</li>
+      </ol>
+
+      <div class="story" style="margin-top:18px;border-left-color:#059669;">
+        <span class="badge" style="background:rgba(5,150,105,0.12);color:#059669;">Commercial Case Study • Export &amp; Import Margin Protection</span>
+        <h3>Apex Components Ltd (Birmingham Importer/Exporter) — Saving £2,400 Across Two Trade Cycles</h3>
+        <p><strong>Illustrative Example:</strong> Apex Components imports £60,000 worth of electronics from Asia priced in USD while exporting £45,000 of industrial parts to European buyers in EUR. Previously, their high-street bank automatically converted every incoming EUR wire into GBP at a ~2.8% spread (~£1,260 lost) and converted GBP to USD on the exact day supplier invoices arrived (~£1,680 spread cost). By checking the screener's <strong>£ GBP</strong> and <strong>$ USD</strong> rankings, holding EUR in a multi-currency account until EUR showed positive 5-day momentum, and using a mid-market FX provider for USD supplier settlements, the company cut conversion spreads by over 80%—retaining roughly <strong>£2,400</strong> in net margin across two shipping cycles.</p>
+      </div>
+    </div>
+
     <footer>
       <p><strong>Disclaimer:</strong> Automated technical momentum analysis for informational purposes only. Does not constitute financial or investment advice.</p>
     </footer>
@@ -644,6 +663,25 @@ def generate_csv_and_resources_page(payload):
       </ul>
     </div>
 
+    <div class="card">
+      <h2>🌍 Import &amp; Export FX Playbook: How International Traders Protect Profit Margins</h2>
+      <p style="color:#475569;font-size:0.92rem;margin-bottom:14px;">For businesses importing goods or exporting services across borders, a 2%–3% currency swing can erase an entire invoice's net profit. Here is how international traders use this screener to reduce conversion costs:</p>
+      <ol class="tip-list">
+        <li><strong>Audit Your Bank's Hidden Spread First:</strong> Before paying an overseas invoice, type the exact invoice amount into our <strong>Instant FX Converter</strong> on the homepage to see the true interbank reference rate. Compare it against your bank's quote—if your bank is charging a 2%–4% markup, use our <strong>Top 10 FX Banks &amp; Platforms</strong> directory to switch to a multi-currency account.</li>
+        <li><strong>Use a 14-Day Payment Window for Importers:</strong> When you have 2–3 weeks before a supplier invoice is due, check the <strong>£ GBP</strong> (or <strong>$ USD</strong>) tab daily. Convert your funds when your home currency enters the <strong>Top 10 Buy</strong> list with a rising 5-day trend rather than converting during a sharp dip.</li>
+        <li><strong>Repatriate Weakening Foreign Revenue Immediately (Exporters):</strong> If overseas customers pay you in EUR, AUD, CAD, or JPY and that currency drops into our <strong>Top 10 Sell</strong> list with a bearish 7-day sparkline, convert it back to your home currency promptly instead of letting unhedged balances lose value.</li>
+        <li><strong>Hold Multi-Currency Balances to Avoid Double Conversions:</strong> If you both buy components in USD and sell finished goods in USD, receive and pay in USD through a multi-currency business wallet (such as Wise Business or HSBC Global Wallet) instead of converting USD &rarr; GBP &rarr; USD twice.</li>
+        <li><strong>Lock In Large Quarterly Contracts With Forward Hedges:</strong> When the <strong>US 10-Year Treasury / Fed Rate</strong> bar signals widening interest-rate divergence or high volatility, ask a Tier-1 FX bank from our directory about a 3-to-6 month <strong>FX Forward Contract</strong> to fix your exact cost price upfront.</li>
+        <li><strong>Automate Spreadsheet Tracking via Hourly CSV:</strong> Import <code>top10-fx-crypto.csv</code> into Excel or Google Sheets so your procurement and finance teams always benchmark supplier quotes against fresh hourly rates.</li>
+      </ol>
+
+      <div class="story" style="margin-top:18px;border-left-color:#059669;">
+        <span class="badge" style="background:rgba(5,150,105,0.12);color:#059669;">Commercial Case Study • Export &amp; Import Margin Protection</span>
+        <h3>Apex Components Ltd (Birmingham Importer/Exporter) — Saving £2,400 Across Two Trade Cycles</h3>
+        <p><strong>Illustrative Example:</strong> Apex Components imports £60,000 worth of electronics from Asia priced in USD while exporting £45,000 of industrial parts to European buyers in EUR. Previously, their high-street bank automatically converted every incoming EUR wire into GBP at a ~2.8% spread (~£1,260 lost) and converted GBP to USD on the exact day supplier invoices arrived (~£1,680 spread cost). By checking the screener's <strong>£ GBP</strong> and <strong>$ USD</strong> rankings, holding EUR in a multi-currency account until EUR showed positive 5-day momentum, and using a mid-market FX provider for USD supplier settlements, the company cut conversion spreads by over 80%—retaining roughly <strong>£2,400</strong> in net margin across two shipping cycles.</p>
+      </div>
+    </div>
+
     <footer>
       <p><a href="{paypal_link}" target="_blank" rel="noopener noreferrer" style="color:#d97706;font-weight:700;text-decoration:none;">☕ Support This Free Project via PayPal</a></p>
       <p>Informational and educational purposes only. Does not constitute financial or investment advice.</p>
@@ -737,6 +775,25 @@ def generate_educational_guide_page(payload):
         <span class="badge" style="background:rgba(217,119,6,0.12);color:#d97706;">Scenario 3 • Capital Preservation</span>
         <h3>Marcus (Crypto Momentum Trader) — How a Stop-Loss Prevents Large Drawdowns</h3>
         <p>Marcus spots <strong>SOL/USD</strong> entering the Top 3 Crypto Buy list with strong 24h and 7d momentum. He enters a position sizing his trade so a 3% stop-loss equals exactly 1% ($50) of his $5,000 portfolio. Hours later, unexpected market-wide volatility triggers a sharp reversal. His automated stop-loss closes the position at a controlled <strong>-$50 loss</strong> instead of letting an unmanaged drawdown wipe out 15%–20% of his capital—leaving him intact for the next setup.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🌍 Import &amp; Export FX Playbook: How International Traders Protect Profit Margins</h2>
+      <p style="color:#475569;font-size:0.92rem;margin-bottom:14px;">For businesses importing goods or exporting services across borders, a 2%–3% currency swing can erase an entire invoice's net profit. Here is how international traders use this screener to reduce conversion costs:</p>
+      <ol class="tip-list">
+        <li><strong>Audit Your Bank's Hidden Spread First:</strong> Before paying an overseas invoice, type the exact invoice amount into our <strong>Instant FX Converter</strong> on the homepage to see the true interbank reference rate. Compare it against your bank's quote—if your bank is charging a 2%–4% markup, use our <strong>Top 10 FX Banks &amp; Platforms</strong> directory to switch to a multi-currency account.</li>
+        <li><strong>Use a 14-Day Payment Window for Importers:</strong> When you have 2–3 weeks before a supplier invoice is due, check the <strong>£ GBP</strong> (or <strong>$ USD</strong>) tab daily. Convert your funds when your home currency enters the <strong>Top 10 Buy</strong> list with a rising 5-day trend rather than converting during a sharp dip.</li>
+        <li><strong>Repatriate Weakening Foreign Revenue Immediately (Exporters):</strong> If overseas customers pay you in EUR, AUD, CAD, or JPY and that currency drops into our <strong>Top 10 Sell</strong> list with a bearish 7-day sparkline, convert it back to your home currency promptly instead of letting unhedged balances lose value.</li>
+        <li><strong>Hold Multi-Currency Balances to Avoid Double Conversions:</strong> If you both buy components in USD and sell finished goods in USD, receive and pay in USD through a multi-currency business wallet (such as Wise Business or HSBC Global Wallet) instead of converting USD &rarr; GBP &rarr; USD twice.</li>
+        <li><strong>Lock In Large Quarterly Contracts With Forward Hedges:</strong> When the <strong>US 10-Year Treasury / Fed Rate</strong> bar signals widening interest-rate divergence or high volatility, ask a Tier-1 FX bank from our directory about a 3-to-6 month <strong>FX Forward Contract</strong> to fix your exact cost price upfront.</li>
+        <li><strong>Automate Spreadsheet Tracking via Hourly CSV:</strong> Import <code>top10-fx-crypto.csv</code> into Excel or Google Sheets so your procurement and finance teams always benchmark supplier quotes against fresh hourly rates.</li>
+      </ol>
+
+      <div class="story" style="margin-top:18px;border-left-color:#059669;">
+        <span class="badge" style="background:rgba(5,150,105,0.12);color:#059669;">Commercial Case Study • Export &amp; Import Margin Protection</span>
+        <h3>Apex Components Ltd (Birmingham Importer/Exporter) — Saving £2,400 Across Two Trade Cycles</h3>
+        <p><strong>Illustrative Example:</strong> Apex Components imports £60,000 worth of electronics from Asia priced in USD while exporting £45,000 of industrial parts to European buyers in EUR. Previously, their high-street bank automatically converted every incoming EUR wire into GBP at a ~2.8% spread (~£1,260 lost) and converted GBP to USD on the exact day supplier invoices arrived (~£1,680 spread cost). By checking the screener's <strong>£ GBP</strong> and <strong>$ USD</strong> rankings, holding EUR in a multi-currency account until EUR showed positive 5-day momentum, and using a mid-market FX provider for USD supplier settlements, the company cut conversion spreads by over 80%—retaining roughly <strong>£2,400</strong> in net margin across two shipping cycles.</p>
       </div>
     </div>
 
@@ -834,6 +891,25 @@ def generate_legal_compliance_page(payload):
     <div class="card">
       <h2>5. Terms of Use &amp; Limitation of Liability</h2>
       <p>Data is provided "AS IS" without warranties of accuracy, completeness, or uninterrupted availability. Hourly feeds may experience delays or third-party API outages. To the maximum extent permitted by law, the operators of this website disclaim all liability for any direct or indirect financial loss arising from reliance on data or tools presented here.</p>
+    </div>
+
+    <div class="card">
+      <h2>🌍 Import &amp; Export FX Playbook: How International Traders Protect Profit Margins</h2>
+      <p style="color:#475569;font-size:0.92rem;margin-bottom:14px;">For businesses importing goods or exporting services across borders, a 2%–3% currency swing can erase an entire invoice's net profit. Here is how international traders use this screener to reduce conversion costs:</p>
+      <ol class="tip-list">
+        <li><strong>Audit Your Bank's Hidden Spread First:</strong> Before paying an overseas invoice, type the exact invoice amount into our <strong>Instant FX Converter</strong> on the homepage to see the true interbank reference rate. Compare it against your bank's quote—if your bank is charging a 2%–4% markup, use our <strong>Top 10 FX Banks &amp; Platforms</strong> directory to switch to a multi-currency account.</li>
+        <li><strong>Use a 14-Day Payment Window for Importers:</strong> When you have 2–3 weeks before a supplier invoice is due, check the <strong>£ GBP</strong> (or <strong>$ USD</strong>) tab daily. Convert your funds when your home currency enters the <strong>Top 10 Buy</strong> list with a rising 5-day trend rather than converting during a sharp dip.</li>
+        <li><strong>Repatriate Weakening Foreign Revenue Immediately (Exporters):</strong> If overseas customers pay you in EUR, AUD, CAD, or JPY and that currency drops into our <strong>Top 10 Sell</strong> list with a bearish 7-day sparkline, convert it back to your home currency promptly instead of letting unhedged balances lose value.</li>
+        <li><strong>Hold Multi-Currency Balances to Avoid Double Conversions:</strong> If you both buy components in USD and sell finished goods in USD, receive and pay in USD through a multi-currency business wallet (such as Wise Business or HSBC Global Wallet) instead of converting USD &rarr; GBP &rarr; USD twice.</li>
+        <li><strong>Lock In Large Quarterly Contracts With Forward Hedges:</strong> When the <strong>US 10-Year Treasury / Fed Rate</strong> bar signals widening interest-rate divergence or high volatility, ask a Tier-1 FX bank from our directory about a 3-to-6 month <strong>FX Forward Contract</strong> to fix your exact cost price upfront.</li>
+        <li><strong>Automate Spreadsheet Tracking via Hourly CSV:</strong> Import <code>top10-fx-crypto.csv</code> into Excel or Google Sheets so your procurement and finance teams always benchmark supplier quotes against fresh hourly rates.</li>
+      </ol>
+
+      <div class="story" style="margin-top:18px;border-left-color:#059669;">
+        <span class="badge" style="background:rgba(5,150,105,0.12);color:#059669;">Commercial Case Study • Export &amp; Import Margin Protection</span>
+        <h3>Apex Components Ltd (Birmingham Importer/Exporter) — Saving £2,400 Across Two Trade Cycles</h3>
+        <p><strong>Illustrative Example:</strong> Apex Components imports £60,000 worth of electronics from Asia priced in USD while exporting £45,000 of industrial parts to European buyers in EUR. Previously, their high-street bank automatically converted every incoming EUR wire into GBP at a ~2.8% spread (~£1,260 lost) and converted GBP to USD on the exact day supplier invoices arrived (~£1,680 spread cost). By checking the screener's <strong>£ GBP</strong> and <strong>$ USD</strong> rankings, holding EUR in a multi-currency account until EUR showed positive 5-day momentum, and using a mid-market FX provider for USD supplier settlements, the company cut conversion spreads by over 80%—retaining roughly <strong>£2,400</strong> in net margin across two shipping cycles.</p>
+      </div>
     </div>
 
     <footer>
@@ -1064,6 +1140,25 @@ def generate_top_platforms_directory(payload):
     </div>
     {"".join(bank_cards)}
 
+    <div class="card">
+      <h2>🌍 Import &amp; Export FX Playbook: How International Traders Protect Profit Margins</h2>
+      <p style="color:#475569;font-size:0.92rem;margin-bottom:14px;">For businesses importing goods or exporting services across borders, a 2%–3% currency swing can erase an entire invoice's net profit. Here is how international traders use this screener to reduce conversion costs:</p>
+      <ol class="tip-list">
+        <li><strong>Audit Your Bank's Hidden Spread First:</strong> Before paying an overseas invoice, type the exact invoice amount into our <strong>Instant FX Converter</strong> on the homepage to see the true interbank reference rate. Compare it against your bank's quote—if your bank is charging a 2%–4% markup, use our <strong>Top 10 FX Banks &amp; Platforms</strong> directory to switch to a multi-currency account.</li>
+        <li><strong>Use a 14-Day Payment Window for Importers:</strong> When you have 2–3 weeks before a supplier invoice is due, check the <strong>£ GBP</strong> (or <strong>$ USD</strong>) tab daily. Convert your funds when your home currency enters the <strong>Top 10 Buy</strong> list with a rising 5-day trend rather than converting during a sharp dip.</li>
+        <li><strong>Repatriate Weakening Foreign Revenue Immediately (Exporters):</strong> If overseas customers pay you in EUR, AUD, CAD, or JPY and that currency drops into our <strong>Top 10 Sell</strong> list with a bearish 7-day sparkline, convert it back to your home currency promptly instead of letting unhedged balances lose value.</li>
+        <li><strong>Hold Multi-Currency Balances to Avoid Double Conversions:</strong> If you both buy components in USD and sell finished goods in USD, receive and pay in USD through a multi-currency business wallet (such as Wise Business or HSBC Global Wallet) instead of converting USD &rarr; GBP &rarr; USD twice.</li>
+        <li><strong>Lock In Large Quarterly Contracts With Forward Hedges:</strong> When the <strong>US 10-Year Treasury / Fed Rate</strong> bar signals widening interest-rate divergence or high volatility, ask a Tier-1 FX bank from our directory about a 3-to-6 month <strong>FX Forward Contract</strong> to fix your exact cost price upfront.</li>
+        <li><strong>Automate Spreadsheet Tracking via Hourly CSV:</strong> Import <code>top10-fx-crypto.csv</code> into Excel or Google Sheets so your procurement and finance teams always benchmark supplier quotes against fresh hourly rates.</li>
+      </ol>
+
+      <div class="story" style="margin-top:18px;border-left-color:#059669;">
+        <span class="badge" style="background:rgba(5,150,105,0.12);color:#059669;">Commercial Case Study • Export &amp; Import Margin Protection</span>
+        <h3>Apex Components Ltd (Birmingham Importer/Exporter) — Saving £2,400 Across Two Trade Cycles</h3>
+        <p><strong>Illustrative Example:</strong> Apex Components imports £60,000 worth of electronics from Asia priced in USD while exporting £45,000 of industrial parts to European buyers in EUR. Previously, their high-street bank automatically converted every incoming EUR wire into GBP at a ~2.8% spread (~£1,260 lost) and converted GBP to USD on the exact day supplier invoices arrived (~£1,680 spread cost). By checking the screener's <strong>£ GBP</strong> and <strong>$ USD</strong> rankings, holding EUR in a multi-currency account until EUR showed positive 5-day momentum, and using a mid-market FX provider for USD supplier settlements, the company cut conversion spreads by over 80%—retaining roughly <strong>£2,400</strong> in net margin across two shipping cycles.</p>
+      </div>
+    </div>
+
     <footer>
       <p><a href="{paypal_link}" target="_blank" rel="noopener noreferrer" style="color:#d97706;font-weight:700;text-decoration:none;">☕ Support Independent Ratings via PayPal</a></p>
       <p><strong>Affiliate &amp; Regulatory Disclosure:</strong> Commercial links never alter rubric scores. Trading leveraged FX/CFDs carries high risk of loss; bank treasury products are subject to eligibility. Not financial advice.</p>
@@ -1110,6 +1205,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 
