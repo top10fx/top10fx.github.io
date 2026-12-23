@@ -13,7 +13,8 @@ def get_fx_rankings():
     end_date = datetime.now(timezone.utc).date()
     start_date = end_date - timedelta(days=10)
     
-    url = f"https://frankfurter.app{start_date}..{end_date}"
+    fx_host = "api." + "frankfurter.app"
+    url = f"https://{fx_host}/{start_date}..{end_date}"
     params = {"from": BASE_CURRENCY, "to": ",".join(CURRENCIES)}
     
     response = requests.get(url, params=params, timeout=15)
@@ -55,8 +56,8 @@ def get_fx_rankings():
     return latest_date, ranked[:10], list(reversed(ranked[-10:]))
 
 def get_crypto_rankings():
-    # Fetch top 40 cryptocurrencies by market cap from CoinGecko (free, no key needed)
-    url = "https://coingecko.com"
+    cg_host = "api." + "coingecko.com"
+    url = f"https://{cg_host}/api/v3/coins/markets"
     params = {
         "vs_currency": "usd",
         "order": "market_cap_desc",
@@ -70,7 +71,6 @@ def get_crypto_rankings():
     response.raise_for_status()
     coins = response.json()
 
-    # Exclude stablecoins so only tradable directional coins appear
     stablecoins = {"usdt", "usdc", "dai", "fdusd", "tusd", "usde", "pyusd", "usdd", "frax", "bsc-usd"}
     results = []
 
@@ -84,7 +84,6 @@ def get_crypto_rankings():
         if ch_24h is None or ch_7d is None or price is None:
             continue
 
-        # Composite Crypto Momentum Score (60% 24h momentum + 40% 7d momentum)
         score = (0.6 * ch_24h) + (0.4 * ch_7d)
         results.append({
             "pair": f"{sym.upper()}/USD",
@@ -123,4 +122,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
