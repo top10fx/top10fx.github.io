@@ -1,0 +1,30 @@
+﻿{
+  "fx": [
+    {
+      "name": "Wise Business & Personal",
+      "tag": "Low-Fee International Transfers",
+      "desc": "Convert and hold 40+ currencies at the mid-market exchange rate with local GBP, USD, and EUR account details.",
+      "cta": "Explore Wise Transfers",
+      "url": "https://wise.com",
+      "warning": "Currency transfer service. Exchange rates fluctuate."
+    },
+    {
+      "name": "Regulated FX & CFD Broker Slot",
+      "tag": "Multi-Currency Trading",
+      "desc": "Access major, minor, and exotic FX pairs with institutional charting tools. (Replace with your approved broker link).",
+      "cta": "Compare Regulated Brokers",
+      "url": "#add-approved-broker-link",
+      "warning": "CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage. 65%–82% of retail investor accounts lose money when trading CFDs."
+    }
+  ],
+  "crypto": [
+    {
+      "name": "Kraken / Regulated Crypto Exchange Slot",
+      "tag": "Spot Crypto Trading",
+      "desc": "Buy, sell, and track spot cryptocurrencies in GBP and USD with deep liquidity. (Replace with your approved exchange link).",
+      "cta": "View Crypto Exchange",
+      "url": "#add-approved-crypto-link",
+      "warning": "Don't invest unless you're prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong."
+    }
+  ]
+}

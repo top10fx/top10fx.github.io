@@ -218,6 +218,20 @@
     .macro-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
     .macro-main { font-size: 1.2rem; font-weight: 800; color: var(--text); display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
     .macro-sub { font-size: 0.76rem; color: var(--muted); font-weight: 500; margin-top: 4px; }
+      /* Partner Execution & Disclosure Section */
+    .partner-section { margin-top: 24px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; box-shadow: var(--shadow); }
+    .partner-hdr { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .partner-hdr h3 { font-size: 1.05rem; font-weight: 800; }
+    .disclosure-pill { font-size: 0.72rem; color: var(--muted); background: var(--card-header); border: 1px solid var(--border); padding: 3px 9px; border-radius: 999px; }
+    .partner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .partner-box { border: 1px solid var(--border); background: var(--card-header); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .partner-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .partner-top strong { font-size: 0.96rem; }
+    .partner-tag { font-size: 0.72rem; font-weight: 700; color: var(--accent); background: rgba(37,99,235,0.1); padding: 2px 8px; border-radius: 6px; }
+    .partner-box p { font-size: 0.83rem; color: var(--muted); line-height: 1.55; }
+    .partner-cta { display: inline-block; text-align: center; padding: 8px 14px; border-radius: 9px; background: var(--accent); color: #ffffff; text-decoration: none; font-size: 0.84rem; font-weight: 700; transition: opacity 0.15s; }
+    .partner-cta:hover { opacity: 0.9; }
+    .risk-note { font-size: 0.72rem; color: var(--muted); line-height: 1.45; border-top: 1px solid var(--border); padding-top: 8px; }
   </style>
 </head>
 <body>
@@ -281,6 +295,14 @@
         </table>
       </section>
     </main>
+
+    <section class="partner-section" aria-label="Execution and Transfer Platforms">
+      <div class="partner-hdr">
+        <h3 id="partner-heading">Where to Convert or Trade Currencies</h3>
+        <span class="disclosure-pill">Affiliate Disclosure: We may earn a commission at no extra cost to you</span>
+      </div>
+      <div class="partner-grid" id="partner-grid"></div>
+    </section>
 
     <section class="seo-summary">
       <h3>How Today's Top 10 Buy & Sell Currency Rankings Are Calculated</h3>
@@ -364,6 +386,31 @@
   };
 
   var fullData = INITIAL_DATA;
+  var AFFILIATE_DATA = {{SSR_AFFILIATES_JSON}};
+
+  function renderPartners() {
+    var grid = byId("partner-grid");
+    var heading = byId("partner-heading");
+    if (!grid || !AFFILIATE_DATA) return;
+    var list = AFFILIATE_DATA[currentCategory] || [];
+    if (heading) {
+      heading.textContent = currentCategory === "crypto"
+        ? "Platforms to Buy & Trade Top Cryptocurrencies"
+        : "Platforms to Convert & Trade Currencies";
+    }
+    grid.innerHTML = list.map(function(p) {
+      return '<div class="partner-box">' +
+        '<div>' +
+          '<div class="partner-top"><strong>' + p.name + '</strong><span class="partner-tag">' + p.tag + '</span></div>' +
+          '<p style="margin-top:8px;">' + p.desc + '</p>' +
+        '</div>' +
+        '<div>' +
+          '<a href="' + p.url + '" target="_blank" rel="noopener noreferrer nofollow sponsored" class="partner-cta">' + p.cta + ' &rarr;</a>' +
+          '<div class="risk-note" style="margin-top:10px;">' + p.warning + '</div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
   var currentCategory = "fx";
   var currentBase = "USD";
 
@@ -458,6 +505,7 @@
 
     renderRows(section.top_10_buy, "buy-table", true, filterText);
     renderRows(section.top_10_sell, "sell-table", false, filterText);
+    renderPartners();
   }
 
   function renderRows(items, tableId, isBuy, filterText) {
@@ -528,3 +576,4 @@
 </script>
 </body>
 </html>
+
