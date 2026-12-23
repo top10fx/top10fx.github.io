@@ -3,7 +3,7 @@ import requests
 from datetime import datetime, timedelta, timezone
 
 # Change this single variable when you connect your custom domain later!
-SITE_URL = "https://" + "dungavhai21-hub.github.io/fx-top10-app"
+SITE_URL = "https://" + "dungavhai21-hub.github.io"
 
 FX_NAMES = {
     "USD": "US Dollar", "EUR": "Euro", "GBP": "British Pound", "JPY": "Japanese Yen", "AUD": "Australian Dollar",
@@ -346,3 +346,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

@@ -16,4 +16,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://dungavhai21-hub.github.io/fx-top10-app/sitemap.xml
+Sitemap: https://dungavhai21-hub.github.io/sitemap.xml

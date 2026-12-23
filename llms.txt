@@ -1,5 +1,5 @@
 # Top 10 Currencies & Crypto to Buy and Sell Today
-> Live hourly technical momentum screener (https://dungavhai21-hub.github.io/fx-top10-app/) updated at 2026-12-23 02:58 UTC (FX data date: 2026-12-22).
+> Live hourly technical momentum screener (https://dungavhai21-hub.github.io/) updated at 2026-12-23 03:01 UTC (FX data date: 2026-12-22).
 
 ## Top 10 Fiat Currencies to Buy Today (vs USD)
 1. NOK/USD (Norwegian Krone): Rate 9.9242 | 24h +0.26% | vs 5d Avg +0.84% | RSI 44.5 | Score +0.49
@@ -38,29 +38,29 @@
 10. SGD/GBP (Singapore Dollar): Rate 1.6636 | 24h +0.02% | Score +0.02
 
 ## Top 10 Cryptocurrencies to Buy Today (USD)
-1. ZEC/USD (Zcash): Price $727.03 | 24h +17.59% | 7d +21.56% | RSI 47.1 | Score +19.18
-2. CC/USD (Canton): Price $0.083297 | 24h +2.55% | 7d +15.23% | RSI 72.6 | Score +7.62
-3. DOGE/USD (Dogecoin): Price $0.049485 | 24h +3.63% | 7d +12.60% | RSI 60.4 | Score +7.22
-4. HYPE/USD (Hyperliquid): Price $66.51 | 24h +2.15% | 7d +8.79% | RSI 60.4 | Score +4.80
-5. BTC/USD (Bitcoin): Price $47133 | 24h +3.81% | 7d +6.26% | RSI 52.7 | Score +4.79
-6. ETH/USD (Ethereum): Price $1520.1 | 24h +1.31% | 7d +9.74% | RSI 60.7 | Score +4.68
-7. LINK/USD (Chainlink): Price $7.66 | 24h -0.64% | 7d +11.08% | RSI 65.4 | Score +4.05
-8. SOL/USD (Solana): Price $58.66 | 24h +1.49% | 7d +7.14% | RSI 56.5 | Score +3.75
-9. UNI/USD (Uniswap): Price $4.23 | 24h -2.15% | 7d +12.21% | RSI 65.2 | Score +3.59
-10. WBT/USD (WhiteBIT Coin): Price $48.39 | 24h +2.29% | 7d +5.27% | RSI 51.1 | Score +3.48
+1. ZEC/USD (Zcash): Price $731.5 | 24h +17.84% | 7d +17.27% | RSI 46.9 | Score +17.62
+2. DOGE/USD (Dogecoin): Price $0.049591 | 24h +3.90% | 7d +11.80% | RSI 60.8 | Score +7.06
+3. CC/USD (Canton): Price $0.083347 | 24h +2.45% | 7d +13.76% | RSI 71.0 | Score +6.97
+4. BTC/USD (Bitcoin): Price $47280 | 24h +4.32% | 7d +5.97% | RSI 52.9 | Score +4.98
+5. ETH/USD (Ethereum): Price $1525.13 | 24h +1.62% | 7d +9.67% | RSI 57.1 | Score +4.84
+6. HYPE/USD (Hyperliquid): Price $66.59 | 24h +2.09% | 7d +7.47% | RSI 58.4 | Score +4.25
+7. LINK/USD (Chainlink): Price $7.68 | 24h -0.38% | 7d +10.38% | RSI 63.1 | Score +3.93
+8. SOL/USD (Solana): Price $58.82 | 24h +1.72% | 7d +6.61% | RSI 56.1 | Score +3.68
+9. WBT/USD (WhiteBIT Coin): Price $48.57 | 24h +2.77% | 7d +5.01% | RSI 51.2 | Score +3.66
+10. UNI/USD (Uniswap): Price $4.24 | 24h -2.11% | 7d +11.26% | RSI 63.5 | Score +3.24
 
 ## Top 10 Cryptocurrencies to Sell Today (USD)
-1. NEAR/USD (NEAR Protocol): Price $2.16 | 24h +0.06% | 7d -6.39% | RSI 35.5 | Score -2.52
-2. LEO/USD (LEO Token): Price $9.01 | 24h +1.48% | 7d -5.10% | RSI 26.2 | Score -1.15
-3. XAUT/USD (Tether Gold): Price $3590.76 | 24h -0.11% | 7d -2.67% | RSI 32.8 | Score -1.13
-4. XLM/USD (Stellar): Price $0.113127 | 24h +1.33% | 7d -2.89% | RSI 40.3 | Score -0.36
-5. EURSAFO/USD (Spiko Amundi Overnight Swap Fund (EUR)): Price $1.091 | 24h +0.02% | 7d -0.55% | RSI 39.5 | Score -0.21
-6. BUIDL/USD (BlackRock USD Institutional Digital Liquidity Fund): Price $1.0 | 24h +0.00% | 7d +0.00% | RSI 50.0 | Score +0.00
-7. USDG/USD (Global Dollar): Price $1.0 | 24h -0.01% | 7d +0.00% | RSI 54.1 | Score -0.00
-8. RLUSD/USD (Ripple USD): Price $0.999783 | 24h -0.01% | 7d +0.02% | RSI 55.1 | Score -0.00
-9. USD1/USD (USD1): Price $0.998804 | 24h -0.01% | 7d +0.02% | RSI 58.4 | Score +0.01
-10. USDS/USD (USDS): Price $1.0 | 24h +0.01% | 7d -0.01% | RSI 49.3 | Score +0.01
+1. NEAR/USD (NEAR Protocol): Price $2.17 | 24h +0.37% | 7d -8.15% | RSI 36.8 | Score -3.04
+2. LEO/USD (LEO Token): Price $9.01 | 24h +1.48% | 7d -4.92% | RSI 28.2 | Score -1.08
+3. XAUT/USD (Tether Gold): Price $3590.55 | 24h -0.18% | 7d -2.21% | RSI 30.3 | Score -0.99
+4. XLM/USD (Stellar): Price $0.113408 | 24h +1.69% | 7d -3.20% | RSI 40.1 | Score -0.26
+5. EURSAFO/USD (Spiko Amundi Overnight Swap Fund (EUR)): Price $1.091 | 24h +0.03% | 7d -0.59% | RSI 44.0 | Score -0.22
+6. BCH/USD (Bitcoin Cash): Price $180.4 | 24h -0.38% | 7d +0.39% | RSI 47.1 | Score -0.08
+7. RLUSD/USD (Ripple USD): Price $0.999761 | 24h -0.01% | 7d -0.00% | RSI 54.7 | Score -0.01
+8. USD1/USD (USD1): Price $0.998822 | 24h -0.01% | 7d +0.00% | RSI 58.9 | Score -0.00
+9. BUIDL/USD (BlackRock USD Institutional Digital Liquidity Fund): Price $1.0 | 24h +0.00% | 7d +0.00% | RSI 50.0 | Score +0.00
+10. USDG/USD (Global Dollar): Price $1.0 | 24h -0.01% | 7d -0.00% | RSI 50.9 | Score -0.00
 
 ## Machine-Readable Feeds
-- JSON API: https://dungavhai21-hub.github.io/fx-top10-app/data.json
-- Web Dashboard: https://dungavhai21-hub.github.io/fx-top10-app/
+- JSON API: https://dungavhai21-hub.github.io/data.json
+- Web Dashboard: https://dungavhai21-hub.github.io/
