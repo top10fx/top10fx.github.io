@@ -2,7 +2,6 @@
 import requests
 from datetime import datetime, timedelta, timezone
 
-# Change this single variable when you connect your custom domain later!
 SITE_URL = "https://" + "top10fx.github.io"
 
 FX_NAMES = {
@@ -112,7 +111,7 @@ def get_crypto_rankings(usd_to_gbp):
         "sparkline": "true",
         "price_change_percentage": "24h,7d"
     }
-    headers = {"User-Agent": "FX-Crypto-Screener/2.1"}
+    headers = {"User-Agent": "FX-Crypto-Screener/2.2"}
     response = requests.get(url, params=params, headers=headers, timeout=15)
     response.raise_for_status()
     coins = response.json()
@@ -207,7 +206,6 @@ def build_ssr_rows(items, is_buy):
     return "\n".join(rows)
 
 def generate_seo_and_ai_files(payload):
-    generate_rss_feed(payload):
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     fx_usd = payload["fx"]["USD"]
     fx_gbp = payload["fx"]["GBP"]
@@ -218,7 +216,6 @@ def generate_seo_and_ai_files(payload):
     cr_buy = cr_usd["top_10_buy"][0]
     cr_sell = cr_usd["top_10_sell"][0]
 
-    # 1. Pre-render index.html from template.html so crawlers index live numbers immediately
     with open("template.html", "r", encoding="utf-8") as f:
         html = f.read()
 
@@ -259,7 +256,6 @@ def generate_seo_and_ai_files(payload):
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(html)
 
-    # 2. Generate llms.txt for AI search engines (ChatGPT Search, Perplexity, Claude, Google AI)
     llms_lines = [
         "# Top 10 Currencies & Crypto to Buy and Sell Today",
         f"> Live hourly technical momentum screener ({SITE_URL}/) updated at {payload['updated_utc']} (FX data date: {payload['market_date']}).",
@@ -279,12 +275,11 @@ def generate_seo_and_ai_files(payload):
         "## Top 10 Cryptocurrencies to Sell Today (USD)",
         *[f"{i}. {x['pair']} ({x['name']}): Price ${x['rate']} | 24h {x['change_24h']:+.2f}% | 7d {x['trend_7d']:+.2f}% | RSI {x['rsi']} | Score {x['score']:+.2f}" for i, x in enumerate(cr_usd["top_10_sell"], 1)],
         "",
-        f"## Machine-Readable Feeds\n- JSON API: {SITE_URL}/data.json\n- Web Dashboard: {SITE_URL}/"
+        f"## Machine-Readable Feeds\n- JSON API: {SITE_URL}/data.json\n- RSS Feed: {SITE_URL}/feed.xml\n- Embeddable Widget: {SITE_URL}/widget.html\n- Web Dashboard: {SITE_URL}/"
     ]
     with open("llms.txt", "w", encoding="utf-8") as f:
         f.write("\n".join(llms_lines))
 
-    # 3. Generate sitemap.xml
     sitemap = f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://sitemaps.org">
   <url>
@@ -299,11 +294,16 @@ def generate_seo_and_ai_files(payload):
     <changefreq>hourly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>{SITE_URL}/feed.xml</loc>
+    <lastmod>{now_iso}</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>"""
     with open("sitemap.xml", "w", encoding="utf-8") as f:
         f.write(sitemap)
 
-    # 4. Generate robots.txt allowing all search engines and AI crawlers
     robots = f"""User-agent: *
 Allow: /
 
@@ -326,32 +326,6 @@ Sitemap: {SITE_URL}/sitemap.xml
 """
     with open("robots.txt", "w", encoding="utf-8") as f:
         f.write(robots)
-
-def main():
-    fx_date, usd_to_gbp, fx_data = get_fx_rankings()
-    crypto_data = get_crypto_rankings(usd_to_gbp)
-
-    payload = {
-        "market_date": fx_date,
-        "updated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-        "usd_to_gbp": round(usd_to_gbp, 4),
-        "fx": fx_data,
-        "crypto": crypto_data
-    }
-
-    with open("data.json", "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2)
-
-    generate_seo_and_ai_files(payload)
-    generate_rss_feed(payload)
-    print(f"Generated pre-rendered index.html, data.json, llms.txt, sitemap.xml, and robots.txt ({payload['updated_utc']})")
-
-if __name__ == "__main__":
-    main()
-
-
-
-
 
 def generate_rss_feed(payload):
     now_rfc = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
@@ -381,3 +355,24 @@ def generate_rss_feed(payload):
     with open("feed.xml", "w", encoding="utf-8") as f:
         f.write(rss)
 
+def main():
+    fx_date, usd_to_gbp, fx_data = get_fx_rankings()
+    crypto_data = get_crypto_rankings(usd_to_gbp)
+
+    payload = {
+        "market_date": fx_date,
+        "updated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "usd_to_gbp": round(usd_to_gbp, 4),
+        "fx": fx_data,
+        "crypto": crypto_data
+    }
+
+    with open("data.json", "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2)
+
+    generate_seo_and_ai_files(payload)
+    generate_rss_feed(payload)
+    print(f"Generated pre-rendered index.html, data.json, llms.txt, sitemap.xml, robots.txt, and feed.xml ({payload['updated_utc']})")
+
+if __name__ == "__main__":
+    main()
