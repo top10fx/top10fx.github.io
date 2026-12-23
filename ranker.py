@@ -553,6 +553,117 @@ def generate_programmatic_pair_pages(payload):
     with open("sitemap.xml", "w", encoding="utf-8") as smf:
         smf.write(sm)
 
+
+def generate_csv_and_resources_page(payload):
+    # 1. Generate hourly downloadable CSV spreadsheet (top10-fx-crypto.csv)
+    csv_lines = [
+        "Category,Base,Side,Rank,Pair,Name,Rate,Change_24h_Pct,Trend_5d_7d_Pct,RSI_14,Momentum_Score,Updated_UTC"
+    ]
+    for cat in ["fx", "crypto"]:
+        for base in ["USD", "GBP"]:
+            sec = payload.get(cat, {}).get(base, {})
+            for side, key in [("BUY", "top_10_buy"), ("SELL", "top_10_sell")]:
+                for idx, it in enumerate(sec.get(key, []), 1):
+                    safe_name = str(it["name"]).replace(",", " ")
+                    csv_lines.append(
+                        f"{cat.upper()},{base},{side},{idx},{it['pair']},{safe_name},{it['rate']},{it['change_24h']},{it['trend_7d']},{it.get('rsi', 50)},{it['score']},{payload['updated_utc']}"
+                    )
+    csv_lines.append(f"Source: {SITE_URL}/ | Free Hourly FX & Crypto Momentum Screener,,,,,,,,,,,")
+    with open("top10-fx-crypto.csv", "w", encoding="utf-8") as cf:
+        cf.write("\n".join(csv_lines))
+
+    # 2. Generate dedicated commercial SEO page: resources.html
+    try:
+        with open("affiliates.json", "r", encoding="utf-8") as af:
+            aff = json.load(af)
+    except Exception:
+        aff = {"fx": [], "crypto": []}
+
+    paypal_link = "https://" + "paypal.me/dungavhai"
+    cards_html = []
+    for section_title, items in [("Foreign Exchange & International Business Transfers", aff.get("fx", [])), ("Cryptocurrency Trading & Custody Platforms", aff.get("crypto", []))]:
+        cards_html.append(f'<h2 style="font-size:1.15rem;margin:22px 0 12px;color:#0f172a;">{section_title}</h2><div class="grid">')
+        for p in items:
+            cards_html.append(f"""
+            <div class="card">
+              <span class="tag">{p.get('tag', 'Partner')}</span>
+              <h3>{p.get('name', '')}</h3>
+              <p>{p.get('desc', '')}</p>
+              <a href="{p.get('url', '#')}" target="_blank" rel="noopener noreferrer nofollow sponsored" class="cta">{p.get('cta', 'Learn More')} &rarr;</a>
+              <div class="warn">{p.get('warning', '')}</div>
+            </div>""")
+        cards_html.append("</div>")
+
+    res_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Best Free Currency Transfer, FX Trading &amp; Crypto Tools (UK &amp; Global)</title>
+  <meta name="description" content="Compare low-fee international currency transfer accounts, regulated FX platforms, free hourly CSV exchange rate feeds, and crypto tools for traders and businesses." />
+  <link rel="canonical" href="{SITE_URL}/resources.html" />
+  <style>
+    body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 24px 16px 40px; line-height: 1.6; }}
+    .wrap {{ max-width: 980px; margin: 0 auto; }}
+    .nav {{ display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }}
+    .nav a {{ color: #2563eb; text-decoration: none; font-weight: 700; font-size: 0.9rem; }}
+    .hero {{ background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; box-shadow: 0 10px 25px -5px rgba(15,23,42,0.06); margin-bottom: 20px; }}
+    h1 {{ font-size: 1.6rem; margin: 0 0 8px; }}
+    .disc {{ font-size: 0.78rem; color: #64748b; background: #f1f5f9; padding: 8px 12px; border-radius: 8px; margin-top: 10px; }}
+    .grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }}
+    .card {{ background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; box-shadow: 0 4px 12px rgba(15,23,42,0.04); display: flex; flex-direction: column; justify-content: space-between; }}
+    .tag {{ display: inline-block; font-size: 0.72rem; font-weight: 700; color: #2563eb; background: rgba(37,99,235,0.1); padding: 2px 8px; border-radius: 6px; width: fit-content; margin-bottom: 8px; }}
+    .card h3 {{ margin: 0 0 8px; font-size: 1.05rem; }}
+    .card p {{ font-size: 0.85rem; color: #475569; margin: 0 0 14px; }}
+    .cta {{ display: inline-block; text-align: center; background: #2563eb; color: #fff; padding: 9px 14px; border-radius: 9px; text-decoration: none; font-weight: 700; font-size: 0.85rem; }}
+    .warn {{ font-size: 0.72rem; color: #64748b; border-top: 1px solid #e2e8f0; margin-top: 12px; padding-top: 8px; }}
+    footer {{ text-align: center; font-size: 0.78rem; color: #64748b; margin-top: 30px; }}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <a href="{SITE_URL}/">&larr; Back to Live Top 10 Screener</a>
+      <a href="{SITE_URL}/top10-fx-crypto.csv" download>📥 Download Hourly CSV Data</a>
+    </div>
+    <div class="hero">
+      <h1>Recommended Currency Transfer, FX &amp; Crypto Tools</h1>
+      <p style="color:#475569;margin:0;">Curated platforms and free data feeds to help international businesses reduce FX conversion fees and help traders act on hourly momentum signals.</p>
+      <div class="disc"><strong>Affiliate &amp; Regulatory Disclosure:</strong> Some links on this page are referral links from which we may earn a commission at no extra cost to you. Always verify regulatory status (e.g., UK FCA) before opening an account.</div>
+    </div>
+
+    {"".join(cards_html)}
+
+    <div class="hero" style="margin-top:24px;">
+      <h2 style="font-size:1.1rem;margin:0 0 8px;">Free Developer &amp; Spreadsheet Data Endpoints</h2>
+      <p style="font-size:0.86rem;color:#475569;margin:0 0 10px;">Use our free hourly-updated feeds in Excel, Google Sheets, Python scripts, or websites:</p>
+      <ul style="font-size:0.85rem;color:#0f172a;padding-left:20px;margin:0;">
+        <li><strong>Hourly CSV Spreadsheet:</strong> <a href="{SITE_URL}/top10-fx-crypto.csv">{SITE_URL}/top10-fx-crypto.csv</a></li>
+        <li><strong>Live JSON API:</strong> <a href="{SITE_URL}/data.json">{SITE_URL}/data.json</a></li>
+        <li><strong>Embeddable HTML Widget:</strong> <a href="{SITE_URL}/widget.html">{SITE_URL}/widget.html</a></li>
+      </ul>
+    </div>
+
+    <footer>
+      <p><a href="{paypal_link}" target="_blank" rel="noopener noreferrer" style="color:#d97706;font-weight:700;text-decoration:none;">☕ Support This Free Project via PayPal</a></p>
+      <p>Informational and educational purposes only. Does not constitute financial or investment advice.</p>
+    </footer>
+  </div>
+</body>
+</html>"""
+    with open("resources.html", "w", encoding="utf-8") as rf:
+        rf.write(res_html)
+
+    # 3. Add resources.html to sitemap.xml
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with open("sitemap.xml", "r", encoding="utf-8") as smf:
+        sm = smf.read()
+    if "resources.html" not in sm:
+        entry = f"  <url>\n    <loc>{SITE_URL}/resources.html</loc>\n    <lastmod>{now_iso}</lastmod>\n    <changefreq>hourly</changefreq>\n    <priority>0.9</priority>\n  </url>\n</urlset>"
+        sm = sm.replace("</urlset>", entry)
+        with open("sitemap.xml", "w", encoding="utf-8") as smf:
+            smf.write(sm)
+
 def main():
     macro_data = get_macro_and_sentiment()
     fx_date, usd_to_gbp, fx_data = get_fx_rankings()
@@ -573,8 +684,10 @@ def main():
     generate_seo_and_ai_files(payload)
     generate_rss_feed(payload)
     generate_programmatic_pair_pages(payload)
+    generate_csv_and_resources_page(payload)
     print(f"Generated full Macro + FX + Crypto + SEO suite ({payload['updated_utc']})")
 
 if __name__ == "__main__":
     main()
+
 

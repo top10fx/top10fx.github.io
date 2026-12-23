@@ -30,7 +30,7 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@github.com"
           git config --local user.name "github-actions[bot]"
-          git add *.html data.json llms.txt sitemap.xml robots.txt feed.xml
+          git add *.html *.csv data.json llms.txt sitemap.xml robots.txt feed.xml
           git diff --quiet && git diff --staged --quiet || (git commit -m "Hourly FX, Crypto & SEO feed update" && git push)
 
       - name: Ping IndexNow Search Engines
@@ -38,4 +38,5 @@ jobs:
           KEY_FILE=$(ls *.txt | grep -E '^[0-9a-f]{32}\.txt$' | head -n 1)
           KEY="${KEY_FILE%.txt}"
           curl -s "https://indexnow.org" || true
+
 
