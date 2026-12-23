@@ -482,6 +482,7 @@ def generate_programmatic_pair_pages(payload):
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" /><meta http-equiv="Pragma" content="no-cache" /><meta http-equiv="Expires" content="0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{it['pair']} ({it['name']}) Momentum, RSI &amp; Trend Today | Top 10 Screener</title>
   <meta name="description" content="Live hourly {it['pair']} ({it['name']}) exchange rate ({it['rate']}), 24h momentum ({it['change_24h']:+.2f}%), 14-period RSI ({it.get('rsi', 50)}), and trend signal updated at {payload['updated_utc']}." />
@@ -617,6 +618,7 @@ def generate_csv_and_resources_page(payload):
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" /><meta http-equiv="Pragma" content="no-cache" /><meta http-equiv="Expires" content="0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Best Free Currency Transfer, FX Trading &amp; Crypto Tools (UK &amp; Global)</title>
   <meta name="description" content="Compare low-fee international currency transfer accounts, regulated FX platforms, free hourly CSV exchange rate feeds, and crypto tools for traders and businesses." />
@@ -709,6 +711,7 @@ def generate_educational_guide_page(payload):
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" /><meta http-equiv="Pragma" content="no-cache" /><meta http-equiv="Expires" content="0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Currency Trading &amp; Business FX Guide: Practical Tips &amp; Case Studies</title>
   <meta name="description" content="Practical currency trading tips, RSI momentum rules, position sizing math, and illustrative case studies showing how traders and UK businesses manage FX swings." />
@@ -823,6 +826,7 @@ def generate_legal_compliance_page(payload):
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" /><meta http-equiv="Pragma" content="no-cache" /><meta http-equiv="Expires" content="0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Legal Disclosures, Risk Warnings &amp; Privacy Policy (GDPR) | Top 10 FX &amp; Crypto</title>
   <meta name="description" content="Global regulatory disclosures (UK FCA, US CFTC Rule 4.41, EU ESMA), Risk Warnings, Terms of Use, Affiliate Disclosure, and UK/EU GDPR Privacy Policy." />
@@ -1053,6 +1057,7 @@ def generate_top_platforms_directory(payload):
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" /><meta http-equiv="Pragma" content="no-cache" /><meta http-equiv="Expires" content="0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Top 10 Currency Trading Websites &amp; Top 10 Global FX Banks (5-Star Rubric)</title>
   <meta name="description" content="Compare the Top 10 Currency Trading Platforms and Top 10 Global & UK FX Banks ranked out of 5.0 stars across Regulation, Spreads, Hedging, Tools, and Fee Savings." />
@@ -1205,6 +1210,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 
