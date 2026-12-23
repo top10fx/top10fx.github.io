@@ -232,16 +232,16 @@
       </div>
       <div class="controls">
         <div class="tabs">
-          <button class="tab-btn active" id="tab-fx" onclick="switchCategory('fx')">💱 Fiat FX</button>
-          <button class="tab-btn" id="tab-crypto" onclick="switchCategory('crypto')">🪙 Crypto</button>
+          <button type="button" class="tab-btn active" id="tab-fx" onclick="switchCategory('fx')">💱 Fiat FX</button>
+          <button type="button" class="tab-btn" id="tab-crypto" onclick="switchCategory('crypto')">🪙 Crypto</button>
         </div>
         <div class="tabs">
-          <button class="tab-btn active" id="base-usd" onclick="switchBase('USD')">$ USD</button>
-          <button class="tab-btn" id="base-gbp" onclick="switchBase('GBP')">£ GBP</button>
+          <button type="button" class="tab-btn active" id="base-usd" onclick="switchBase('USD')">$ USD</button>
+          <button type="button" class="tab-btn" id="base-gbp" onclick="switchBase('GBP')">£ GBP</button>
         </div>
         <input type="text" id="searchInput" class="search-box" placeholder="Search symbol or name..." />
         <a href="https://paypal.me/dungavhai" target="_blank" rel="noopener noreferrer" class="btn" style="text-decoration:none;border-color:#f59e0b;color:#d97706;">☕ Support</a>
-        <button class="btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
+        <button type="button" class="btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
       </div>
     </header>
 
@@ -351,9 +351,9 @@
   </div>
 
     <script>
-  window.INITIAL_DATA = {{SSR_DATA_JSON}};
-
-  const FX_NAMES = {
+(function() {
+  var INITIAL_DATA = {{SSR_DATA_JSON}};
+  var FX_NAMES = {
     USD: "US Dollar", EUR: "Euro", GBP: "British Pound", JPY: "Japanese Yen", AUD: "Australian Dollar",
     CAD: "Canadian Dollar", CHF: "Swiss Franc", NZD: "New Zealand Dollar", SEK: "Swedish Krona",
     NOK: "Norwegian Krone", DKK: "Danish Krone", SGD: "Singapore Dollar", HKD: "Hong Kong Dollar",
@@ -363,201 +363,168 @@
     IDR: "Indonesian Rupiah", PHP: "Philippine Peso"
   };
 
-  let fullData = window.INITIAL_DATA || null;
-  let currentCategory = "fx";
-  let currentBase = "USD";
+  var fullData = INITIAL_DATA;
+  var currentCategory = "fx";
+  var currentBase = "USD";
+
+  function byId(id) { return document.getElementById(id); }
 
   function toggleTheme() {
     document.body.classList.toggle("dark");
-    const isDark = document.body.classList.contains("dark");
-    const btn = document.getElementById("themeBtn");
+    var isDark = document.body.classList.contains("dark");
+    var btn = byId("themeBtn");
     if (btn) btn.textContent = isDark ? "☀️ Light" : "🌙 Dark";
     try { localStorage.setItem("fx_theme", isDark ? "dark" : "light"); } catch (e) {}
   }
 
-  try {
-    if (localStorage.getItem("fx_theme") === "dark") {
-      document.body.classList.add("dark");
-      const btn = document.getElementById("themeBtn");
-      if (btn) btn.textContent = "☀️ Light";
-    }
-  } catch (e) {}
-
   function switchCategory(cat) {
     currentCategory = cat;
-    document.getElementById("tab-fx").classList.toggle("active", cat === "fx");
-    document.getElementById("tab-crypto").classList.toggle("active", cat === "crypto");
+    var tf = byId("tab-fx"), tc = byId("tab-crypto");
+    if (tf) tf.classList.toggle("active", cat === "fx");
+    if (tc) tc.classList.toggle("active", cat === "crypto");
     updateHeaders();
     renderAll();
   }
 
   function switchBase(base) {
     currentBase = base;
-    document.getElementById("base-usd").classList.toggle("active", base === "USD");
-    document.getElementById("base-gbp").classList.toggle("active", base === "GBP");
+    var bu = byId("base-usd"), bg = byId("base-gbp");
+    if (bu) bu.classList.toggle("active", base === "USD");
+    if (bg) bg.classList.toggle("active", base === "GBP");
     updateHeaders();
     renderAll();
   }
 
   function updateHeaders() {
-    const isCrypto = currentCategory === "crypto";
-    document.getElementById("buy-heading").textContent = isCrypto ? `▲ Top 10 Crypto to Buy (${currentBase})` : `▲ Top 10 Currencies to Buy (${currentBase})`;
-    document.getElementById("sell-heading").textContent = isCrypto ? `▼ Top 10 Crypto to Sell (${currentBase})` : `▼ Top 10 Currencies to Sell (${currentBase})`;
-    document.getElementById("col-price").textContent = isCrypto ? `Price (${currentBase})` : `${currentBase} Rate`;
-    document.getElementById("col-price-sell").textContent = isCrypto ? `Price (${currentBase})` : `${currentBase} Rate`;
-    document.getElementById("col-trend").textContent = isCrypto ? "7d %" : "vs 5d Avg";
-    document.getElementById("col-trend-sell").textContent = isCrypto ? "7d %" : "vs 5d Avg";
+    var isCrypto = currentCategory === "crypto";
+    if (byId("buy-heading")) byId("buy-heading").textContent = isCrypto ? "▲ Top 10 Crypto to Buy (" + currentBase + ")" : "▲ Top 10 Currencies to Buy (" + currentBase + ")";
+    if (byId("sell-heading")) byId("sell-heading").textContent = isCrypto ? "▼ Top 10 Crypto to Sell (" + currentBase + ")" : "▼ Top 10 Currencies to Sell (" + currentBase + ")";
+    if (byId("col-price")) byId("col-price").textContent = isCrypto ? "Price (" + currentBase + ")" : currentBase + " Rate";
+    if (byId("col-price-sell")) byId("col-price-sell").textContent = isCrypto ? "Price (" + currentBase + ")" : currentBase + " Rate";
+    if (byId("col-trend")) byId("col-trend").textContent = isCrypto ? "7d %" : "vs 5d Avg";
+    if (byId("col-trend-sell")) byId("col-trend-sell").textContent = isCrypto ? "7d %" : "vs 5d Avg";
   }
 
   function fmt(val) {
-    return `${val > 0 ? "+" : ""}${Number(val).toFixed(2)}%`;
+    var n = Number(val) || 0;
+    return (n > 0 ? "+" : "") + n.toFixed(2) + "%";
   }
 
   function formatPrice(val, isCrypto) {
     if (val === undefined || val === null) return "—";
-    const num = Number(val);
+    var num = Number(val);
     if (!isCrypto) return num.toFixed(4);
-    const sym = currentBase === "GBP" ? "£" : "$";
+    var sym = currentBase === "GBP" ? "£" : "$";
     return num >= 1 ? sym + num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : sym + num.toFixed(4);
   }
 
   function makeSparkline(points, isPositive) {
     if (!points || points.length < 2) return "—";
-    const w = 68, h = 22, pad = 2;
-    const min = Math.min(...points), max = Math.max(...points);
-    const range = (max - min) || 1;
-    const coords = points.map((p, i) => {
-      const x = pad + (i / (points.length - 1)) * (w - pad * 2);
-      const y = h - pad - ((p - min) / range) * (h - pad * 2);
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    var w = 68, h = 22, pad = 2;
+    var min = Math.min.apply(null, points), max = Math.max.apply(null, points);
+    var range = (max - min) || 1;
+    var coords = points.map(function(p, i) {
+      var x = pad + (i / (points.length - 1)) * (w - pad * 2);
+      var y = h - pad - ((p - min) / range) * (h - pad * 2);
+      return x.toFixed(1) + "," + y.toFixed(1);
     }).join(" ");
-    const stroke = isPositive ? "#10b981" : "#ef4444";
-    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${coords}"/></svg>`;
-  }
-
-  function renderMacro(m) {
-    if (!m) return;
-    const el = document.getElementById("macro-pulse");
-    if (!el) return;
-    const fgColor = m.fear_greed_val >= 60 ? "var(--green)" : (m.fear_greed_val <= 40 ? "var(--red)" : "var(--accent)");
-    el.innerHTML = `
-      <div class="macro-card">
-        <div class="macro-top"><span>Market Sentiment</span><span>Fear &amp; Greed</span></div>
-        <div class="macro-main"><span style="color:${fgColor}">${m.fear_greed_val}/100</span><span class="rsi-pill">${m.fear_greed_label}</span></div>
-        <div class="macro-sub">Contrarian retail &amp; crypto sentiment</div>
-      </div>
-      <div class="macro-card">
-        <div class="macro-top"><span>Global Crypto Cap</span><span>24h Vol</span></div>
-        <div class="macro-main"><span>$${m.global_mcap_t}T</span><span class="${m.global_mcap_chg >= 0 ? 'pos' : 'neg'}" style="font-size:0.85rem;">${m.global_mcap_chg >= 0 ? '+' : ''}${m.global_mcap_chg}%</span></div>
-        <div class="macro-sub">BTC Dominance: <strong>${m.btc_dominance}%</strong></div>
-      </div>
-      <div class="macro-card">
-        <div class="macro-top"><span>US 10Y Treasury</span><span>Macro Yield</span></div>
-        <div class="macro-main"><span>${m.us_10y_yield}%</span><span class="rsi-pill">Fed: ${m.fed_rate}%</span></div>
-        <div class="macro-sub">Key driver of USD &amp; GBP FX trends</div>
-      </div>
-    `;
+    var stroke = isPositive ? "#10b981" : "#ef4444";
+    return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '"><polyline fill="none" stroke="' + stroke + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="' + coords + '"/></svg>';
   }
 
   function renderAll() {
     if (!fullData || !fullData[currentCategory] || !fullData[currentCategory][currentBase]) return;
-    const section = fullData[currentCategory][currentBase];
-    const isCrypto = currentCategory === "crypto";
-    const filterText = (document.getElementById("searchInput") || { value: "" }).value;
+    var section = fullData[currentCategory][currentBase];
+    var isCrypto = currentCategory === "crypto";
+    var filterText = byId("searchInput") ? byId("searchInput").value : "";
 
-    const topBuy = section.top_10_buy[0];
-    const topSell = section.top_10_sell[0];
-    const buyName = isCrypto ? topBuy.name : (FX_NAMES[topBuy.symbol] || topBuy.symbol);
-    const sellName = isCrypto ? topSell.name : (FX_NAMES[topSell.symbol] || topSell.symbol);
+    var topBuy = section.top_10_buy[0];
+    var topSell = section.top_10_sell[0];
+    var buyName = isCrypto ? topBuy.name : (FX_NAMES[topBuy.symbol] || topBuy.symbol);
+    var sellName = isCrypto ? topSell.name : (FX_NAMES[topSell.symbol] || topSell.symbol);
 
-    document.getElementById("highlights").innerHTML = `
-      <div class="stat-card">
-        <div class="stat-label">#1 Strongest Buy (${isCrypto ? "Crypto" : "FX"} • ${currentBase})</div>
-        <div class="stat-value">
-          <span>${topBuy.pair} <small style="font-size:0.78rem;color:var(--muted);font-weight:500;">(${buyName})</small></span>
-          <span class="score-badge badge-buy">+${Number(topBuy.score).toFixed(2)}</span>
-        </div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">#1 Strongest Sell (${isCrypto ? "Crypto" : "FX"} • ${currentBase})</div>
-        <div class="stat-value">
-          <span>${topSell.pair} <small style="font-size:0.78rem;color:var(--muted);font-weight:500;">(${sellName})</small></span>
-          <span class="score-badge badge-sell">${Number(topSell.score).toFixed(2)}</span>
-        </div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">GBP / USD Reference Rate</div>
-        <div class="stat-value">
-          <span>£1 = $${fullData.usd_to_gbp ? (1 / fullData.usd_to_gbp).toFixed(4) : "—"}</span>
-          <span style="font-size:0.8rem;color:var(--muted);font-weight:600;">$1 = £${fullData.usd_to_gbp || "—"}</span>
-        </div>
-      </div>
-    `;
+    if (byId("highlights")) {
+      byId("highlights").innerHTML =
+        '<div class="stat-card"><div class="stat-label">#1 Strongest Buy (' + (isCrypto ? "Crypto" : "FX") + ' • ' + currentBase + ')</div>' +
+        '<div class="stat-value"><span>' + topBuy.pair + ' <small style="font-size:0.78rem;color:var(--muted);font-weight:500;">(' + buyName + ')</small></span>' +
+        '<span class="score-badge badge-buy">+' + Number(topBuy.score).toFixed(2) + '</span></div></div>' +
+        '<div class="stat-card"><div class="stat-label">#1 Strongest Sell (' + (isCrypto ? "Crypto" : "FX") + ' • ' + currentBase + ')</div>' +
+        '<div class="stat-value"><span>' + topSell.pair + ' <small style="font-size:0.78rem;color:var(--muted);font-weight:500;">(' + sellName + ')</small></span>' +
+        '<span class="score-badge badge-sell">' + Number(topSell.score).toFixed(2) + '</span></div></div>' +
+        '<div class="stat-card"><div class="stat-label">GBP / USD Reference Rate</div>' +
+        '<div class="stat-value"><span>£1 = $' + (fullData.usd_to_gbp ? (1 / fullData.usd_to_gbp).toFixed(4) : "—") + '</span>' +
+        '<span style="font-size:0.8rem;color:var(--muted);font-weight:600;">$1 = £' + (fullData.usd_to_gbp || "—") + '</span></div></div>';
+    }
 
     renderRows(section.top_10_buy, "buy-table", true, filterText);
     renderRows(section.top_10_sell, "sell-table", false, filterText);
   }
 
-  function renderRows(items, tableId, isBuy, filterText = "") {
-    const q = filterText.trim().toLowerCase();
-    const isCrypto = currentCategory === "crypto";
-
-    const filtered = items.filter(item => {
-      const displayName = (isCrypto ? item.name : (FX_NAMES[item.symbol] || item.symbol)).toLowerCase();
-      return !q || item.pair.toLowerCase().includes(q) || displayName.includes(q);
+  function renderRows(items, tableId, isBuy, filterText) {
+    var q = (filterText || "").trim().toLowerCase();
+    var isCrypto = currentCategory === "crypto";
+    var filtered = items.filter(function(item) {
+      var displayName = (isCrypto ? item.name : (FX_NAMES[item.symbol] || item.symbol)).toLowerCase();
+      return !q || item.pair.toLowerCase().indexOf(q) !== -1 || displayName.indexOf(q) !== -1;
     });
 
-    const tbody = document.getElementById(tableId);
+    var tbody = byId(tableId);
+    if (!tbody) return;
     if (!filtered.length) {
-      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:20px;">No matching asset in this Top 10 list.</td></tr>`;
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:20px;">No matching asset in this Top 10 list.</td></tr>';
       return;
     }
 
-    tbody.innerHTML = filtered.map((item) => {
-      const origRank = items.indexOf(item) + 1;
-      const rankClass = origRank <= 3 ? `rank-${origRank}` : "";
-      const displayName = isCrypto ? item.name : (FX_NAMES[item.symbol] || item.symbol);
-      const rsiVal = item.rsi ?? 50;
-      const rsiClass = rsiVal >= 65 ? "rsi-hot" : (rsiVal <= 35 ? "rsi-cold" : "");
-      return `
-        <tr>
-          <td><span class="rank-num ${rankClass}">${origRank}</span></td>
-          <td>
-            <span class="pair-name">${item.pair}</span>
-            <span class="curr-sub">${displayName}</span>
-          </td>
-          <td class="rate-val">${formatPrice(item.rate, isCrypto)}</td>
-          <td class="${item.change_24h >= 0 ? 'pos' : 'neg'}">${fmt(item.change_24h)}</td>
-          <td class="${item.trend_7d >= 0 ? 'pos' : 'neg'}">${fmt(item.trend_7d)}</td>
-          <td><span class="rsi-pill ${rsiClass}">${rsiVal}</span></td>
-          <td>${makeSparkline(item.sparkline, item.score >= 0)}</td>
-          <td><span class="score-badge ${isBuy ? 'badge-buy' : 'badge-sell'}">${item.score > 0 ? '+' : ''}${Number(item.score).toFixed(2)}</span></td>
-        </tr>
-      `;
+    tbody.innerHTML = filtered.map(function(item) {
+      var origRank = items.indexOf(item) + 1;
+      var rankClass = origRank <= 3 ? "rank-" + origRank : "";
+      var displayName = isCrypto ? item.name : (FX_NAMES[item.symbol] || item.symbol);
+      var rsiVal = (item.rsi !== undefined && item.rsi !== null) ? item.rsi : 50;
+      var rsiClass = rsiVal >= 65 ? "rsi-hot" : (rsiVal <= 35 ? "rsi-cold" : "");
+      return '<tr>' +
+        '<td><span class="rank-num ' + rankClass + '">' + origRank + '</span></td>' +
+        '<td><span class="pair-name">' + item.pair + '</span><span class="curr-sub">' + displayName + '</span></td>' +
+        '<td class="rate-val">' + formatPrice(item.rate, isCrypto) + '</td>' +
+        '<td class="' + (item.change_24h >= 0 ? "pos" : "neg") + '">' + fmt(item.change_24h) + '</td>' +
+        '<td class="' + (item.trend_7d >= 0 ? "pos" : "neg") + '">' + fmt(item.trend_7d) + '</td>' +
+        '<td><span class="rsi-pill ' + rsiClass + '">' + rsiVal + '</span></td>' +
+        '<td>' + makeSparkline(item.sparkline, item.score >= 0) + '</td>' +
+        '<td><span class="score-badge ' + (isBuy ? "badge-buy" : "badge-sell") + '">' + (item.score > 0 ? "+" : "") + Number(item.score).toFixed(2) + '</span></td>' +
+      '</tr>';
     }).join("");
   }
 
-  const searchEl = document.getElementById("searchInput");
-  if (searchEl) searchEl.addEventListener("input", renderAll);
+  window.switchCategory = switchCategory;
+  window.switchBase = switchBase;
+  window.toggleTheme = toggleTheme;
 
-  // Initialize immediately from embedded data, then refresh from data.json
-  if (fullData) {
-    if (fullData.macro) renderMacro(fullData.macro);
-    updateHeaders();
-    renderAll();
-  }
+  function init() {
+    try {
+      if (localStorage.getItem("fx_theme") === "dark") {
+        document.body.classList.add("dark");
+        if (byId("themeBtn")) byId("themeBtn").textContent = "☀️ Light";
+      }
+    } catch (e) {}
 
-  fetch("data.json?t=" + Date.now())
-    .then(res => res.json())
-    .then(data => {
-      fullData = data;
-      const st = document.getElementById("status");
-      if (st) st.innerHTML = `FX Date: <strong>${data.market_date}</strong> &nbsp;•&nbsp; Auto-Updated: <strong>${data.updated_utc}</strong>`;
-      if (data.macro) renderMacro(data.macro);
+    if (byId("tab-fx")) byId("tab-fx").addEventListener("click", function() { switchCategory("fx"); });
+    if (byId("tab-crypto")) byId("tab-crypto").addEventListener("click", function() { switchCategory("crypto"); });
+    if (byId("base-usd")) byId("base-usd").addEventListener("click", function() { switchBase("USD"); });
+    if (byId("base-gbp")) byId("base-gbp").addEventListener("click", function() { switchBase("GBP"); });
+    if (byId("themeBtn")) byId("themeBtn").addEventListener("click", toggleTheme);
+    if (byId("searchInput")) byId("searchInput").addEventListener("input", renderAll);
+
+    if (fullData) {
       updateHeaders();
       renderAll();
-    })
-    .catch(() => {});
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
 </script>
 </body>
 </html>
