@@ -206,7 +206,7 @@ def build_ssr_rows(items, is_buy):
         )
     return "\n".join(rows)
 
-def generate_seo_and_ai_files(payload)
+def generate_seo_and_ai_files(payload):
     generate_rss_feed(payload):
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     fx_usd = payload["fx"]["USD"]
@@ -380,3 +380,4 @@ def generate_rss_feed(payload):
 </rss>"""
     with open("feed.xml", "w", encoding="utf-8") as f:
         f.write(rss)
+
