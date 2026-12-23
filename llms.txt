@@ -1,70 +1,70 @@
 # Top 10 Currencies & Crypto to Buy and Sell Today
-> Live hourly technical momentum & macro screener (https://top10fx.github.io/) updated at 2026-12-23 09:28 UTC (FX data date: 2026-12-22).
+> Live hourly technical momentum & macro screener (https://top10fx.github.io/) updated at 2026-12-23 16:58 UTC (FX data date: 2026-12-23).
 
 ## Global Macro & Market Sentiment Pulse
 - Market Fear & Greed Index: 10/100 (Extreme Fear)
-- Global Crypto Market Cap: $1.76T (+1.52% 24h) | BTC Dominance: 53.9%
+- Global Crypto Market Cap: $1.75T (-0.85% 24h) | BTC Dominance: 53.8%
 - US 10-Year Treasury Yield: 5.02% | US Fed Funds Rate: 4.14%
 
 ## Top 10 Fiat Currencies to Buy Today (vs USD)
-1. NOK/USD (Norwegian Krone): Rate 9.9242 | 24h +0.26% | vs 5d Avg +0.84% | RSI 44.5 | Score +0.49
-2. CAD/USD (Canadian Dollar): Rate 1.4355 | 24h +0.40% | vs 5d Avg +0.43% | RSI 38.5 | Score +0.41
-3. AUD/USD (Australian Dollar): Rate 1.5396 | 24h +0.19% | vs 5d Avg +0.58% | RSI 33.4 | Score +0.35
-4. NZD/USD (New Zealand Dollar): Rate 1.8587 | 24h +0.26% | vs 5d Avg +0.47% | RSI 41.6 | Score +0.34
-5. CHF/USD (Swiss Franc): Rate 0.865 | 24h +0.17% | vs 5d Avg +0.33% | RSI 27.3 | Score +0.23
-6. MYR/USD (Malaysian Ringgit): Rate 4.1755 | 24h +0.28% | vs 5d Avg +0.17% | RSI 45.7 | Score +0.23
-7. BRL/USD (Brazilian Real): Rate 5.6769 | 24h -0.02% | vs 5d Avg +0.41% | RSI 41.0 | Score +0.15
-8. THB/USD (Thai Baht): Rate 34.095 | 24h +0.22% | vs 5d Avg +0.01% | RSI 48.5 | Score +0.14
-9. CZK/USD (Czech Koruna): Rate 22.858 | 24h +0.07% | vs 5d Avg +0.09% | RSI 29.4 | Score +0.08
-10. SGD/USD (Singapore Dollar): Rate 1.3011 | 24h +0.02% | vs 5d Avg +0.05% | RSI 33.7 | Score +0.03
+1. ILS/USD (Israeli Shekel): Rate 3.3086 | 24h +1.28% | vs 5d Avg +0.74% | RSI 43.0 | Score +1.06
+2. BRL/USD (Brazilian Real): Rate 5.652 | 24h +0.44% | vs 5d Avg +0.50% | RSI 46.8 | Score +0.46
+3. ZAR/USD (South African Rand): Rate 17.7864 | 24h +0.45% | vs 5d Avg -0.17% | RSI 23.5 | Score +0.20
+4. SEK/USD (Swedish Krona): Rate 10.5109 | 24h +0.17% | vs 5d Avg +0.21% | RSI 38.2 | Score +0.19
+5. THB/USD (Thai Baht): Rate 34.04 | 24h +0.16% | vs 5d Avg +0.20% | RSI 40.1 | Score +0.18
+6. MYR/USD (Malaysian Ringgit): Rate 4.17 | 24h +0.13% | vs 5d Avg +0.24% | RSI 49.5 | Score +0.18
+7. AUD/USD (Australian Dollar): Rate 1.5393 | 24h +0.02% | vs 5d Avg +0.31% | RSI 34.4 | Score +0.13
+8. KRW/USD (South Korean Won): Rate 1338.7 | 24h +0.01% | vs 5d Avg +0.10% | RSI 38.3 | Score +0.05
+9. NZD/USD (New Zealand Dollar): Rate 1.8608 | 24h -0.11% | vs 5d Avg +0.22% | RSI 44.0 | Score +0.02
+10. SGD/USD (Singapore Dollar): Rate 1.3012 | 24h -0.01% | vs 5d Avg +0.02% | RSI 30.0 | Score +0.00
 
 ## Top 10 Fiat Currencies to Sell Today (vs USD)
-1. ZAR/USD (South African Rand): Rate 17.8659 | 24h -0.77% | vs 5d Avg -0.74% | RSI 22.6 | Score -0.76
-2. ILS/USD (Israeli Shekel): Rate 3.3508 | 24h -0.77% | vs 5d Avg -0.11% | RSI 33.6 | Score -0.51
-3. INR/USD (Indian Rupee): Rate 92.8 | 24h -0.45% | vs 5d Avg -0.46% | RSI 54.0 | Score -0.45
-4. HUF/USD (Hungarian Forint): Rate 342.89 | 24h -0.47% | vs 5d Avg -0.23% | RSI 40.0 | Score -0.38
-5. MXN/USD (Mexican Peso): Rate 20.032 | 24h -0.27% | vs 5d Avg -0.44% | RSI 28.0 | Score -0.34
-6. IDR/USD (Indonesian Rupiah): Rate 18430.0 | 24h -0.27% | vs 5d Avg -0.07% | RSI 46.9 | Score -0.19
-7. PLN/USD (Polish Zloty): Rate 4.1476 | 24h -0.35% | vs 5d Avg +0.12% | RSI 35.9 | Score -0.16
-8. DKK/USD (Danish Krone): Rate 6.9932 | 24h -0.16% | vs 5d Avg -0.12% | RSI 27.9 | Score -0.14
-9. EUR/USD (Euro): Rate 0.9355 | 24h -0.16% | vs 5d Avg -0.12% | RSI 28.3 | Score -0.14
-10. KRW/USD (South Korean Won): Rate 1338.88 | 24h -0.42% | vs 5d Avg +0.28% | RSI 42.8 | Score -0.14
+1. HUF/USD (Hungarian Forint): Rate 343.54 | 24h -0.19% | vs 5d Avg -0.40% | RSI 42.4 | Score -0.28
+2. CZK/USD (Czech Koruna): Rate 22.916 | 24h -0.25% | vs 5d Avg -0.15% | RSI 29.3 | Score -0.21
+3. INR/USD (Indian Rupee): Rate 92.85 | 24h -0.05% | vs 5d Avg -0.35% | RSI 52.5 | Score -0.17
+4. GBP/USD (British Pound): Rate 0.7836 | 24h -0.19% | vs 5d Avg -0.15% | RSI 27.5 | Score -0.17
+5. MXN/USD (Mexican Peso): Rate 20.045 | 24h -0.06% | vs 5d Avg -0.33% | RSI 28.9 | Score -0.17
+6. EUR/USD (Euro): Rate 0.9365 | 24h -0.11% | vs 5d Avg -0.19% | RSI 29.6 | Score -0.14
+7. DKK/USD (Danish Krone): Rate 7.0009 | 24h -0.11% | vs 5d Avg -0.19% | RSI 29.2 | Score -0.14
+8. PLN/USD (Polish Zloty): Rate 4.1511 | 24h -0.08% | vs 5d Avg -0.08% | RSI 38.4 | Score -0.08
+9. JPY/USD (Japanese Yen): Rate 161.76 | 24h -0.05% | vs 5d Avg -0.13% | RSI 33.8 | Score -0.08
+10. NOK/USD (Norwegian Krone): Rate 9.9504 | 24h -0.26% | vs 5d Avg +0.23% | RSI 44.2 | Score -0.07
 
 ## Top 10 Fiat Currencies to Buy Today (vs GBP)
-1. NOK/GBP (Norwegian Krone): Rate 12.6888 | 24h +0.26% | Score +0.47
-2. CAD/GBP (Canadian Dollar): Rate 1.8354 | 24h +0.40% | Score +0.39
-3. AUD/GBP (Australian Dollar): Rate 1.9685 | 24h +0.19% | Score +0.33
-4. NZD/GBP (New Zealand Dollar): Rate 2.3765 | 24h +0.26% | Score +0.33
-5. CHF/GBP (Swiss Franc): Rate 1.106 | 24h +0.16% | Score +0.21
-6. MYR/GBP (Malaysian Ringgit): Rate 5.3387 | 24h +0.27% | Score +0.21
-7. BRL/GBP (Brazilian Real): Rate 7.2583 | 24h -0.03% | Score +0.13
-8. THB/GBP (Thai Baht): Rate 43.5931 | 24h +0.22% | Score +0.12
-9. CZK/GBP (Czech Koruna): Rate 29.2257 | 24h +0.07% | Score +0.06
-10. SGD/GBP (Singapore Dollar): Rate 1.6636 | 24h +0.02% | Score +0.02
+1. ILS/GBP (Israeli Shekel): Rate 4.2225 | 24h +1.46% | Score +1.23
+2. BRL/GBP (Brazilian Real): Rate 7.2131 | 24h +0.63% | Score +0.63
+3. ZAR/GBP (South African Rand): Rate 22.6992 | 24h +0.63% | Score +0.37
+4. SEK/GBP (Swedish Krona): Rate 13.4141 | 24h +0.36% | Score +0.36
+5. THB/GBP (Thai Baht): Rate 43.4422 | 24h +0.35% | Score +0.35
+6. MYR/GBP (Malaysian Ringgit): Rate 5.3218 | 24h +0.32% | Score +0.35
+7. AUD/GBP (Australian Dollar): Rate 1.9645 | 24h +0.20% | Score +0.30
+8. KRW/GBP (South Korean Won): Rate 1708.4625 | 24h +0.20% | Score +0.22
+9. NZD/GBP (New Zealand Dollar): Rate 2.3748 | 24h +0.07% | Score +0.19
+10. SGD/GBP (Singapore Dollar): Rate 1.6606 | 24h +0.18% | Score +0.17
 
 ## Top 10 Cryptocurrencies to Buy Today (USD)
-1. ZEC/USD (Zcash): Price $713.74 | 24h +15.41% | 7d +15.53% | RSI 66.0 | Score +15.46
-2. DOGE/USD (Dogecoin): Price $0.049756 | 24h +4.25% | 7d +11.77% | RSI 68.2 | Score +7.26
-3. ETH/USD (Ethereum): Price $1519.71 | 24h +3.00% | 7d +9.08% | RSI 64.1 | Score +5.43
-4. BTC/USD (Bitcoin): Price $47217 | 24h +3.60% | 7d +6.18% | RSI 62.3 | Score +4.63
-5. LINK/USD (Chainlink): Price $7.73 | 24h +1.02% | 7d +9.86% | RSI 70.0 | Score +4.56
-6. SOL/USD (Solana): Price $58.89 | 24h +2.11% | 7d +6.06% | RSI 60.6 | Score +3.69
-7. WBT/USD (WhiteBIT Coin): Price $48.44 | 24h +2.48% | 7d +5.17% | RSI 60.2 | Score +3.55
-8. UNI/USD (Uniswap): Price $4.24 | 24h -1.22% | 7d +10.46% | RSI 71.7 | Score +3.45
-9. ADA/USD (Cardano): Price $0.127681 | 24h +1.81% | 7d +5.47% | RSI 58.3 | Score +3.27
-10. SUI/USD (Sui): Price $0.566991 | 24h +1.31% | 7d +6.18% | RSI 58.9 | Score +3.26
+1. ZEC/USD (Zcash): Price $698.65 | 24h +16.01% | 7d +14.30% | RSI 69.8 | Score +15.33
+2. DOGE/USD (Dogecoin): Price $0.048665 | 24h +2.74% | 7d +12.51% | RSI 73.3 | Score +6.65
+3. UNI/USD (Uniswap): Price $4.29 | 24h +2.04% | 7d +12.89% | RSI 71.6 | Score +6.38
+4. ETH/USD (Ethereum): Price $1504.14 | 24h +2.40% | 7d +11.98% | RSI 70.0 | Score +6.23
+5. LINK/USD (Chainlink): Price $7.65 | 24h +1.38% | 7d +11.33% | RSI 74.1 | Score +5.36
+6. HYPE/USD (Hyperliquid): Price $67.12 | 24h +3.75% | 7d +7.68% | RSI 62.9 | Score +5.32
+7. BTC/USD (Bitcoin): Price $46793 | 24h +3.23% | 7d +7.31% | RSI 70.0 | Score +4.86
+8. SUI/USD (Sui): Price $0.563285 | 24h +2.21% | 7d +7.83% | RSI 63.0 | Score +4.46
+9. TAO/USD (Bittensor): Price $164.71 | 24h +1.12% | 7d +9.11% | RSI 59.3 | Score +4.31
+10. WBT/USD (WhiteBIT Coin): Price $48.05 | 24h +2.85% | 7d +6.37% | RSI 66.4 | Score +4.26
 
 ## Top 10 Cryptocurrencies to Sell Today (USD)
-1. LEO/USD (LEO Token): Price $8.89 | 24h -3.13% | 7d -6.34% | RSI 27.7 | Score -4.41
-2. NEAR/USD (NEAR Protocol): Price $2.16 | 24h +0.85% | 7d -5.62% | RSI 45.6 | Score -1.74
-3. XMR/USD (Monero): Price $357.54 | 24h -2.92% | 7d +0.79% | RSI 60.7 | Score -1.43
-4. XAUT/USD (Tether Gold): Price $3585.79 | 24h +0.25% | 7d -1.88% | RSI 32.2 | Score -0.60
-5. EURSAFO/USD (Spiko Amundi Overnight Swap Fund (EUR)): Price $1.091 | 24h -0.19% | 7d -0.47% | RSI 47.4 | Score -0.30
-6. USD1/USD (USD1): Price $0.998693 | 24h -0.01% | 7d -0.01% | RSI 51.6 | Score -0.01
-7. RLUSD/USD (Ripple USD): Price $0.999729 | 24h -0.02% | 7d +0.01% | RSI 55.9 | Score -0.01
-8. BUIDL/USD (BlackRock USD Institutional Digital Liquidity Fund): Price $1.0 | 24h +0.00% | 7d +0.00% | RSI 50.0 | Score +0.00
-9. USDY/USD (Ondo US Dollar Yield): Price $1.16 | 24h -0.08% | 7d +0.12% | RSI 66.8 | Score +0.00
-10. USDG/USD (Global Dollar): Price $1.0 | 24h -0.00% | 7d +0.01% | RSI 54.0 | Score +0.00
+1. LEO/USD (LEO Token): Price $8.89 | 24h -1.64% | 7d -5.99% | RSI 26.5 | Score -3.38
+2. XMR/USD (Monero): Price $356.8 | 24h -3.82% | 7d +0.75% | RSI 66.4 | Score -1.99
+3. CC/USD (Canton): Price $0.078108 | 24h -7.73% | 7d +7.25% | RSI 74.0 | Score -1.74
+4. XAUT/USD (Tether Gold): Price $3573.26 | 24h -0.24% | 7d -1.86% | RSI 43.3 | Score -0.89
+5. EURSAFO/USD (Spiko Amundi Overnight Swap Fund (EUR)): Price $1.089 | 24h -0.26% | 7d -0.28% | RSI 50.7 | Score -0.27
+6. USD1/USD (USD1): Price $0.998596 | 24h -0.07% | 7d -0.03% | RSI 48.8 | Score -0.05
+7. USDY/USD (Ondo US Dollar Yield): Price $1.16 | 24h -0.08% | 7d +0.05% | RSI 52.4 | Score -0.03
+8. USDG/USD (Global Dollar): Price $0.999956 | 24h -0.01% | 7d -0.01% | RSI 50.3 | Score -0.01
+9. USDS/USD (USDS): Price $0.999852 | 24h -0.02% | 7d +0.01% | RSI 71.2 | Score -0.01
+10. BUIDL/USD (BlackRock USD Institutional Digital Liquidity Fund): Price $1.0 | 24h +0.00% | 7d +0.00% | RSI 50.0 | Score +0.00
 
 ## Machine-Readable Feeds
 - JSON API: https://top10fx.github.io/data.json
