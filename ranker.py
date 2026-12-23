@@ -437,36 +437,7 @@ def generate_rss_feed(payload):
     with open("feed.xml", "w", encoding="utf-8") as f:
         f.write(rss)
 
-def main():
-    macro_data = get_macro_and_sentiment()
-    fx_date, usd_to_gbp, fx_data = get_fx_rankings()
-    crypto_data = get_crypto_rankings(usd_to_gbp)
-
-    payload = {
-        "market_date": fx_date,
-        "updated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-        "usd_to_gbp": round(usd_to_gbp, 4),
-        "macro": macro_data,
-        "fx": fx_data,
-        "crypto": crypto_data
-    }
-
-    with open("data.json", "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2)
-
-    generate_seo_and_ai_files(payload)
-    generate_rss_feed(payload)
-    generate_programmatic_pair_pages(payload)
-    print(f"Generated full Macro + FX + Crypto + SEO suite ({payload['updated_utc']})")
-
-if __name__ == "__main__":
-    main()
-
-
-
-
 def generate_programmatic_pair_pages(payload):
-    # Collect all scored items across FX (USD & GBP) and Crypto (USD & GBP)
     all_items = {}
     for cat in ["fx", "crypto"]:
         for base in ["USD", "GBP"]:
@@ -484,7 +455,6 @@ def generate_programmatic_pair_pages(payload):
                             "item": item
                         }
 
-    # Pick top 12 high-traffic pairs to generate dedicated SEO pages
     priority_slugs = [
         "gbp-usd.html", "eur-usd.html", "jpy-usd.html", "aud-usd.html", "cad-usd.html", "chf-usd.html",
         "eur-gbp.html", "jpy-gbp.html", "btc-usd.html", "eth-usd.html", "sol-usd.html", "btc-gbp.html"
@@ -498,6 +468,7 @@ def generate_programmatic_pair_pages(payload):
 
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     generated_slugs = []
+    paypal_link = "https://" + "paypal.me/dungavhai"
 
     for entry in chosen:
         it = entry["item"]
@@ -553,7 +524,7 @@ def generate_programmatic_pair_pages(payload):
       <p><strong>Technical Summary:</strong> {it['pair']} ({it['name']}) is currently ranked <strong>#{entry['rank']}</strong> in our <strong>{entry['signal']}</strong> list with a composite momentum score of <strong>{it['score']:+.2f}</strong> and a 14-period RSI of <strong>{it.get('rsi', 50)}</strong>. Data updates automatically every hour.</p>
       <div style="margin-top:16px;">
         <a href="https://wise.com" target="_blank" rel="noopener noreferrer nofollow sponsored" class="cta">Convert {it['pair']} at Mid-Market Rate &rarr;</a>
-        <a href="https://paypal.me" target="_blank" rel="noopener noreferrer" class="sup">☕ Support Free Screener</a>
+        <a href="{paypal_link}" target="_blank" rel="noopener noreferrer" class="sup">☕ Support Free Screener</a>
       </div>
     </div>
     <footer>
@@ -565,7 +536,6 @@ def generate_programmatic_pair_pages(payload):
         with open(slug, "w", encoding="utf-8") as pf:
             pf.write(page_html)
 
-    # Inject pair chip links into index.html
     chips_html = "\n        ".join([f'<a class="pair-chip" href="{SITE_URL}/{e["slug"]}">{e["item"]["pair"]} ({e["item"]["change_24h"]:+.2f}%)</a>' for e in chosen])
     with open("index.html", "r", encoding="utf-8") as idxf:
         idx_content = idxf.read()
@@ -573,7 +543,6 @@ def generate_programmatic_pair_pages(payload):
     with open("index.html", "w", encoding="utf-8") as idxf:
         idxf.write(idx_content)
 
-    # Expand sitemap.xml with all generated programmatic pair pages
     extra_urls = "\n".join([
         f"  <url>\n    <loc>{SITE_URL}/{s}</loc>\n    <lastmod>{now_iso}</lastmod>\n    <changefreq>hourly</changefreq>\n    <priority>0.85</priority>\n  </url>"
         for s in generated_slugs
@@ -583,3 +552,29 @@ def generate_programmatic_pair_pages(payload):
     sm = sm.replace("</urlset>", f"{extra_urls}\n</urlset>")
     with open("sitemap.xml", "w", encoding="utf-8") as smf:
         smf.write(sm)
+
+def main():
+    macro_data = get_macro_and_sentiment()
+    fx_date, usd_to_gbp, fx_data = get_fx_rankings()
+    crypto_data = get_crypto_rankings(usd_to_gbp)
+
+    payload = {
+        "market_date": fx_date,
+        "updated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "usd_to_gbp": round(usd_to_gbp, 4),
+        "macro": macro_data,
+        "fx": fx_data,
+        "crypto": crypto_data
+    }
+
+    with open("data.json", "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2)
+
+    generate_seo_and_ai_files(payload)
+    generate_rss_feed(payload)
+    generate_programmatic_pair_pages(payload)
+    print(f"Generated full Macro + FX + Crypto + SEO suite ({payload['updated_utc']})")
+
+if __name__ == "__main__":
+    main()
+
