@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Top 10 Currencies Screener</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.12);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.12);
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.5; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 28px; }
+    h1 { font-size: 1.9rem; margin-bottom: 6px; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .card h2 { font-size: 1.2rem; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .buy-title { color: var(--green); }
+    .sell-title { color: var(--red); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th { text-align: left; color: var(--muted); font-weight: 600; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+    td { padding: 10px 6px; border-bottom: 1px solid rgba(51,65,85,0.5); }
+    tr:last-child td { border-bottom: none; }
+    .pos { color: var(--green); font-weight: 600; }
+    .neg { color: var(--red); font-weight: 600; }
+    .badge { padding: 3px 8px; border-radius: 6px; font-size: 0.82rem; font-weight: 700; }
+    .badge-buy { background: var(--green-bg); color: var(--green); }
+    .badge-sell { background: var(--red-bg); color: var(--red); }
+    footer { margin-top: 28px; text-align: center; color: var(--muted); font-size: 0.8rem; max-width: 760px; margin-left: auto; margin-right: auto; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Daily Top 10 Currencies Screener</h1>
+      <p class="meta" id="status">Loading latest market rankings...</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2 class="buy-title">Top 10 Currencies to Buy (Bullish Momentum)</h2>
+        <table>
+          <thead>
+            <tr><th>#</th><th>Pair</th><th>24h %</th><th>vs 5d Avg</th><th>Score</th></tr>
+          </thead>
+          <tbody id="buy-table"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2 class="sell-title">Top 10 Currencies to Sell (Bearish Momentum)</h2>
+        <table>
+          <thead>
+            <tr><th>#</th><th>Pair</th><th>24h %</th><th>vs 5d Avg</th><th>Score</th></tr>
+          </thead>
+          <tbody id="sell-table"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer>
+      <p><strong>Disclaimer:</strong> Automated technical momentum screener based on public ECB reference exchange rates. Provided for informational purposes only and does not constitute financial or investment advice.</p>
+    </footer>
+  </div>
+
+  <script>
+    function fmt(val) {
+      const sign = val > 0 ? "+" : "";
+      return `${sign}${val.toFixed(2)}%`;
+    }
+
+    function renderRows(items, tableId, isBuy) {
+      const tbody = document.getElementById(tableId);
+      tbody.innerHTML = items.map((item, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${item.pair}</strong></td>
+          <td class="${item.change_24h >= 0 ? 'pos' : 'neg'}">${fmt(item.change_24h)}</td>
+          <td class="${item.vs_5d_avg >= 0 ? 'pos' : 'neg'}">${fmt(item.vs_5d_avg)}</td>
+          <td><span class="badge ${isBuy ? 'badge-buy' : 'badge-sell'}">${item.score > 0 ? '+' : ''}${item.score.toFixed(3)}</span></td>
+        </tr>
+      `).join("");
+    }
+
+    fetch("data.json?t=" + Date.now())
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("status").textContent =
+          `Market Data Date: ${data.market_date} • Auto-Updated: ${data.updated_utc}`;
+        renderRows(data.top_10_buy, "buy-table", true);
+        renderRows(data.top_10_sell, "sell-table", false);
+      })
+      .catch(() => {
+        document.getElementById("status").textContent = "Unable to load rankings right now.";
+      });
+  </script>
+</body>
+</html>
