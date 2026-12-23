@@ -268,7 +268,7 @@ def generate_seo_and_ai_files(payload):
     cr_sell = cr_usd["top_10_sell"][0]
 
     try:
-        with open("affiliates.json", "r", encoding="utf-8") as af:
+        with open("affiliates.json", "r", encoding="utf-8-sig") as af:
             aff_json = json.dumps(json.load(af))
     except Exception:
         aff_json = '{"fx":[],"crypto":[]}'
@@ -594,7 +594,7 @@ def generate_csv_and_resources_page(payload):
 
     # 2. Generate dedicated commercial SEO page: resources.html
     try:
-        with open("affiliates.json", "r", encoding="utf-8") as af:
+        with open("affiliates.json", "r", encoding="utf-8-sig") as af:
             aff = json.load(af)
     except Exception:
         aff = {"fx": [], "crypto": []}
@@ -1210,6 +1210,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 
