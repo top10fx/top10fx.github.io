@@ -490,6 +490,8 @@
     <script>
 (function() {
   var INITIAL_DATA = {{SSR_DATA_JSON}};
+  var AFFILIATE_DATA = {{SSR_AFFILIATES_JSON}};
+
   var FX_NAMES = {
     USD: "US Dollar", EUR: "Euro", GBP: "British Pound", JPY: "Japanese Yen", AUD: "Australian Dollar",
     CAD: "Canadian Dollar", CHF: "Swiss Franc", NZD: "New Zealand Dollar", SEK: "Swedish Krona",
@@ -501,31 +503,6 @@
   };
 
   var fullData = INITIAL_DATA;
-  var AFFILIATE_DATA = {{SSR_AFFILIATES_JSON}};
-
-  function renderPartners() {
-    var grid = byId("partner-grid");
-    var heading = byId("partner-heading");
-    if (!grid || !AFFILIATE_DATA) return;
-    var list = AFFILIATE_DATA[currentCategory] || [];
-    if (heading) {
-      heading.textContent = currentCategory === "crypto"
-        ? "Platforms to Buy & Trade Top Cryptocurrencies"
-        : "Platforms to Convert & Trade Currencies";
-    }
-    grid.innerHTML = list.map(function(p) {
-      return '<div class="partner-box">' +
-        '<div>' +
-          '<div class="partner-top"><strong>' + p.name + '</strong><span class="partner-tag">' + p.tag + '</span></div>' +
-          '<p style="margin-top:8px;">' + p.desc + '</p>' +
-        '</div>' +
-        '<div>' +
-          '<a href="' + p.url + '" target="_blank" rel="noopener noreferrer nofollow sponsored" class="partner-cta">' + p.cta + ' &rarr;</a>' +
-          '<div class="risk-note" style="margin-top:10px;">' + p.warning + '</div>' +
-        '</div>' +
-      '</div>';
-    }).join("");
-  }
   var currentCategory = "fx";
   var currentBase = "USD";
 
@@ -541,18 +518,16 @@
 
   function switchCategory(cat) {
     currentCategory = cat;
-    var tf = byId("tab-fx"), tc = byId("tab-crypto");
-    if (tf) tf.classList.toggle("active", cat === "fx");
-    if (tc) tc.classList.toggle("active", cat === "crypto");
+    if (byId("tab-fx")) byId("tab-fx").classList.toggle("active", cat === "fx");
+    if (byId("tab-crypto")) byId("tab-crypto").classList.toggle("active", cat === "crypto");
     updateHeaders();
     renderAll();
   }
 
   function switchBase(base) {
     currentBase = base;
-    var bu = byId("base-usd"), bg = byId("base-gbp");
-    if (bu) bu.classList.toggle("active", base === "USD");
-    if (bg) bg.classList.toggle("active", base === "GBP");
+    if (byId("base-usd")) byId("base-usd").classList.toggle("active", base === "USD");
+    if (byId("base-gbp")) byId("base-gbp").classList.toggle("active", base === "GBP");
     updateHeaders();
     renderAll();
   }
@@ -592,6 +567,61 @@
     }).join(" ");
     var stroke = isPositive ? "#10b981" : "#ef4444";
     return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '"><polyline fill="none" stroke="' + stroke + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="' + coords + '"/></svg>';
+  }
+
+  function renderPartners() {
+    var grid = byId("partner-grid");
+    var heading = byId("partner-heading");
+    if (!grid || !AFFILIATE_DATA) return;
+    var list = AFFILIATE_DATA[currentCategory] || [];
+    if (heading) {
+      heading.textContent = currentCategory === "crypto"
+        ? "Platforms to Buy & Trade Top Cryptocurrencies"
+        : "Platforms to Convert & Trade Currencies";
+    }
+    grid.innerHTML = list.map(function(p) {
+      return '<div class="partner-box">' +
+        '<div>' +
+          '<div class="partner-top"><strong>' + p.name + '</strong><span class="partner-tag">' + p.tag + '</span></div>' +
+          '<p style="margin-top:8px;">' + p.desc + '</p>' +
+        '</div>' +
+        '<div>' +
+          '<a href="' + p.url + '" target="_blank" rel="noopener noreferrer nofollow sponsored" class="partner-cta">' + p.cta + ' &rarr;</a>' +
+          '<div class="risk-note" style="margin-top:10px;">' + p.warning + '</div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  function updateCalculators() {
+    var amtEl = byId("conv-amount"), fromEl = byId("conv-from"), toEl = byId("conv-to"), outEl = byId("conv-output");
+    if (amtEl && fromEl && toEl && outEl && fullData && fullData.fx) {
+      var amt = parseFloat(amtEl.value) || 0;
+      var f = fromEl.value, t = toEl.value;
+      var ratesToUsd = { USD: 1.0, GBP: fullData.usd_to_gbp ? (1 / fullData.usd_to_gbp) : 1.27 };
+      var usdList = (fullData.fx.USD.top_10_buy || []).concat(fullData.fx.USD.top_10_sell || []);
+      usdList.forEach(function(item) {
+        if (item.symbol && item.rate) ratesToUsd[item.symbol] = 1.0 / item.rate;
+      });
+      if (f === t) {
+        outEl.textContent = amt.toFixed(2) + " " + t;
+      } else if (ratesToUsd[f] && ratesToUsd[t]) {
+        var converted = (amt * ratesToUsd[f]) / ratesToUsd[t];
+        outEl.textContent = amt.toLocaleString() + " " + f + " = " + converted.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 4 }) + " " + t;
+      } else {
+        outEl.textContent = "Select USD, GBP, or active top pair";
+      }
+    }
+
+    var balEl = byId("risk-balance"), pctEl = byId("risk-pct"), stopEl = byId("risk-stop"), riskOut = byId("risk-output");
+    if (balEl && pctEl && stopEl && riskOut) {
+      var bal = parseFloat(balEl.value) || 0;
+      var rPct = parseFloat(pctEl.value) || 0;
+      var sPct = parseFloat(stopEl.value) || 0;
+      var maxLoss = bal * (rPct / 100);
+      var posSize = sPct > 0 ? (maxLoss / (sPct / 100)) : 0;
+      riskOut.textContent = "Max Risk: " + maxLoss.toFixed(2) + " | Position Size: " + posSize.toFixed(2);
+    }
   }
 
   function renderAll() {
@@ -657,41 +687,6 @@
     }).join("");
   }
 
-  window.switchCategory = switchCategory;
-  window.switchBase = switchBase;
-  window.toggleTheme = toggleTheme;
-
-    function updateCalculators() {
-    var amtEl = byId("conv-amount"), fromEl = byId("conv-from"), toEl = byId("conv-to"), outEl = byId("conv-output");
-    if (amtEl && fromEl && toEl && outEl && fullData && fullData.fx) {
-      var amt = parseFloat(amtEl.value) || 0;
-      var f = fromEl.value, t = toEl.value;
-      var ratesToUsd = { USD: 1.0, GBP: fullData.usd_to_gbp ? (1 / fullData.usd_to_gbp) : 1.27 };
-      var usdList = (fullData.fx.USD.top_10_buy || []).concat(fullData.fx.USD.top_10_sell || []);
-      usdList.forEach(function(item) {
-        if (item.symbol && item.rate) ratesToUsd[item.symbol] = 1.0 / item.rate;
-      });
-      if (f === t) {
-        outEl.textContent = amt.toFixed(2) + " " + t;
-      } else if (ratesToUsd[f] && ratesToUsd[t]) {
-        var converted = (amt * ratesToUsd[f]) / ratesToUsd[t];
-        outEl.textContent = amt.toLocaleString() + " " + f + " = " + converted.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 4 }) + " " + t;
-      } else {
-        outEl.textContent = "Select USD, GBP, or active top pair";
-      }
-    }
-
-    var balEl = byId("risk-balance"), pctEl = byId("risk-pct"), stopEl = byId("risk-stop"), riskOut = byId("risk-output");
-    if (balEl && pctEl && stopEl && riskOut) {
-      var bal = parseFloat(balEl.value) || 0;
-      var rPct = parseFloat(pctEl.value) || 0;
-      var sPct = parseFloat(stopEl.value) || 0;
-      var maxLoss = bal * (rPct / 100);
-      var posSize = sPct > 0 ? (maxLoss / (sPct / 100)) : 0;
-      riskOut.textContent = "Max Risk: " + maxLoss.toFixed(2) + " | Position Size: " + posSize.toFixed(2);
-    }
-  }
-
   function init() {
     try {
       if (localStorage.getItem("fx_theme") === "dark") {
@@ -707,7 +702,12 @@
     if (byId("themeBtn")) byId("themeBtn").addEventListener("click", toggleTheme);
     if (byId("searchInput")) byId("searchInput").addEventListener("input", renderAll);
 
-    ["conv-amount","conv-from","conv-to","risk-balance","risk-pct","risk-stop"].forEach(function(id){ if(byId(id)) byId(id).addEventListener("input", updateCalculators); }); updateCalculators(); if (fullData) {
+    ["conv-amount", "conv-from", "conv-to", "risk-balance", "risk-pct", "risk-stop"].forEach(function(id) {
+      if (byId(id)) byId(id).addEventListener("input", updateCalculators);
+    });
+
+    updateCalculators();
+    if (fullData) {
       updateHeaders();
       renderAll();
     }
@@ -722,12 +722,3 @@
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
