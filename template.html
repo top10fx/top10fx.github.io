@@ -241,6 +241,17 @@
     .tf-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 10px; }
     .tf-example { background: var(--card-header); border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 12px; font-size: 0.82rem; color: var(--text); line-height: 1.55; }
     .tf-note { font-size: 0.74rem; color: var(--muted); margin-top: -12px; margin-bottom: 22px; }
+      /* Live Converter & Position Calculator */
+    .calc-section { margin-top: 24px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; box-shadow: var(--shadow); }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-top: 12px; }
+    .calc-box { background: var(--card-header); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .calc-box h4 { font-size: 0.96rem; font-weight: 800; margin-bottom: 10px; }
+    .calc-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .calc-input, .calc-select { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.86rem; flex: 1; min-width: 95px; }
+    .calc-result { font-size: 1.05rem; font-weight: 800; color: var(--accent); padding: 10px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pair-links { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .pair-chip { font-size: 0.78rem; font-weight: 700; padding: 5px 10px; border-radius: 8px; background: var(--card-header); border: 1px solid var(--border); color: var(--text); text-decoration: none; transition: border-color 0.15s; }
+    .pair-chip:hover { border-color: var(--accent); color: var(--accent); }
   </style>
 </head>
 <body>
@@ -304,6 +315,57 @@
         </table>
       </section>
     </main>
+
+        <section class="calc-section" aria-label="Live FX and Crypto Calculators">
+      <div class="partner-hdr">
+        <h3>Live Currency Converter &amp; Trader Risk Calculator</h3>
+        <span class="disclosure-pill">Uses live hourly ECB &amp; CoinGecko rates</span>
+      </div>
+      <div class="calc-grid">
+        <div class="calc-box">
+          <h4>💱 Instant FX &amp; Crypto Converter</h4>
+          <div class="calc-row">
+            <input type="number" id="conv-amount" class="calc-input" value="1000" min="0" step="any" />
+            <select id="conv-from" class="calc-select">
+              <option value="GBP">GBP (£)</option>
+              <option value="USD" selected>USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+            </select>
+            <select id="conv-to" class="calc-select">
+              <option value="GBP" selected>GBP (£)</option>
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="JPY">JPY (¥)</option>
+              <option value="AUD">AUD ($)</option>
+              <option value="CAD">CAD ($)</option>
+              <option value="CHF">CHF</option>
+              <option value="INR">INR (₹)</option>
+            </select>
+          </div>
+          <div class="calc-result">
+            <span id="conv-output">—</span>
+            <a href="https://wise.com" target="_blank" rel="noopener noreferrer nofollow sponsored" style="font-size:0.76rem;color:var(--green);text-decoration:none;font-weight:700;">Convert Low-Fee &rarr;</a>
+          </div>
+        </div>
+
+        <div class="calc-box">
+          <h4>🛡️ Position Size &amp; Risk Calculator</h4>
+          <div class="calc-row">
+            <input type="number" id="risk-balance" class="calc-input" value="5000" placeholder="Account Balance" />
+            <input type="number" id="risk-pct" class="calc-input" value="1" step="0.1" placeholder="Risk %" />
+            <input type="number" id="risk-stop" class="calc-input" value="1.5" step="0.1" placeholder="Stop Loss %" />
+          </div>
+          <div class="calc-result">
+            <span id="risk-output">Max Risk: $50.00 | Position: $3,333.33</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pair-links">
+        <span style="font-size:0.78rem;color:var(--muted);font-weight:700;align-self:center;margin-right:4px;">Live Pair Analysis:</span>
+        {{SSR_PAIR_LINKS}}
+      </div>
+    </section>
 
     <section class="partner-section" aria-label="Execution and Transfer Platforms">
       <div class="partner-hdr">
@@ -596,6 +658,37 @@
   window.switchBase = switchBase;
   window.toggleTheme = toggleTheme;
 
+    function updateCalculators() {
+    var amtEl = byId("conv-amount"), fromEl = byId("conv-from"), toEl = byId("conv-to"), outEl = byId("conv-output");
+    if (amtEl && fromEl && toEl && outEl && fullData && fullData.fx) {
+      var amt = parseFloat(amtEl.value) || 0;
+      var f = fromEl.value, t = toEl.value;
+      var ratesToUsd = { USD: 1.0, GBP: fullData.usd_to_gbp ? (1 / fullData.usd_to_gbp) : 1.27 };
+      var usdList = (fullData.fx.USD.top_10_buy || []).concat(fullData.fx.USD.top_10_sell || []);
+      usdList.forEach(function(item) {
+        if (item.symbol && item.rate) ratesToUsd[item.symbol] = 1.0 / item.rate;
+      });
+      if (f === t) {
+        outEl.textContent = amt.toFixed(2) + " " + t;
+      } else if (ratesToUsd[f] && ratesToUsd[t]) {
+        var converted = (amt * ratesToUsd[f]) / ratesToUsd[t];
+        outEl.textContent = amt.toLocaleString() + " " + f + " = " + converted.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 4 }) + " " + t;
+      } else {
+        outEl.textContent = "Select USD, GBP, or active top pair";
+      }
+    }
+
+    var balEl = byId("risk-balance"), pctEl = byId("risk-pct"), stopEl = byId("risk-stop"), riskOut = byId("risk-output");
+    if (balEl && pctEl && stopEl && riskOut) {
+      var bal = parseFloat(balEl.value) || 0;
+      var rPct = parseFloat(pctEl.value) || 0;
+      var sPct = parseFloat(stopEl.value) || 0;
+      var maxLoss = bal * (rPct / 100);
+      var posSize = sPct > 0 ? (maxLoss / (sPct / 100)) : 0;
+      riskOut.textContent = "Max Risk: " + maxLoss.toFixed(2) + " | Position Size: " + posSize.toFixed(2);
+    }
+  }
+
   function init() {
     try {
       if (localStorage.getItem("fx_theme") === "dark") {
@@ -611,7 +704,7 @@
     if (byId("themeBtn")) byId("themeBtn").addEventListener("click", toggleTheme);
     if (byId("searchInput")) byId("searchInput").addEventListener("input", renderAll);
 
-    if (fullData) {
+    ["conv-amount","conv-from","conv-to","risk-balance","risk-pct","risk-stop"].forEach(function(id){ if(byId(id)) byId(id).addEventListener("input", updateCalculators); }); updateCalculators(); if (fullData) {
       updateHeaders();
       renderAll();
     }
@@ -626,5 +719,6 @@
 </script>
 </body>
 </html>
+
 
 

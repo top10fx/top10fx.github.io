@@ -456,9 +456,130 @@ def main():
 
     generate_seo_and_ai_files(payload)
     generate_rss_feed(payload)
+    generate_programmatic_pair_pages(payload)
     print(f"Generated full Macro + FX + Crypto + SEO suite ({payload['updated_utc']})")
 
 if __name__ == "__main__":
     main()
 
 
+
+
+def generate_programmatic_pair_pages(payload):
+    # Collect all scored items across FX (USD & GBP) and Crypto (USD & GBP)
+    all_items = {}
+    for cat in ["fx", "crypto"]:
+        for base in ["USD", "GBP"]:
+            sec = payload.get(cat, {}).get(base, {})
+            for side, list_key in [("Bullish (Buy)", "top_10_buy"), ("Bearish (Sell)", "top_10_sell")]:
+                for rank_idx, item in enumerate(sec.get(list_key, []), 1):
+                    slug = item["pair"].lower().replace("/", "-") + ".html"
+                    if slug not in all_items:
+                        all_items[slug] = {
+                            "slug": slug,
+                            "category": "Cryptocurrency" if cat == "crypto" else "Foreign Exchange (FX)",
+                            "base": base,
+                            "signal": side,
+                            "rank": rank_idx,
+                            "item": item
+                        }
+
+    # Pick top 12 high-traffic pairs to generate dedicated SEO pages
+    priority_slugs = [
+        "gbp-usd.html", "eur-usd.html", "jpy-usd.html", "aud-usd.html", "cad-usd.html", "chf-usd.html",
+        "eur-gbp.html", "jpy-gbp.html", "btc-usd.html", "eth-usd.html", "sol-usd.html", "btc-gbp.html"
+    ]
+    chosen = [all_items[s] for s in priority_slugs if s in all_items]
+    for slug, info in all_items.items():
+        if len(chosen) >= 12:
+            break
+        if info not in chosen:
+            chosen.append(info)
+
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    generated_slugs = []
+
+    for entry in chosen:
+        it = entry["item"]
+        slug = entry["slug"]
+        generated_slugs.append(slug)
+        is_buy = "Buy" in entry["signal"]
+        badge_color = "#059669" if is_buy else "#dc2626"
+        badge_bg = "#d1fae5" if is_buy else "#fee2e2"
+
+        page_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{it['pair']} ({it['name']}) Momentum, RSI &amp; Trend Today | Top 10 Screener</title>
+  <meta name="description" content="Live hourly {it['pair']} ({it['name']}) exchange rate ({it['rate']}), 24h momentum ({it['change_24h']:+.2f}%), 14-period RSI ({it.get('rsi', 50)}), and trend signal updated at {payload['updated_utc']}." />
+  <link rel="canonical" href="{SITE_URL}/{slug}" />
+  <style>
+    body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 24px 16px; line-height: 1.6; }}
+    .wrap {{ max-width: 820px; margin: 0 auto; }}
+    .nav {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }}
+    .nav a {{ color: #2563eb; text-decoration: none; font-weight: 700; font-size: 0.9rem; }}
+    .card {{ background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; box-shadow: 0 10px 25px -5px rgba(15,23,42,0.06); margin-bottom: 20px; }}
+    h1 {{ font-size: 1.6rem; margin: 0 0 6px; }}
+    .meta {{ color: #64748b; font-size: 0.85rem; margin-bottom: 18px; }}
+    .pill {{ display: inline-block; padding: 4px 12px; border-radius: 999px; font-weight: 700; font-size: 0.82rem; background: {badge_bg}; color: {badge_color}; }}
+    .metrics {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 18px 0; }}
+    .m-box {{ background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }}
+    .m-lbl {{ font-size: 0.72rem; text-transform: uppercase; color: #64748b; font-weight: 700; }}
+    .m-val {{ font-size: 1.2rem; font-weight: 800; margin-top: 4px; }}
+    .cta {{ display: inline-block; background: #2563eb; color: #fff; padding: 10px 16px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.88rem; margin-right: 10px; margin-top: 8px; }}
+    .sup {{ display: inline-block; border: 1px solid #f59e0b; color: #d97706; padding: 9px 14px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.85rem; margin-top: 8px; }}
+    footer {{ font-size: 0.78rem; color: #64748b; text-align: center; margin-top: 24px; }}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <a href="{SITE_URL}/">&larr; Back to Full Top 10 FX &amp; Crypto Screener</a>
+      <a href="{SITE_URL}/data.json">JSON API</a>
+    </div>
+    <div class="card">
+      <h1>{it['pair']} ({it['name']}) Live Momentum &amp; RSI Analysis</h1>
+      <div class="meta">Asset Class: {entry['category']} &bull; Auto-Updated: {payload['updated_utc']}</div>
+      <span class="pill">Current Screener Rank: #{entry['rank']} {entry['signal']}</span>
+      <div class="metrics">
+        <div class="m-box"><div class="m-lbl">Current Rate ({entry['base']})</div><div class="m-val">{it['rate']}</div></div>
+        <div class="m-box"><div class="m-lbl">24h Change</div><div class="m-val">{it['change_24h']:+.2f}%</div></div>
+        <div class="m-box"><div class="m-lbl">5d / 7d Trend</div><div class="m-val">{it['trend_7d']:+.2f}%</div></div>
+        <div class="m-box"><div class="m-lbl">14-Period RSI</div><div class="m-val">{it.get('rsi', 50)}</div></div>
+        <div class="m-box"><div class="m-lbl">Momentum Score</div><div class="m-val">{it['score']:+.2f}</div></div>
+      </div>
+      <p><strong>Technical Summary:</strong> {it['pair']} ({it['name']}) is currently ranked <strong>#{entry['rank']}</strong> in our <strong>{entry['signal']}</strong> list with a composite momentum score of <strong>{it['score']:+.2f}</strong> and a 14-period RSI of <strong>{it.get('rsi', 50)}</strong>. Data updates automatically every hour.</p>
+      <div style="margin-top:16px;">
+        <a href="https://wise.com" target="_blank" rel="noopener noreferrer nofollow sponsored" class="cta">Convert {it['pair']} at Mid-Market Rate &rarr;</a>
+        <a href="https://paypal.me" target="_blank" rel="noopener noreferrer" class="sup">☕ Support Free Screener</a>
+      </div>
+    </div>
+    <footer>
+      <p><strong>Disclaimer:</strong> Automated technical momentum analysis for informational purposes only. Does not constitute financial or investment advice.</p>
+    </footer>
+  </div>
+</body>
+</html>"""
+        with open(slug, "w", encoding="utf-8") as pf:
+            pf.write(page_html)
+
+    # Inject pair chip links into index.html
+    chips_html = "\n        ".join([f'<a class="pair-chip" href="{SITE_URL}/{e["slug"]}">{e["item"]["pair"]} ({e["item"]["change_24h"]:+.2f}%)</a>' for e in chosen])
+    with open("index.html", "r", encoding="utf-8") as idxf:
+        idx_content = idxf.read()
+    idx_content = idx_content.replace("{{SSR_PAIR_LINKS}}", chips_html)
+    with open("index.html", "w", encoding="utf-8") as idxf:
+        idxf.write(idx_content)
+
+    # Expand sitemap.xml with all generated programmatic pair pages
+    extra_urls = "\n".join([
+        f"  <url>\n    <loc>{SITE_URL}/{s}</loc>\n    <lastmod>{now_iso}</lastmod>\n    <changefreq>hourly</changefreq>\n    <priority>0.85</priority>\n  </url>"
+        for s in generated_slugs
+    ])
+    with open("sitemap.xml", "r", encoding="utf-8") as smf:
+        sm = smf.read()
+    sm = sm.replace("</urlset>", f"{extra_urls}\n</urlset>")
+    with open("sitemap.xml", "w", encoding="utf-8") as smf:
+        smf.write(sm)
