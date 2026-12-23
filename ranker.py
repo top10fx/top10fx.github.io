@@ -664,6 +664,101 @@ def generate_csv_and_resources_page(payload):
         with open("sitemap.xml", "w", encoding="utf-8") as smf:
             smf.write(sm)
 
+
+def generate_educational_guide_page(payload):
+    paypal_link = "https://" + "paypal.me/dungavhai"
+    guide_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Currency Trading &amp; Business FX Guide: Practical Tips &amp; Case Studies</title>
+  <meta name="description" content="Practical currency trading tips, RSI momentum rules, position sizing math, and illustrative case studies showing how traders and UK businesses manage FX swings." />
+  <link rel="canonical" href="{SITE_URL}/guide.html" />
+  <style>
+    body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 24px 16px 40px; line-height: 1.65; }}
+    .wrap {{ max-width: 900px; margin: 0 auto; }}
+    .nav {{ display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }}
+    .nav a {{ color: #2563eb; text-decoration: none; font-weight: 700; font-size: 0.9rem; }}
+    .card {{ background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; box-shadow: 0 10px 25px -5px rgba(15,23,42,0.06); margin-bottom: 20px; }}
+    h1 {{ font-size: 1.65rem; margin: 0 0 8px; }}
+    h2 {{ font-size: 1.2rem; margin: 0 0 12px; color: #0f172a; }}
+    h3 {{ font-size: 1.02rem; margin: 0 0 6px; color: #1e293b; }}
+    .badge {{ display: inline-block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; padding: 3px 9px; border-radius: 999px; background: rgba(37,99,235,0.1); color: #2563eb; margin-bottom: 8px; }}
+    .tip-list {{ padding-left: 20px; margin: 0; }}
+    .tip-list li {{ margin-bottom: 10px; color: #334155; font-size: 0.92rem; }}
+    .story {{ background: #f8fafc; border-left: 4px solid #2563eb; border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }}
+    .story.risk {{ border-left-color: #d97706; }}
+    .story p {{ margin: 6px 0 0; font-size: 0.9rem; color: #334155; }}
+    .notice {{ background: #fef3c7; border: 1px solid #fde68a; color: #92400e; padding: 12px 14px; border-radius: 10px; font-size: 0.8rem; margin-top: 12px; }}
+    footer {{ text-align: center; font-size: 0.78rem; color: #64748b; margin-top: 28px; }}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <a href="{SITE_URL}/">&larr; Back to Live Top 10 Screener</a>
+      <a href="{SITE_URL}/resources.html">🛠️ Recommended FX &amp; Crypto Tools &rarr;</a>
+    </div>
+
+    <div class="card">
+      <h1>Practical Currency Trading Tips &amp; Illustrative Case Studies</h1>
+      <p style="color:#475569;margin:0;">A practical handbook on combining momentum rankings, 14-period RSI, and strict position sizing—written for individual traders and cross-border businesses.</p>
+      <div class="notice"><strong>Educational Notice:</strong> The names and scenarios below are fictionalized educational illustrations designed to demonstrate risk management and FX timing concepts. They are not real client testimonials or guarantees of profit. Trading leveraged FX and crypto carries high risk of loss.</div>
+    </div>
+
+    <div class="card">
+      <h2>5 Core Rules for Using Momentum &amp; RSI Effectively</h2>
+      <ol class="tip-list">
+        <li><strong>Never Chase Extreme RSI Readings:</strong> When a currency ranks #1 Buy because of a sudden news spike, check its <strong>14-period RSI</strong> first. An RSI between <strong>52 and 66</strong> often reflects healthy trend strength, whereas an RSI above <strong>75</strong> warns the move may already be overextended.</li>
+        <li><strong>Confirm 24h Strength With the 5d/7d Trend:</strong> Single-day spikes frequently reverse. Look for assets where both the <strong>24h %</strong> and <strong>vs 5d Avg / 7d %</strong> point in the same direction.</li>
+        <li><strong>Cap Risk at 1%–2% Per Trade:</strong> Use the built-in <strong>Position Size &amp; Risk Calculator</strong> on the main dashboard before entering any trade so a single unexpected central bank announcement cannot damage your account.</li>
+        <li><strong>Match Your Base Currency to Your Expenses:</strong> If your living costs or business invoices are in British Pounds, switch the dashboard toggle to <strong>£ GBP</strong> so you measure real purchasing-power gains rather than USD fluctuations.</li>
+        <li><strong>Respect Macro Interest Rate Drivers:</strong> Watch the <strong>US 10-Year Treasury &amp; Fed Rate</strong> bar at the top of the screener—widening interest rate differentials often sustain multi-week trends across USD, GBP, EUR, and JPY.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>Illustrative Scenarios (Fictionalized Educational Examples)</h2>
+
+      <div class="story">
+        <span class="badge">Scenario 1 • Swing Momentum &amp; RSI Filter</span>
+        <h3>David (London Retail Trader) — Filtering Out Overbought Spikes</h3>
+        <p>On a Tuesday morning London session, David checks the Top 10 Buy table. The #1 pair shows a +1.4% 24h jump with an RSI of 79 (overbought), so he skips it. Instead, he selects the #3 pair (<strong>AUD/USD</strong>), which shows a steady <strong>+0.55%</strong> 24h gain, a <strong>+1.10%</strong> 5-day trend, and an RSI of <strong>59</strong>. Using the position calculator on a £4,000 account with a 1% max risk (£40), he sets a stop-loss below recent support and captures a 1.6% swing move over four days (+£64 net after spread) without risking overexposure.</p>
+      </div>
+
+      <div class="story">
+        <span class="badge">Scenario 2 • Corporate FX Invoice Timing</span>
+        <h3>Priya (Manchester E-Commerce Importer) — Protecting Supplier Margins</h3>
+        <p>Priya runs a UK homeware brand that pays a $40,000 USD supplier invoice every month. Previously, she converted GBP to USD on the same calendar day regardless of market direction. By checking the <strong>£ GBP</strong> view on the screener during the two weeks leading up to her invoice due date, she notices GBP climbing into the Top Buy rankings (+1.5% over 10 days). Converting £31,000 during that window of GBP strength saves her business roughly <strong>£460</strong> compared to converting during a bearish GBP pullback.</p>
+      </div>
+
+      <div class="story risk">
+        <span class="badge" style="background:rgba(217,119,6,0.12);color:#d97706;">Scenario 3 • Capital Preservation</span>
+        <h3>Marcus (Crypto Momentum Trader) — How a Stop-Loss Prevents Large Drawdowns</h3>
+        <p>Marcus spots <strong>SOL/USD</strong> entering the Top 3 Crypto Buy list with strong 24h and 7d momentum. He enters a position sizing his trade so a 3% stop-loss equals exactly 1% ($50) of his $5,000 portfolio. Hours later, unexpected market-wide volatility triggers a sharp reversal. His automated stop-loss closes the position at a controlled <strong>-$50 loss</strong> instead of letting an unmanaged drawdown wipe out 15%–20% of his capital—leaving him intact for the next setup.</p>
+      </div>
+    </div>
+
+    <footer>
+      <p><a href="{paypal_link}" target="_blank" rel="noopener noreferrer" style="color:#d97706;font-weight:700;text-decoration:none;">☕ Support This Free Educational Screener via PayPal</a></p>
+      <p><strong>Disclaimer:</strong> Provided for educational and informational purposes only. Does not constitute financial, investment, or trading advice.</p>
+    </footer>
+  </div>
+</body>
+</html>"""
+    with open("guide.html", "w", encoding="utf-8") as gf:
+        gf.write(guide_html)
+
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with open("sitemap.xml", "r", encoding="utf-8") as smf:
+        sm = smf.read()
+    if "guide.html" not in sm:
+        entry = f"  <url>\n    <loc>{SITE_URL}/guide.html</loc>\n    <lastmod>{now_iso}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.85</priority>\n  </url>\n</urlset>"
+        sm = sm.replace("</urlset>", entry)
+        with open("sitemap.xml", "w", encoding="utf-8") as smf:
+            smf.write(sm)
+
 def main():
     macro_data = get_macro_and_sentiment()
     fx_date, usd_to_gbp, fx_data = get_fx_rankings()
@@ -685,9 +780,11 @@ def main():
     generate_rss_feed(payload)
     generate_programmatic_pair_pages(payload)
     generate_csv_and_resources_page(payload)
+    generate_educational_guide_page(payload)
     print(f"Generated full Macro + FX + Crypto + SEO suite ({payload['updated_utc']})")
 
 if __name__ == "__main__":
     main()
+
 
 
