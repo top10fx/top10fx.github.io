@@ -1,5 +1,5 @@
 # Top 10 Currencies & Crypto to Buy and Sell Today
-> Live hourly technical momentum screener (https://dungavhai21-hub.github.io/) updated at 2026-12-23 03:01 UTC (FX data date: 2026-12-22).
+> Live hourly technical momentum screener (https://dungavhai21-hub.github.io/) updated at 2026-12-23 03:02 UTC (FX data date: 2026-12-22).
 
 ## Top 10 Fiat Currencies to Buy Today (vs USD)
 1. NOK/USD (Norwegian Krone): Rate 9.9242 | 24h +0.26% | vs 5d Avg +0.84% | RSI 44.5 | Score +0.49
