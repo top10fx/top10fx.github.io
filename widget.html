@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Top 10 FX & Crypto Widget</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #ffffff; color: #0f172a; padding: 12px; font-size: 13px; }
+    .hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .hdr strong { font-size: 14px; }
+    .hdr a { color: #2563eb; text-decoration: none; font-weight: 700; font-size: 12px; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; font-size: 11px; color: #64748b; padding: 4px; border-bottom: 1px solid #e2e8f0; }
+    td { padding: 5px 4px; border-bottom: 1px solid #f1f5f9; }
+    .buy { color: #059669; font-weight: 700; }
+    .sell { color: #dc2626; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <strong>Top 10 FX Momentum (Live)</strong>
+    <a href="https://github.io" target="_blank" rel="noopener">Full Screener &rarr;</a>
+  </div>
+  <div class="cols">
+    <table><thead><tr><th class="buy">Top 5 Buy</th><th>24h</th></tr></thead><tbody id="wb"></tbody></table>
+    <table><thead><tr><th class="sell">Top 5 Sell</th><th>24h</th></tr></thead><tbody id="ws"></tbody></table>
+  </div>
+  <script>
+    fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
+      const fx = d.fx.USD;
+      document.getElementById("wb").innerHTML = fx.top_10_buy.slice(0,5).map(x => `<tr><td><strong>${x.pair}</strong></td><td class="buy">${x.change_24h >= 0 ? "+" : ""}${x.change_24h.toFixed(2)}%</td></tr>`).join("");
+      document.getElementById("ws").innerHTML = fx.top_10_sell.slice(0,5).map(x => `<tr><td><strong>${x.pair}</strong></td><td class="sell">${x.change_24h >= 0 ? "+" : ""}${x.change_24h.toFixed(2)}%</td></tr>`).join("");
+    });
+  </script>
+</body>
+</html>

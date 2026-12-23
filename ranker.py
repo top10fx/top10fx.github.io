@@ -206,7 +206,8 @@ def build_ssr_rows(items, is_buy):
         )
     return "\n".join(rows)
 
-def generate_seo_and_ai_files(payload):
+def generate_seo_and_ai_files(payload)
+    generate_rss_feed(payload):
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     fx_usd = payload["fx"]["USD"]
     fx_gbp = payload["fx"]["GBP"]
@@ -342,6 +343,7 @@ def main():
         json.dump(payload, f, indent=2)
 
     generate_seo_and_ai_files(payload)
+    generate_rss_feed(payload)
     print(f"Generated pre-rendered index.html, data.json, llms.txt, sitemap.xml, and robots.txt ({payload['updated_utc']})")
 
 if __name__ == "__main__":
@@ -349,3 +351,32 @@ if __name__ == "__main__":
 
 
 
+
+
+def generate_rss_feed(payload):
+    now_rfc = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
+    fx_buy = payload["fx"]["USD"]["top_10_buy"][:5]
+    fx_sell = payload["fx"]["USD"]["top_10_sell"][:5]
+    cr_buy = payload["crypto"]["USD"]["top_10_buy"][:5]
+    buy_str = ", ".join([f"{x['pair']} ({x['change_24h']:+.2f}%)" for x in fx_buy])
+    sell_str = ", ".join([f"{x['pair']} ({x['change_24h']:+.2f}%)" for x in fx_sell])
+    cr_str = ", ".join([f"{x['pair']} ({x['change_24h']:+.2f}%)" for x in cr_buy])
+
+    rss = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Top 10 Currencies &amp; Crypto Momentum Screener</title>
+    <link>{SITE_URL}/</link>
+    <description>Hourly automated Top 10 Buy and Sell rankings for Fiat FX (USD &amp; GBP) and Cryptocurrencies.</description>
+    <lastBuildDate>{now_rfc}</lastBuildDate>
+    <item>
+      <title>Hourly FX &amp; Crypto Rankings — {payload['updated_utc']}</title>
+      <link>{SITE_URL}/</link>
+      <guid isPermaLink="false">{SITE_URL}/#{payload['updated_utc'].replace(' ', '_')}</guid>
+      <pubDate>{now_rfc}</pubDate>
+      <description>Top FX Buy: {buy_str} | Top FX Sell: {sell_str} | Top Crypto Buy: {cr_str}</description>
+    </item>
+  </channel>
+</rss>"""
+    with open("feed.xml", "w", encoding="utf-8") as f:
+        f.write(rss)
