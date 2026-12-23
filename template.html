@@ -350,7 +350,9 @@
     </footer>
   </div>
 
-  <script>
+    <script>
+    window.INITIAL_DATA = {{SSR_DATA_JSON}};
+
     const FX_NAMES = {
       USD: "US Dollar", EUR: "Euro", GBP: "British Pound", JPY: "Japanese Yen", AUD: "Australian Dollar",
       CAD: "Canadian Dollar", CHF: "Swiss Franc", NZD: "New Zealand Dollar", SEK: "Swedish Krona",
@@ -361,7 +363,7 @@
       IDR: "Indonesian Rupiah", PHP: "Philippine Peso"
     };
 
-    let fullData = null;
+    let fullData = window.INITIAL_DATA || null;
     let currentCategory = "fx";
     let currentBase = "USD";
 
@@ -381,8 +383,7 @@
       currentCategory = cat;
       document.getElementById("tab-fx").classList.toggle("active", cat === "fx");
       document.getElementById("tab-crypto").classList.toggle("active", cat === "crypto");
-      if (data.macro) renderMacro(data.macro);
-        updateHeaders();
+      updateHeaders();
       renderAll();
     }
 
@@ -390,8 +391,7 @@
       currentBase = base;
       document.getElementById("base-usd").classList.toggle("active", base === "USD");
       document.getElementById("base-gbp").classList.toggle("active", base === "GBP");
-      if (data.macro) renderMacro(data.macro);
-        updateHeaders();
+      updateHeaders();
       renderAll();
     }
 
@@ -430,28 +430,6 @@
       return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${coords}"/></svg>`;
     }
 
-        function renderMacro(m) {
-      if (!m) return;
-      const fgColor = m.fear_greed_val >= 60 ? "var(--green)" : (m.fear_greed_val <= 40 ? "var(--red)" : "var(--accent)");
-      document.getElementById("macro-pulse").innerHTML = `
-        <div class="macro-card">
-          <div class="macro-top"><span>Market Sentiment</span><span>Fear &amp; Greed</span></div>
-          <div class="macro-main"><span style="color:${fgColor}">${m.fear_greed_val}/100</span><span class="rsi-pill">${m.fear_greed_label}</span></div>
-          <div class="macro-sub">Contrarian retail &amp; crypto sentiment</div>
-        </div>
-        <div class="macro-card">
-          <div class="macro-top"><span>Global Crypto Cap</span><span>24h Vol</span></div>
-          <div class="macro-main"><span>${m.global_mcap_t}T</span><span class="${m.global_mcap_chg >= 0 ? 'pos' : 'neg'}" style="font-size:0.85rem;">${m.global_mcap_chg >= 0 ? '+' : ''}${m.global_mcap_chg}%</span></div>
-          <div class="macro-sub">BTC Dominance: <strong>${m.btc_dominance}%</strong></div>
-        </div>
-        <div class="macro-card">
-          <div class="macro-top"><span>US 10Y Treasury</span><span>Macro Yield</span></div>
-          <div class="macro-main"><span>${m.us_10y_yield}%</span><span class="rsi-pill">Fed: ${m.fed_rate}%</span></div>
-          <div class="macro-sub">Key driver of USD &amp; GBP FX trends</div>
-        </div>
-      `;
-    }
-
     function renderAll() {
       if (!fullData || !fullData[currentCategory] || !fullData[currentCategory][currentBase]) return;
       const section = fullData[currentCategory][currentBase];
@@ -481,7 +459,7 @@
         <div class="stat-card">
           <div class="stat-label">GBP / USD Reference Rate</div>
           <div class="stat-value">
-            <span>£1 = $${fullData.usd_to_gbp ? (1 / fullData.usd_to_gbp).toFixed(4) : "—"}</span>
+            <span>£1 = ${fullData.usd_to_gbp ? (1 / fullData.usd_to_gbp).toFixed(4) : "—"}</span>
             <span style="font-size:0.8rem;color:var(--muted);font-weight:600;">$1 = £${fullData.usd_to_gbp || "—"}</span>
           </div>
         </div>
@@ -532,13 +510,13 @@
 
     document.getElementById("searchInput").addEventListener("input", renderAll);
 
+    // Also fetch latest data.json in background so cached pages stay fresh
     fetch("data.json?t=" + Date.now())
       .then(res => res.json())
       .then(data => {
         fullData = data;
         document.getElementById("status").innerHTML =
           `FX Date: <strong>${data.market_date}</strong> &nbsp;•&nbsp; Auto-Updated: <strong>${data.updated_utc}</strong>`;
-        if (data.macro) renderMacro(data.macro);
         updateHeaders();
         renderAll();
       })
@@ -546,6 +524,7 @@
   </script>
 </body>
 </html>
+
 
 
 

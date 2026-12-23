@@ -323,7 +323,7 @@ def generate_seo_and_ai_files(payload):
             .replace("{{SSR_HIGHLIGHTS}}", highlights_html)
             .replace("{{SSR_BUY_ROWS}}", build_ssr_rows(fx_usd["top_10_buy"], True))
             .replace("{{SSR_SELL_ROWS}}", build_ssr_rows(fx_usd["top_10_sell"], False))
-            .replace("{{SSR_SUMMARY_TEXT}}", summary_text)
+            .replace("{{SSR_SUMMARY_TEXT}}", summary_text).replace("{{SSR_DATA_JSON}}", json.dumps(payload))
     )
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(html)
@@ -455,3 +455,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
