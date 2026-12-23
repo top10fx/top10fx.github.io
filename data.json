@@ -1,376 +1,1833 @@
 {
   "market_date": "2026-12-22",
-  "updated_utc": "2026-12-23 02:45 UTC",
+  "updated_utc": "2026-12-23 02:49 UTC",
+  "usd_to_gbp": 0.7821,
   "fx": {
-    "top_10_buy": [
-      {
-        "pair": "NOK/USD",
-        "symbol": "NOK",
-        "name": "NOK",
-        "rate": 9.9242,
-        "change_24h": 0.26,
-        "trend_7d": 0.84,
-        "score": 0.492
-      },
-      {
-        "pair": "CAD/USD",
-        "symbol": "CAD",
-        "name": "CAD",
-        "rate": 1.4355,
-        "change_24h": 0.4,
-        "trend_7d": 0.43,
-        "score": 0.411
-      },
-      {
-        "pair": "AUD/USD",
-        "symbol": "AUD",
-        "name": "AUD",
-        "rate": 1.5396,
-        "change_24h": 0.19,
-        "trend_7d": 0.58,
-        "score": 0.351
-      },
-      {
-        "pair": "NZD/USD",
-        "symbol": "NZD",
-        "name": "NZD",
-        "rate": 1.8587,
-        "change_24h": 0.26,
-        "trend_7d": 0.47,
-        "score": 0.343
-      },
-      {
-        "pair": "CHF/USD",
-        "symbol": "CHF",
-        "name": "CHF",
-        "rate": 0.865,
-        "change_24h": 0.17,
-        "trend_7d": 0.33,
-        "score": 0.231
-      },
-      {
-        "pair": "MYR/USD",
-        "symbol": "MYR",
-        "name": "MYR",
-        "rate": 4.1755,
-        "change_24h": 0.28,
-        "trend_7d": 0.17,
-        "score": 0.231
-      },
-      {
-        "pair": "BRL/USD",
-        "symbol": "BRL",
-        "name": "BRL",
-        "rate": 5.6769,
-        "change_24h": -0.02,
-        "trend_7d": 0.41,
-        "score": 0.15
-      },
-      {
-        "pair": "THB/USD",
-        "symbol": "THB",
-        "name": "THB",
-        "rate": 34.095,
-        "change_24h": 0.22,
-        "trend_7d": 0.01,
-        "score": 0.135
-      },
-      {
-        "pair": "CZK/USD",
-        "symbol": "CZK",
-        "name": "CZK",
-        "rate": 22.858,
-        "change_24h": 0.07,
-        "trend_7d": 0.09,
-        "score": 0.079
-      },
-      {
-        "pair": "SGD/USD",
-        "symbol": "SGD",
-        "name": "SGD",
-        "rate": 1.3011,
-        "change_24h": 0.02,
-        "trend_7d": 0.05,
-        "score": 0.033
-      }
-    ],
-    "top_10_sell": [
-      {
-        "pair": "ZAR/USD",
-        "symbol": "ZAR",
-        "name": "ZAR",
-        "rate": 17.8659,
-        "change_24h": -0.77,
-        "trend_7d": -0.74,
-        "score": -0.759
-      },
-      {
-        "pair": "ILS/USD",
-        "symbol": "ILS",
-        "name": "ILS",
-        "rate": 3.3508,
-        "change_24h": -0.77,
-        "trend_7d": -0.11,
-        "score": -0.507
-      },
-      {
-        "pair": "INR/USD",
-        "symbol": "INR",
-        "name": "INR",
-        "rate": 92.8,
-        "change_24h": -0.45,
-        "trend_7d": -0.46,
-        "score": -0.454
-      },
-      {
-        "pair": "HUF/USD",
-        "symbol": "HUF",
-        "name": "HUF",
-        "rate": 342.89,
-        "change_24h": -0.47,
-        "trend_7d": -0.23,
-        "score": -0.375
-      },
-      {
-        "pair": "MXN/USD",
-        "symbol": "MXN",
-        "name": "MXN",
-        "rate": 20.032,
-        "change_24h": -0.27,
-        "trend_7d": -0.44,
-        "score": -0.34
-      },
-      {
-        "pair": "IDR/USD",
-        "symbol": "IDR",
-        "name": "IDR",
-        "rate": 18430.0,
-        "change_24h": -0.27,
-        "trend_7d": -0.07,
-        "score": -0.189
-      },
-      {
-        "pair": "PLN/USD",
-        "symbol": "PLN",
-        "name": "PLN",
-        "rate": 4.1476,
-        "change_24h": -0.35,
-        "trend_7d": 0.12,
-        "score": -0.164
-      },
-      {
-        "pair": "DKK/USD",
-        "symbol": "DKK",
-        "name": "DKK",
-        "rate": 6.9932,
-        "change_24h": -0.16,
-        "trend_7d": -0.12,
-        "score": -0.145
-      },
-      {
-        "pair": "EUR/USD",
-        "symbol": "EUR",
-        "name": "EUR",
-        "rate": 0.9355,
-        "change_24h": -0.16,
-        "trend_7d": -0.12,
-        "score": -0.144
-      },
-      {
-        "pair": "KRW/USD",
-        "symbol": "KRW",
-        "name": "KRW",
-        "rate": 1338.88,
-        "change_24h": -0.42,
-        "trend_7d": 0.28,
-        "score": -0.14
-      }
-    ]
+    "USD": {
+      "top_10_buy": [
+        {
+          "pair": "NOK/USD",
+          "symbol": "NOK",
+          "name": "NOK",
+          "rate": 9.9242,
+          "change_24h": 0.26,
+          "trend_7d": 0.84,
+          "rsi": 44.5,
+          "sparkline": [
+            0.099856,
+            0.098967,
+            0.098777,
+            0.099545,
+            0.100037,
+            0.100503,
+            0.100764
+          ],
+          "score": 0.492
+        },
+        {
+          "pair": "CAD/USD",
+          "symbol": "CAD",
+          "name": "CAD",
+          "rate": 1.4355,
+          "change_24h": 0.4,
+          "trend_7d": 0.43,
+          "rsi": 38.5,
+          "sparkline": [
+            0.693481,
+            0.692905,
+            0.692329,
+            0.692617,
+            0.692665,
+            0.693866,
+            0.696621
+          ],
+          "score": 0.411
+        },
+        {
+          "pair": "AUD/USD",
+          "symbol": "AUD",
+          "name": "AUD",
+          "rate": 1.5396,
+          "change_24h": 0.19,
+          "trend_7d": 0.58,
+          "rsi": 33.4,
+          "sparkline": [
+            0.648508,
+            0.644205,
+            0.640082,
+            0.644039,
+            0.646831,
+            0.648256,
+            0.649519
+          ],
+          "score": 0.351
+        },
+        {
+          "pair": "NZD/USD",
+          "symbol": "NZD",
+          "name": "NZD",
+          "rate": 1.8587,
+          "change_24h": 0.26,
+          "trend_7d": 0.47,
+          "rsi": 41.6,
+          "sparkline": [
+            0.536538,
+            0.535217,
+            0.533646,
+            0.533646,
+            0.535504,
+            0.536625,
+            0.53801
+          ],
+          "score": 0.343
+        },
+        {
+          "pair": "CHF/USD",
+          "symbol": "CHF",
+          "name": "CHF",
+          "rate": 0.865,
+          "change_24h": 0.17,
+          "trend_7d": 0.33,
+          "rsi": 27.3,
+          "sparkline": [
+            1.155602,
+            1.15149,
+            1.147763,
+            1.151477,
+            1.151835,
+            1.154148,
+            1.156056
+          ],
+          "score": 0.231
+        },
+        {
+          "pair": "MYR/USD",
+          "symbol": "MYR",
+          "name": "MYR",
+          "rate": 4.1755,
+          "change_24h": 0.28,
+          "trend_7d": 0.17,
+          "rsi": 45.7,
+          "sparkline": [
+            0.239578,
+            0.239234,
+            0.239177,
+            0.239091,
+            0.238892,
+            0.238834,
+            0.239492
+          ],
+          "score": 0.231
+        },
+        {
+          "pair": "BRL/USD",
+          "symbol": "BRL",
+          "name": "BRL",
+          "rate": 5.6769,
+          "change_24h": -0.02,
+          "trend_7d": 0.41,
+          "rsi": 41.0,
+          "sparkline": [
+            0.173445,
+            0.172936,
+            0.173807,
+            0.174804,
+            0.176193,
+            0.176196,
+            0.176152
+          ],
+          "score": 0.15
+        },
+        {
+          "pair": "THB/USD",
+          "symbol": "THB",
+          "name": "THB",
+          "rate": 34.095,
+          "change_24h": 0.22,
+          "trend_7d": 0.01,
+          "rsi": 48.5,
+          "sparkline": [
+            0.02936,
+            0.029438,
+            0.02942,
+            0.029382,
+            0.02924,
+            0.029265,
+            0.02933
+          ],
+          "score": 0.135
+        },
+        {
+          "pair": "CZK/USD",
+          "symbol": "CZK",
+          "name": "CZK",
+          "rate": 22.858,
+          "change_24h": 0.07,
+          "trend_7d": 0.09,
+          "rsi": 29.4,
+          "sparkline": [
+            0.043867,
+            0.043819,
+            0.043657,
+            0.043727,
+            0.043689,
+            0.043718,
+            0.043748
+          ],
+          "score": 0.079
+        },
+        {
+          "pair": "SGD/USD",
+          "symbol": "SGD",
+          "name": "SGD",
+          "rate": 1.3011,
+          "change_24h": 0.02,
+          "trend_7d": 0.05,
+          "rsi": 33.7,
+          "sparkline": [
+            0.769882,
+            0.768699,
+            0.767636,
+            0.768226,
+            0.768226,
+            0.768403,
+            0.76858
+          ],
+          "score": 0.033
+        }
+      ],
+      "top_10_sell": [
+        {
+          "pair": "ZAR/USD",
+          "symbol": "ZAR",
+          "name": "ZAR",
+          "rate": 17.8659,
+          "change_24h": -0.77,
+          "trend_7d": -0.74,
+          "rsi": 22.6,
+          "sparkline": [
+            0.056905,
+            0.05687,
+            0.056582,
+            0.056564,
+            0.056433,
+            0.056407,
+            0.055973
+          ],
+          "score": -0.759
+        },
+        {
+          "pair": "ILS/USD",
+          "symbol": "ILS",
+          "name": "ILS",
+          "rate": 3.3508,
+          "change_24h": -0.77,
+          "trend_7d": -0.11,
+          "rsi": 33.6,
+          "sparkline": [
+            0.301014,
+            0.297929,
+            0.295972,
+            0.297256,
+            0.30145,
+            0.300752,
+            0.298436
+          ],
+          "score": -0.507
+        },
+        {
+          "pair": "INR/USD",
+          "symbol": "INR",
+          "name": "INR",
+          "rate": 92.8,
+          "change_24h": -0.45,
+          "trend_7d": -0.46,
+          "rsi": 54.0,
+          "sparkline": [
+            0.010847,
+            0.01087,
+            0.010858,
+            0.010834,
+            0.010833,
+            0.010825,
+            0.010776
+          ],
+          "score": -0.454
+        },
+        {
+          "pair": "HUF/USD",
+          "symbol": "HUF",
+          "name": "HUF",
+          "rate": 342.89,
+          "change_24h": -0.47,
+          "trend_7d": -0.23,
+          "rsi": 40.0,
+          "sparkline": [
+            0.002921,
+            0.002913,
+            0.002913,
+            0.002929,
+            0.002927,
+            0.00293,
+            0.002916
+          ],
+          "score": -0.375
+        },
+        {
+          "pair": "MXN/USD",
+          "symbol": "MXN",
+          "name": "MXN",
+          "rate": 20.032,
+          "change_24h": -0.27,
+          "trend_7d": -0.44,
+          "rsi": 28.0,
+          "sparkline": [
+            0.05017,
+            0.050551,
+            0.050341,
+            0.050362,
+            0.050028,
+            0.050056,
+            0.04992
+          ],
+          "score": -0.34
+        },
+        {
+          "pair": "IDR/USD",
+          "symbol": "IDR",
+          "name": "IDR",
+          "rate": 18430.0,
+          "change_24h": -0.27,
+          "trend_7d": -0.07,
+          "rsi": 46.9,
+          "sparkline": [
+            5.4e-05,
+            5.4e-05,
+            5.4e-05,
+            5.4e-05,
+            5.4e-05,
+            5.4e-05,
+            5.4e-05
+          ],
+          "score": -0.189
+        },
+        {
+          "pair": "PLN/USD",
+          "symbol": "PLN",
+          "name": "PLN",
+          "rate": 4.1476,
+          "change_24h": -0.35,
+          "trend_7d": 0.12,
+          "rsi": 35.9,
+          "sparkline": [
+            0.240778,
+            0.240356,
+            0.239555,
+            0.240344,
+            0.241173,
+            0.241949,
+            0.241103
+          ],
+          "score": -0.164
+        },
+        {
+          "pair": "DKK/USD",
+          "symbol": "DKK",
+          "name": "DKK",
+          "rate": 6.9932,
+          "change_24h": -0.16,
+          "trend_7d": -0.12,
+          "rsi": 27.9,
+          "sparkline": [
+            0.143858,
+            0.143571,
+            0.143182,
+            0.143275,
+            0.143186,
+            0.143223,
+            0.142996
+          ],
+          "score": -0.145
+        },
+        {
+          "pair": "EUR/USD",
+          "symbol": "EUR",
+          "name": "EUR",
+          "rate": 0.9355,
+          "change_24h": -0.16,
+          "trend_7d": -0.12,
+          "rsi": 28.3,
+          "sparkline": [
+            1.075396,
+            1.073295,
+            1.0704,
+            1.0711,
+            1.0704,
+            1.070698,
+            1.069004
+          ],
+          "score": -0.144
+        },
+        {
+          "pair": "KRW/USD",
+          "symbol": "KRW",
+          "name": "KRW",
+          "rate": 1338.88,
+          "change_24h": -0.42,
+          "trend_7d": 0.28,
+          "rsi": 42.8,
+          "sparkline": [
+            0.000755,
+            0.000745,
+            0.00074,
+            0.000744,
+            0.000743,
+            0.00075,
+            0.000747
+          ],
+          "score": -0.14
+        }
+      ]
+    },
+    "GBP": {
+      "top_10_buy": [
+        {
+          "pair": "NOK/GBP",
+          "symbol": "NOK",
+          "name": "NOK",
+          "rate": 12.6888,
+          "change_24h": 0.26,
+          "trend_7d": 0.8,
+          "rsi": 58.6,
+          "sparkline": [
+            0.077569,
+            0.077164,
+            0.07741,
+            0.077926,
+            0.078175,
+            0.078606,
+            0.078809
+          ],
+          "score": 0.475
+        },
+        {
+          "pair": "CAD/GBP",
+          "symbol": "CAD",
+          "name": "CAD",
+          "rate": 1.8354,
+          "change_24h": 0.4,
+          "trend_7d": 0.39,
+          "rsi": 67.2,
+          "sparkline": [
+            0.538703,
+            0.540258,
+            0.542564,
+            0.542194,
+            0.54129,
+            0.542694,
+            0.544842
+          ],
+          "score": 0.394
+        },
+        {
+          "pair": "AUD/GBP",
+          "symbol": "AUD",
+          "name": "AUD",
+          "rate": 1.9685,
+          "change_24h": 0.19,
+          "trend_7d": 0.54,
+          "rsi": 47.5,
+          "sparkline": [
+            0.503768,
+            0.502287,
+            0.501619,
+            0.504167,
+            0.505472,
+            0.507021,
+            0.508002
+          ],
+          "score": 0.334
+        },
+        {
+          "pair": "NZD/GBP",
+          "symbol": "NZD",
+          "name": "NZD",
+          "rate": 2.3765,
+          "change_24h": 0.26,
+          "trend_7d": 0.43,
+          "rsi": 71.9,
+          "sparkline": [
+            0.416788,
+            0.417309,
+            0.418208,
+            0.417749,
+            0.418475,
+            0.41971,
+            0.420789
+          ],
+          "score": 0.326
+        },
+        {
+          "pair": "CHF/GBP",
+          "symbol": "CHF",
+          "name": "CHF",
+          "rate": 1.106,
+          "change_24h": 0.16,
+          "trend_7d": 0.29,
+          "rsi": 50.1,
+          "sparkline": [
+            0.897683,
+            0.897817,
+            0.899479,
+            0.901399,
+            0.900113,
+            0.902694,
+            0.904175
+          ],
+          "score": 0.214
+        },
+        {
+          "pair": "MYR/GBP",
+          "symbol": "MYR",
+          "name": "MYR",
+          "rate": 5.3387,
+          "change_24h": 0.27,
+          "trend_7d": 0.12,
+          "rsi": 70.5,
+          "sparkline": [
+            0.186107,
+            0.186531,
+            0.187438,
+            0.187166,
+            0.186684,
+            0.1868,
+            0.187312
+          ],
+          "score": 0.214
+        },
+        {
+          "pair": "BRL/GBP",
+          "symbol": "BRL",
+          "name": "BRL",
+          "rate": 7.2583,
+          "change_24h": -0.03,
+          "trend_7d": 0.37,
+          "rsi": 52.6,
+          "sparkline": [
+            0.134734,
+            0.134838,
+            0.136209,
+            0.13684,
+            0.137688,
+            0.137808,
+            0.137772
+          ],
+          "score": 0.133
+        },
+        {
+          "pair": "THB/GBP",
+          "symbol": "THB",
+          "name": "THB",
+          "rate": 43.5931,
+          "change_24h": 0.22,
+          "trend_7d": -0.03,
+          "rsi": 65.4,
+          "sparkline": [
+            0.022807,
+            0.022953,
+            0.023056,
+            0.023,
+            0.02285,
+            0.022889,
+            0.022939
+          ],
+          "score": 0.118
+        },
+        {
+          "pair": "CZK/GBP",
+          "symbol": "CZK",
+          "name": "CZK",
+          "rate": 29.2257,
+          "change_24h": 0.07,
+          "trend_7d": 0.05,
+          "rsi": 47.1,
+          "sparkline": [
+            0.034077,
+            0.034166,
+            0.034213,
+            0.034231,
+            0.034141,
+            0.034193,
+            0.034216
+          ],
+          "score": 0.062
+        },
+        {
+          "pair": "SGD/GBP",
+          "symbol": "SGD",
+          "name": "SGD",
+          "rate": 1.6636,
+          "change_24h": 0.02,
+          "trend_7d": 0.01,
+          "rsi": 74.8,
+          "sparkline": [
+            0.598052,
+            0.599354,
+            0.601581,
+            0.601383,
+            0.600338,
+            0.600991,
+            0.601122
+          ],
+          "score": 0.016
+        }
+      ],
+      "top_10_sell": [
+        {
+          "pair": "ZAR/GBP",
+          "symbol": "ZAR",
+          "name": "ZAR",
+          "rate": 22.8429,
+          "change_24h": -0.77,
+          "trend_7d": -0.78,
+          "rsi": 40.5,
+          "sparkline": [
+            0.044204,
+            0.044342,
+            0.044342,
+            0.044279,
+            0.0441,
+            0.044118,
+            0.043777
+          ],
+          "score": -0.777
+        },
+        {
+          "pair": "ILS/GBP",
+          "symbol": "ILS",
+          "name": "ILS",
+          "rate": 4.2843,
+          "change_24h": -0.77,
+          "trend_7d": -0.15,
+          "rsi": 44.5,
+          "sparkline": [
+            0.233831,
+            0.232296,
+            0.231947,
+            0.232698,
+            0.235571,
+            0.235227,
+            0.233413
+          ],
+          "score": -0.524
+        },
+        {
+          "pair": "INR/GBP",
+          "symbol": "INR",
+          "name": "INR",
+          "rate": 118.6519,
+          "change_24h": -0.45,
+          "trend_7d": -0.5,
+          "rsi": 70.7,
+          "sparkline": [
+            0.008426,
+            0.008475,
+            0.008509,
+            0.008481,
+            0.008466,
+            0.008466,
+            0.008428
+          ],
+          "score": -0.471
+        },
+        {
+          "pair": "HUF/GBP",
+          "symbol": "HUF",
+          "name": "HUF",
+          "rate": 438.411,
+          "change_24h": -0.47,
+          "trend_7d": -0.27,
+          "rsi": 64.5,
+          "sparkline": [
+            0.002269,
+            0.002271,
+            0.002283,
+            0.002293,
+            0.002287,
+            0.002292,
+            0.002281
+          ],
+          "score": -0.392
+        },
+        {
+          "pair": "MXN/GBP",
+          "symbol": "MXN",
+          "name": "MXN",
+          "rate": 25.6124,
+          "change_24h": -0.27,
+          "trend_7d": -0.48,
+          "rsi": 46.6,
+          "sparkline": [
+            0.038973,
+            0.039415,
+            0.039451,
+            0.039424,
+            0.039095,
+            0.03915,
+            0.039044
+          ],
+          "score": -0.357
+        },
+        {
+          "pair": "IDR/GBP",
+          "symbol": "IDR",
+          "name": "IDR",
+          "rate": 23564.159,
+          "change_24h": -0.27,
+          "trend_7d": -0.11,
+          "rsi": 71.0,
+          "sparkline": [
+            4.2e-05,
+            4.2e-05,
+            4.3e-05,
+            4.2e-05,
+            4.2e-05,
+            4.3e-05,
+            4.2e-05
+          ],
+          "score": -0.207
+        },
+        {
+          "pair": "PLN/GBP",
+          "symbol": "PLN",
+          "name": "PLN",
+          "rate": 5.303,
+          "change_24h": -0.35,
+          "trend_7d": 0.07,
+          "rsi": 50.3,
+          "sparkline": [
+            0.187039,
+            0.187405,
+            0.187735,
+            0.188146,
+            0.188467,
+            0.189236,
+            0.188572
+          ],
+          "score": -0.181
+        },
+        {
+          "pair": "DKK/GBP",
+          "symbol": "DKK",
+          "name": "DKK",
+          "rate": 8.9413,
+          "change_24h": -0.16,
+          "trend_7d": -0.16,
+          "rsi": 56.5,
+          "sparkline": [
+            0.11175,
+            0.111942,
+            0.112209,
+            0.112158,
+            0.111895,
+            0.112019,
+            0.11184
+          ],
+          "score": -0.162
+        },
+        {
+          "pair": "EUR/GBP",
+          "symbol": "EUR",
+          "name": "EUR",
+          "rate": 1.196,
+          "change_24h": -0.16,
+          "trend_7d": -0.16,
+          "rsi": 57.3,
+          "sparkline": [
+            0.835378,
+            0.836848,
+            0.838851,
+            0.838478,
+            0.836475,
+            0.837425,
+            0.83609
+          ],
+          "score": -0.161
+        },
+        {
+          "pair": "KRW/GBP",
+          "symbol": "KRW",
+          "name": "KRW",
+          "rate": 1711.8601,
+          "change_24h": -0.42,
+          "trend_7d": 0.24,
+          "rsi": 57.4,
+          "sparkline": [
+            0.000586,
+            0.000581,
+            0.00058,
+            0.000582,
+            0.000581,
+            0.000587,
+            0.000584
+          ],
+          "score": -0.157
+        }
+      ]
+    }
   },
   "crypto": {
-    "top_10_buy": [
-      {
-        "pair": "ZEC/USD",
-        "symbol": "ZEC",
-        "name": "Zcash",
-        "rate": 721.84,
-        "change_24h": 15.9,
-        "trend_7d": 21.56,
-        "score": 18.17
-      },
-      {
-        "pair": "CC/USD",
-        "symbol": "CC",
-        "name": "Canton",
-        "rate": 0.083019,
-        "change_24h": 2.58,
-        "trend_7d": 15.23,
-        "score": 7.64
-      },
-      {
-        "pair": "DOGE/USD",
-        "symbol": "DOGE",
-        "name": "Dogecoin",
-        "rate": 0.049337,
-        "change_24h": 3.06,
-        "trend_7d": 12.6,
-        "score": 6.87
-      },
-      {
-        "pair": "BTC/USD",
-        "symbol": "BTC",
-        "name": "Bitcoin",
-        "rate": 46946,
-        "change_24h": 3.2,
-        "trend_7d": 6.26,
-        "score": 4.42
-      },
-      {
-        "pair": "HYPE/USD",
-        "symbol": "HYPE",
-        "name": "Hyperliquid",
-        "rate": 66.13,
-        "change_24h": 1.27,
-        "trend_7d": 8.79,
-        "score": 4.28
-      },
-      {
-        "pair": "ETH/USD",
-        "symbol": "ETH",
-        "name": "Ethereum",
-        "rate": 1511.37,
-        "change_24h": 0.55,
-        "trend_7d": 9.74,
-        "score": 4.23
-      },
-      {
-        "pair": "LINK/USD",
-        "symbol": "LINK",
-        "name": "Chainlink",
-        "rate": 7.63,
-        "change_24h": -1.31,
-        "trend_7d": 11.08,
-        "score": 3.65
-      },
-      {
-        "pair": "UNI/USD",
-        "symbol": "UNI",
-        "name": "Uniswap",
-        "rate": 4.22,
-        "change_24h": -2.77,
-        "trend_7d": 12.21,
-        "score": 3.22
-      },
-      {
-        "pair": "WBT/USD",
-        "symbol": "WBT",
-        "name": "WhiteBIT Coin",
-        "rate": 48.18,
-        "change_24h": 1.82,
-        "trend_7d": 5.27,
-        "score": 3.2
-      },
-      {
-        "pair": "SOL/USD",
-        "symbol": "SOL",
-        "name": "Solana",
-        "rate": 58.39,
-        "change_24h": 0.53,
-        "trend_7d": 7.14,
-        "score": 3.18
-      }
-    ],
-    "top_10_sell": [
-      {
-        "pair": "NEAR/USD",
-        "symbol": "NEAR",
-        "name": "NEAR Protocol",
-        "rate": 2.15,
-        "change_24h": -0.8,
-        "trend_7d": -6.39,
-        "score": -3.04
-      },
-      {
-        "pair": "LEO/USD",
-        "symbol": "LEO",
-        "name": "LEO Token",
-        "rate": 8.99,
-        "change_24h": 1.31,
-        "trend_7d": -5.1,
-        "score": -1.25
-      },
-      {
-        "pair": "XAUT/USD",
-        "symbol": "XAUT",
-        "name": "Tether Gold",
-        "rate": 3594.55,
-        "change_24h": -0.13,
-        "trend_7d": -2.67,
-        "score": -1.14
-      },
-      {
-        "pair": "XLM/USD",
-        "symbol": "XLM",
-        "name": "Stellar",
-        "rate": 0.112927,
-        "change_24h": 0.87,
-        "trend_7d": -2.89,
-        "score": -0.63
-      },
-      {
-        "pair": "BCH/USD",
-        "symbol": "BCH",
-        "name": "Bitcoin Cash",
-        "rate": 179.6,
-        "change_24h": -1.04,
-        "trend_7d": 1.08,
-        "score": -0.2
-      },
-      {
-        "pair": "EURSAFO/USD",
-        "symbol": "EURSAFO",
-        "name": "Spiko Amundi Overnight Swap Fund (EUR)",
-        "rate": 1.091,
-        "change_24h": 0.04,
-        "trend_7d": -0.55,
-        "score": -0.19
-      },
-      {
-        "pair": "LTC/USD",
-        "symbol": "LTC",
-        "name": "Litecoin",
-        "rate": 41.53,
-        "change_24h": -1.81,
-        "trend_7d": 2.23,
-        "score": -0.19
-      },
-      {
-        "pair": "BUIDL/USD",
-        "symbol": "BUIDL",
-        "name": "BlackRock USD Institutional Digital Liquidity Fund",
-        "rate": 1.0,
-        "change_24h": 0.0,
-        "trend_7d": 0.0,
-        "score": 0.0
-      },
-      {
-        "pair": "USDG/USD",
-        "symbol": "USDG",
-        "name": "Global Dollar",
-        "rate": 1.0,
-        "change_24h": -0.0,
-        "trend_7d": 0.0,
-        "score": -0.0
-      },
-      {
-        "pair": "RLUSD/USD",
-        "symbol": "RLUSD",
-        "name": "Ripple USD",
-        "rate": 0.999794,
-        "change_24h": -0.01,
-        "trend_7d": 0.02,
-        "score": -0.0
-      }
-    ]
+    "USD": {
+      "top_10_buy": [
+        {
+          "pair": "ZEC/USD",
+          "symbol": "ZEC",
+          "name": "Zcash",
+          "rate": 726.39,
+          "change_24h": 15.95,
+          "trend_7d": 21.56,
+          "rsi": 47.1,
+          "sparkline": [
+            623.178162,
+            613.744901,
+            656.452149,
+            665.638397,
+            659.023686,
+            638.043883,
+            684.893887,
+            668.936962,
+            670.675315,
+            701.31602,
+            661.451636,
+            644.012131,
+            608.576055,
+            607.137654
+          ],
+          "score": 18.19
+        },
+        {
+          "pair": "CC/USD",
+          "symbol": "CC",
+          "name": "Canton",
+          "rate": 0.083031,
+          "change_24h": 2.67,
+          "trend_7d": 15.23,
+          "rsi": 72.6,
+          "sparkline": [
+            0.073238,
+            0.074736,
+            0.072381,
+            0.074709,
+            0.074039,
+            0.075242,
+            0.07787,
+            0.078328,
+            0.077626,
+            0.077317,
+            0.076564,
+            0.076164,
+            0.07978,
+            0.081798
+          ],
+          "score": 7.69
+        },
+        {
+          "pair": "DOGE/USD",
+          "symbol": "DOGE",
+          "name": "Dogecoin",
+          "rate": 0.049497,
+          "change_24h": 3.41,
+          "trend_7d": 12.6,
+          "rsi": 60.4,
+          "sparkline": [
+            0.044328,
+            0.043667,
+            0.044734,
+            0.04584,
+            0.046208,
+            0.04541,
+            0.049707,
+            0.050082,
+            0.049789,
+            0.050736,
+            0.04825,
+            0.047837,
+            0.047381,
+            0.047137
+          ],
+          "score": 7.09
+        },
+        {
+          "pair": "BTC/USD",
+          "symbol": "BTC",
+          "name": "Bitcoin",
+          "rate": 47171,
+          "change_24h": 3.73,
+          "trend_7d": 6.26,
+          "rsi": 52.7,
+          "sparkline": [
+            44570.343289,
+            43749.932911,
+            44977.238511,
+            45513.545934,
+            45174.411368,
+            44059.3691,
+            46989.775658,
+            47272.199025,
+            46972.042037,
+            47074.618214,
+            46060.932748,
+            45128.912024,
+            45026.108277,
+            45106.512677
+          ],
+          "score": 4.74
+        },
+        {
+          "pair": "HYPE/USD",
+          "symbol": "HYPE",
+          "name": "Hyperliquid",
+          "rate": 66.47,
+          "change_24h": 1.82,
+          "trend_7d": 8.79,
+          "rsi": 60.4,
+          "sparkline": [
+            61.937464,
+            62.148204,
+            66.172318,
+            65.724786,
+            62.896836,
+            63.434027,
+            66.835382,
+            65.991787,
+            66.706118,
+            67.01422,
+            66.630639,
+            65.770193,
+            64.651246,
+            65.351375
+          ],
+          "score": 4.6
+        },
+        {
+          "pair": "ETH/USD",
+          "symbol": "ETH",
+          "name": "Ethereum",
+          "rate": 1519.18,
+          "change_24h": 1.05,
+          "trend_7d": 9.74,
+          "rsi": 60.7,
+          "sparkline": [
+            1388.608291,
+            1368.455191,
+            1390.984582,
+            1445.95604,
+            1448.019889,
+            1425.540616,
+            1561.417074,
+            1562.264191,
+            1562.197441,
+            1564.069925,
+            1518.102445,
+            1489.462432,
+            1486.26581,
+            1465.80524
+          ],
+          "score": 4.53
+        },
+        {
+          "pair": "LINK/USD",
+          "symbol": "LINK",
+          "name": "Chainlink",
+          "rate": 7.66,
+          "change_24h": -0.95,
+          "trend_7d": 11.08,
+          "rsi": 65.4,
+          "sparkline": [
+            6.954111,
+            6.933233,
+            7.055622,
+            7.481514,
+            7.578445,
+            7.524747,
+            8.042815,
+            8.015933,
+            7.868052,
+            8.021668,
+            7.79659,
+            7.732471,
+            7.666741,
+            7.57447
+          ],
+          "score": 3.86
+        },
+        {
+          "pair": "WBT/USD",
+          "symbol": "WBT",
+          "name": "WhiteBIT Coin",
+          "rate": 48.52,
+          "change_24h": 2.35,
+          "trend_7d": 5.27,
+          "rsi": 51.1,
+          "sparkline": [
+            46.191902,
+            45.352663,
+            46.481185,
+            47.324044,
+            47.055994,
+            45.96389,
+            49.287816,
+            49.462797,
+            49.246928,
+            49.30891,
+            48.019584,
+            47.042557,
+            46.867382,
+            46.427056
+          ],
+          "score": 3.52
+        },
+        {
+          "pair": "SOL/USD",
+          "symbol": "SOL",
+          "name": "Solana",
+          "rate": 58.62,
+          "change_24h": 0.96,
+          "trend_7d": 7.14,
+          "rsi": 56.5,
+          "sparkline": [
+            55.136544,
+            54.989061,
+            55.14566,
+            56.972827,
+            56.131256,
+            54.809389,
+            59.494727,
+            60.261678,
+            60.0149,
+            61.281686,
+            59.033631,
+            57.745786,
+            57.569858,
+            57.13176
+          ],
+          "score": 3.43
+        },
+        {
+          "pair": "UNI/USD",
+          "symbol": "UNI",
+          "name": "Uniswap",
+          "rate": 4.23,
+          "change_24h": -2.5,
+          "trend_7d": 12.21,
+          "rsi": 65.2,
+          "sparkline": [
+            3.81128,
+            3.795619,
+            3.936436,
+            4.003941,
+            4.040266,
+            3.968515,
+            4.406309,
+            4.494849,
+            4.494019,
+            4.574284,
+            4.39038,
+            4.322249,
+            4.280357,
+            4.209145
+          ],
+          "score": 3.39
+        }
+      ],
+      "top_10_sell": [
+        {
+          "pair": "NEAR/USD",
+          "symbol": "NEAR",
+          "name": "NEAR Protocol",
+          "rate": 2.16,
+          "change_24h": -0.41,
+          "trend_7d": -6.39,
+          "rsi": 35.5,
+          "sparkline": [
+            2.358448,
+            2.197054,
+            2.276024,
+            2.29721,
+            2.257512,
+            2.240546,
+            2.425486,
+            2.384328,
+            2.406264,
+            2.408047,
+            2.277895,
+            2.239973,
+            2.148732,
+            2.105923
+          ],
+          "score": -2.8
+        },
+        {
+          "pair": "XAUT/USD",
+          "symbol": "XAUT",
+          "name": "Tether Gold",
+          "rate": 3593.11,
+          "change_24h": -0.18,
+          "trend_7d": -2.67,
+          "rsi": 32.8,
+          "sparkline": [
+            3671.069507,
+            3627.177194,
+            3654.493821,
+            3659.253624,
+            3685.248391,
+            3621.483087,
+            3641.53877,
+            3643.88619,
+            3640.90585,
+            3638.896614,
+            3653.665559,
+            3611.850304,
+            3597.831411,
+            3571.472312
+          ],
+          "score": -1.18
+        },
+        {
+          "pair": "LEO/USD",
+          "symbol": "LEO",
+          "name": "LEO Token",
+          "rate": 9.0,
+          "change_24h": 1.48,
+          "trend_7d": -5.1,
+          "rsi": 26.2,
+          "sparkline": [
+            9.472232,
+            9.455432,
+            9.119226,
+            8.995915,
+            8.995952,
+            8.974689,
+            8.991492,
+            8.880268,
+            8.913299,
+            8.892441,
+            8.885565,
+            8.902682,
+            8.876726,
+            9.04477
+          ],
+          "score": -1.15
+        },
+        {
+          "pair": "XLM/USD",
+          "symbol": "XLM",
+          "name": "Stellar",
+          "rate": 0.113252,
+          "change_24h": 1.18,
+          "trend_7d": -2.89,
+          "rsi": 40.3,
+          "sparkline": [
+            0.11704,
+            0.114914,
+            0.114311,
+            0.11906,
+            0.119812,
+            0.114449,
+            0.120881,
+            0.12032,
+            0.119304,
+            0.119971,
+            0.114601,
+            0.111522,
+            0.111223,
+            0.110983
+          ],
+          "score": -0.45
+        },
+        {
+          "pair": "EURSAFO/USD",
+          "symbol": "EURSAFO",
+          "name": "Spiko Amundi Overnight Swap Fund (EUR)",
+          "rate": 1.091,
+          "change_24h": 0.04,
+          "trend_7d": -0.55,
+          "rsi": 39.5,
+          "sparkline": [
+            1.097114,
+            1.092258,
+            1.088904,
+            1.092142,
+            1.094643,
+            1.09032,
+            1.08879,
+            1.08879,
+            1.08828,
+            1.08828,
+            1.090444,
+            1.091765,
+            1.090599,
+            1.091657
+          ],
+          "score": -0.2
+        },
+        {
+          "pair": "USDG/USD",
+          "symbol": "USDG",
+          "name": "Global Dollar",
+          "rate": 1.0,
+          "change_24h": -0.01,
+          "trend_7d": 0.0,
+          "rsi": 54.1,
+          "sparkline": [
+            1.000024,
+            0.999996,
+            1.000062,
+            1.000149,
+            0.999944,
+            0.99991,
+            1.000024,
+            1.000148,
+            1.000093,
+            1.000118,
+            1.000184,
+            1.000157,
+            1.000002,
+            1.000115
+          ],
+          "score": -0.01
+        },
+        {
+          "pair": "RLUSD/USD",
+          "symbol": "RLUSD",
+          "name": "Ripple USD",
+          "rate": 0.999766,
+          "change_24h": -0.02,
+          "trend_7d": 0.02,
+          "rsi": 55.1,
+          "sparkline": [
+            0.999741,
+            0.999615,
+            0.999707,
+            0.999751,
+            0.999648,
+            0.999643,
+            0.999841,
+            0.999868,
+            0.999882,
+            0.999828,
+            0.999937,
+            0.999964,
+            0.999936,
+            0.999836
+          ],
+          "score": -0.01
+        },
+        {
+          "pair": "BUIDL/USD",
+          "symbol": "BUIDL",
+          "name": "BlackRock USD Institutional Digital Liquidity Fund",
+          "rate": 1.0,
+          "change_24h": 0.0,
+          "trend_7d": 0.0,
+          "rsi": 50.0,
+          "sparkline": [
+            1.0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1.0,
+            1.0,
+            1,
+            1.0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "score": 0.0
+        },
+        {
+          "pair": "BCH/USD",
+          "symbol": "BCH",
+          "name": "Bitcoin Cash",
+          "rate": 179.96,
+          "change_24h": -0.73,
+          "trend_7d": 1.08,
+          "rsi": 47.7,
+          "sparkline": [
+            179.473975,
+            179.143357,
+            179.524184,
+            184.02792,
+            180.777302,
+            172.228804,
+            183.886576,
+            184.321223,
+            182.535573,
+            187.895604,
+            182.041097,
+            173.487917,
+            181.482059,
+            176.545377
+          ],
+          "score": -0.0
+        },
+        {
+          "pair": "USDS/USD",
+          "symbol": "USDS",
+          "name": "USDS",
+          "rate": 1.0,
+          "change_24h": 0.0,
+          "trend_7d": -0.01,
+          "rsi": 49.3,
+          "sparkline": [
+            1.000127,
+            0.999945,
+            1.000162,
+            1.000118,
+            1.000082,
+            0.999967,
+            0.99989,
+            0.999926,
+            0.999944,
+            1.000093,
+            1.000143,
+            1.000151,
+            0.999976,
+            1.00011
+          ],
+          "score": -0.0
+        }
+      ]
+    },
+    "GBP": {
+      "top_10_buy": [
+        {
+          "pair": "ZEC/GBP",
+          "symbol": "ZEC",
+          "name": "Zcash",
+          "rate": 568.1241,
+          "change_24h": 15.95,
+          "trend_7d": 21.56,
+          "rsi": 47.1,
+          "sparkline": [
+            487.400104,
+            480.022162,
+            513.424355,
+            520.609103,
+            515.435605,
+            499.026882,
+            535.669207,
+            523.188977,
+            524.548577,
+            548.513286,
+            517.334554,
+            503.694768,
+            475.979504,
+            474.854502
+          ],
+          "score": 18.19
+        },
+        {
+          "pair": "CC/GBP",
+          "symbol": "CC",
+          "name": "Canton",
+          "rate": 0.06494,
+          "change_24h": 2.67,
+          "trend_7d": 15.23,
+          "rsi": 72.6,
+          "sparkline": [
+            0.057281,
+            0.058453,
+            0.056611,
+            0.058431,
+            0.057907,
+            0.058848,
+            0.060904,
+            0.061262,
+            0.060713,
+            0.060471,
+            0.059882,
+            0.059569,
+            0.062398,
+            0.063976
+          ],
+          "score": 7.69
+        },
+        {
+          "pair": "DOGE/GBP",
+          "symbol": "DOGE",
+          "name": "Dogecoin",
+          "rate": 0.038713,
+          "change_24h": 3.41,
+          "trend_7d": 12.6,
+          "rsi": 60.4,
+          "sparkline": [
+            0.03467,
+            0.034153,
+            0.034987,
+            0.035852,
+            0.03614,
+            0.035516,
+            0.038877,
+            0.03917,
+            0.038941,
+            0.039682,
+            0.037737,
+            0.037414,
+            0.037058,
+            0.036867
+          ],
+          "score": 7.09
+        },
+        {
+          "pair": "BTC/GBP",
+          "symbol": "BTC",
+          "name": "Bitcoin",
+          "rate": 36893.3825,
+          "change_24h": 3.73,
+          "trend_7d": 6.26,
+          "rsi": 52.7,
+          "sparkline": [
+            34859.356893,
+            34217.697528,
+            35177.597784,
+            35597.054546,
+            35331.810619,
+            34459.71376,
+            36751.643338,
+            36972.532301,
+            36737.773518,
+            36818.000398,
+            36025.176721,
+            35296.224672,
+            35215.819806,
+            35278.705695
+          ],
+          "score": 4.74
+        },
+        {
+          "pair": "HYPE/GBP",
+          "symbol": "HYPE",
+          "name": "Hyperliquid",
+          "rate": 51.9875,
+          "change_24h": 1.82,
+          "trend_7d": 8.79,
+          "rsi": 60.4,
+          "sparkline": [
+            48.442529,
+            48.607353,
+            51.754693,
+            51.40467,
+            49.192873,
+            49.613021,
+            52.273289,
+            51.613496,
+            52.172189,
+            52.413162,
+            52.113155,
+            51.440183,
+            50.565033,
+            51.112617
+          ],
+          "score": 4.6
+        },
+        {
+          "pair": "ETH/GBP",
+          "symbol": "ETH",
+          "name": "Ethereum",
+          "rate": 1188.1811,
+          "change_24h": 1.05,
+          "trend_7d": 9.74,
+          "rsi": 60.7,
+          "sparkline": [
+            1086.058317,
+            1070.296174,
+            1087.916861,
+            1130.911138,
+            1132.525316,
+            1114.943827,
+            1221.215522,
+            1221.878069,
+            1221.825863,
+            1223.29037,
+            1187.338284,
+            1164.938357,
+            1162.438215,
+            1146.435594
+          ],
+          "score": 4.53
+        },
+        {
+          "pair": "LINK/GBP",
+          "symbol": "LINK",
+          "name": "Chainlink",
+          "rate": 5.991,
+          "change_24h": -0.95,
+          "trend_7d": 11.08,
+          "rsi": 65.4,
+          "sparkline": [
+            5.438949,
+            5.42262,
+            5.518343,
+            5.851442,
+            5.927253,
+            5.885255,
+            6.290446,
+            6.269422,
+            6.153761,
+            6.273907,
+            6.097869,
+            6.04772,
+            5.996311,
+            5.924144
+          ],
+          "score": 3.86
+        },
+        {
+          "pair": "WBT/GBP",
+          "symbol": "WBT",
+          "name": "WhiteBIT Coin",
+          "rate": 37.9485,
+          "change_24h": 2.35,
+          "trend_7d": 5.27,
+          "rsi": 51.1,
+          "sparkline": [
+            36.12761,
+            35.471225,
+            36.353864,
+            37.013081,
+            36.803434,
+            35.949278,
+            38.548987,
+            38.685843,
+            38.517007,
+            38.565485,
+            37.557077,
+            36.792925,
+            36.655917,
+            36.311529
+          ],
+          "score": 3.52
+        },
+        {
+          "pair": "SOL/GBP",
+          "symbol": "SOL",
+          "name": "Solana",
+          "rate": 45.8479,
+          "change_24h": 0.96,
+          "trend_7d": 7.14,
+          "rsi": 56.5,
+          "sparkline": [
+            43.123394,
+            43.008044,
+            43.130524,
+            44.559587,
+            43.901378,
+            42.867519,
+            46.532016,
+            47.131864,
+            46.938854,
+            47.929632,
+            46.171383,
+            45.164134,
+            45.026537,
+            44.683892
+          ],
+          "score": 3.43
+        },
+        {
+          "pair": "UNI/GBP",
+          "symbol": "UNI",
+          "name": "Uniswap",
+          "rate": 3.3084,
+          "change_24h": -2.5,
+          "trend_7d": 12.21,
+          "rsi": 65.2,
+          "sparkline": [
+            2.980878,
+            2.96863,
+            3.078765,
+            3.131562,
+            3.159973,
+            3.103855,
+            3.446262,
+            3.515511,
+            3.514862,
+            3.577639,
+            3.433804,
+            3.380517,
+            3.347753,
+            3.292056
+          ],
+          "score": 3.39
+        }
+      ],
+      "top_10_sell": [
+        {
+          "pair": "NEAR/GBP",
+          "symbol": "NEAR",
+          "name": "NEAR Protocol",
+          "rate": 1.6894,
+          "change_24h": -0.41,
+          "trend_7d": -6.39,
+          "rsi": 35.5,
+          "sparkline": [
+            1.844589,
+            1.71836,
+            1.780124,
+            1.796694,
+            1.765645,
+            1.752376,
+            1.897021,
+            1.864831,
+            1.881987,
+            1.883382,
+            1.781587,
+            1.751928,
+            1.680566,
+            1.647084
+          ],
+          "score": -2.8
+        },
+        {
+          "pair": "XAUT/GBP",
+          "symbol": "XAUT",
+          "name": "Tether Gold",
+          "rate": 2810.2432,
+          "change_24h": -0.18,
+          "trend_7d": -2.67,
+          "rsi": 32.8,
+          "sparkline": [
+            2871.216883,
+            2836.887827,
+            2858.252707,
+            2861.975444,
+            2882.306472,
+            2832.434352,
+            2848.120303,
+            2849.956267,
+            2847.625283,
+            2846.05382,
+            2857.604907,
+            2824.90036,
+            2813.935903,
+            2793.319925
+          ],
+          "score": -1.18
+        },
+        {
+          "pair": "LEO/GBP",
+          "symbol": "LEO",
+          "name": "LEO Token",
+          "rate": 7.0391,
+          "change_24h": 1.48,
+          "trend_7d": -5.1,
+          "rsi": 26.2,
+          "sparkline": [
+            7.408422,
+            7.395282,
+            7.132329,
+            7.035885,
+            7.035914,
+            7.019284,
+            7.032426,
+            6.945435,
+            6.971269,
+            6.954956,
+            6.949578,
+            6.962966,
+            6.942665,
+            7.074096
+          ],
+          "score": -1.15
+        },
+        {
+          "pair": "XLM/GBP",
+          "symbol": "XLM",
+          "name": "Stellar",
+          "rate": 0.088577,
+          "change_24h": 1.18,
+          "trend_7d": -2.89,
+          "rsi": 40.3,
+          "sparkline": [
+            0.091539,
+            0.089877,
+            0.089405,
+            0.093119,
+            0.093707,
+            0.089513,
+            0.094543,
+            0.094105,
+            0.09331,
+            0.093832,
+            0.089632,
+            0.087224,
+            0.08699,
+            0.086802
+          ],
+          "score": -0.45
+        },
+        {
+          "pair": "EURSAFO/GBP",
+          "symbol": "EURSAFO",
+          "name": "Spiko Amundi Overnight Swap Fund (EUR)",
+          "rate": 0.853293,
+          "change_24h": 0.04,
+          "trend_7d": -0.55,
+          "rsi": 39.5,
+          "sparkline": [
+            0.858075,
+            0.854277,
+            0.851654,
+            0.854186,
+            0.856142,
+            0.852761,
+            0.851564,
+            0.851564,
+            0.851166,
+            0.851166,
+            0.852858,
+            0.853891,
+            0.852979,
+            0.853807
+          ],
+          "score": -0.2
+        },
+        {
+          "pair": "USDG/GBP",
+          "symbol": "USDG",
+          "name": "Global Dollar",
+          "rate": 0.78212,
+          "change_24h": -0.01,
+          "trend_7d": 0.0,
+          "rsi": 54.1,
+          "sparkline": [
+            0.782139,
+            0.782117,
+            0.782168,
+            0.782237,
+            0.782076,
+            0.78205,
+            0.782139,
+            0.782236,
+            0.782193,
+            0.782212,
+            0.782264,
+            0.782243,
+            0.782122,
+            0.78221
+          ],
+          "score": -0.01
+        },
+        {
+          "pair": "RLUSD/GBP",
+          "symbol": "RLUSD",
+          "name": "Ripple USD",
+          "rate": 0.781937,
+          "change_24h": -0.02,
+          "trend_7d": 0.02,
+          "rsi": 55.1,
+          "sparkline": [
+            0.781917,
+            0.781819,
+            0.781891,
+            0.781925,
+            0.781845,
+            0.781841,
+            0.781996,
+            0.782017,
+            0.782028,
+            0.781985,
+            0.782071,
+            0.782092,
+            0.78207,
+            0.781992
+          ],
+          "score": -0.01
+        },
+        {
+          "pair": "BUIDL/GBP",
+          "symbol": "BUIDL",
+          "name": "BlackRock USD Institutional Digital Liquidity Fund",
+          "rate": 0.78212,
+          "change_24h": 0.0,
+          "trend_7d": 0.0,
+          "rsi": 50.0,
+          "sparkline": [
+            0.78212,
+            0.78212,
+            0.78212,
+            0.78212,
+            0.78212,
+            0.78212,
+            0.78212,
+            0.78212,
+            0.78212,
+            0.78212,
+            0.78212,
+            0.78212,
+            0.78212,
+            0.78212
+          ],
+          "score": 0.0
+        },
+        {
+          "pair": "BCH/GBP",
+          "symbol": "BCH",
+          "name": "Bitcoin Cash",
+          "rate": 140.7503,
+          "change_24h": -0.73,
+          "trend_7d": 1.08,
+          "rsi": 47.7,
+          "sparkline": [
+            140.370185,
+            140.111602,
+            140.409455,
+            143.931917,
+            141.389543,
+            134.703592,
+            143.821369,
+            144.161315,
+            142.764722,
+            146.95691,
+            142.377983,
+            135.68837,
+            141.940748,
+            138.07967
+          ],
+          "score": -0.0
+        },
+        {
+          "pair": "USDS/GBP",
+          "symbol": "USDS",
+          "name": "USDS",
+          "rate": 0.78212,
+          "change_24h": 0.0,
+          "trend_7d": -0.01,
+          "rsi": 49.3,
+          "sparkline": [
+            0.782219,
+            0.782077,
+            0.782247,
+            0.782212,
+            0.782184,
+            0.782094,
+            0.782034,
+            0.782062,
+            0.782076,
+            0.782193,
+            0.782232,
+            0.782238,
+            0.782101,
+            0.782206
+          ],
+          "score": -0.0
+        }
+      ]
+    }
   }
 }

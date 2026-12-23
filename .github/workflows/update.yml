@@ -1,8 +1,8 @@
-﻿name: Daily FX Rankings Update
+name: Hourly FX & Crypto Rankings Update
 
 on:
   schedule:
-    - cron: '30 16 * * 1-5'
+    - cron: '0 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -23,7 +23,7 @@ jobs:
       - name: Install dependencies
         run: pip install requests
 
-      - name: Run FX ranker
+      - name: Run FX & Crypto ranker
         run: python ranker.py
 
       - name: Commit and push updated data.json
@@ -31,4 +31,4 @@ jobs:
           git config --local user.email "github-actions[bot]@github.com"
           git config --local user.name "github-actions[bot]"
           git add data.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update FX rankings" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Hourly FX & Crypto rankings update" && git push)
