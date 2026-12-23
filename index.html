@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FX Pulse — Daily Top 10 Currencies Screener</title>
+  <title>FX & Crypto Pulse — Daily Top 10 Screener</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -48,32 +48,32 @@
     body { background: var(--bg-gradient); color: var(--text); min-height: 100vh; padding: 28px 16px 40px; transition: background 0.3s, color 0.3s; }
     .container { max-width: 1180px; margin: 0 auto; }
 
-    /* Top Bar */
-    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .logo { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #2563eb, #10b981); display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 1.1rem; box-shadow: 0 4px 12px rgba(37,99,235,0.25); }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo { width: 40px; height: 40px; border-radius: 11px; background: linear-gradient(135deg, #2563eb, #10b981); display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 1.05rem; box-shadow: 0 4px 12px rgba(37,99,235,0.25); }
     .brand h1 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
     .brand span { font-size: 0.82rem; color: var(--muted); display: block; font-weight: 500; }
 
     .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .search-box { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.88rem; outline: none; width: 200px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+    .tabs { display: inline-flex; background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+    .tab-btn { padding: 7px 15px; border: none; background: transparent; color: var(--muted); font-size: 0.86rem; font-weight: 700; border-radius: 8px; cursor: pointer; transition: all 0.15s; }
+    .tab-btn.active { background: var(--accent); color: #ffffff; box-shadow: 0 2px 6px rgba(37,99,235,0.3); }
+
+    .search-box { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.88rem; outline: none; width: 205px; }
     .search-box:focus { border-color: var(--accent); }
-    .btn { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+    .btn { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s; }
     .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
 
-    /* Status Pill */
-    .status-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 18px; margin-bottom: 24px; box-shadow: var(--shadow); font-size: 0.86rem; }
+    .status-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 18px; margin-bottom: 22px; box-shadow: var(--shadow); font-size: 0.86rem; }
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block; margin-right: 6px; box-shadow: 0 0 0 3px rgba(16,185,129,0.2); }
     .status-text { color: var(--muted); font-weight: 500; }
     .status-text strong { color: var(--text); }
 
-    /* Summary Highlight Cards */
-    .highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 22px; }
     .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px; box-shadow: var(--shadow); }
-    .stat-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
-    .stat-value { font-size: 1.35rem; font-weight: 800; display: flex; align-items: center; justify-content: space-between; }
+    .stat-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+    .stat-value { font-size: 1.3rem; font-weight: 800; display: flex; align-items: center; justify-content: space-between; }
 
-    /* Main Tables Grid */
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 22px; }
     @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
 
@@ -87,10 +87,9 @@
     .pill-sell { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
 
     table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    th { text-align: left; color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+    th { text-align: left; color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; padding: 11px 14px; border-bottom: 1px solid var(--border); }
     td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
     tr:last-child td { border-bottom: none; }
-    tbody tr { transition: background 0.12s; }
     tbody tr:hover { background: var(--row-hover); }
 
     .rank-num { width: 26px; height: 26px; border-radius: 8px; display: inline-grid; place-items: center; font-weight: 700; font-size: 0.8rem; background: var(--card-header); border: 1px solid var(--border); color: var(--muted); }
@@ -115,21 +114,25 @@
   <div class="container">
     <div class="topbar">
       <div class="brand">
-        <div class="logo">FX</div>
+        <div class="logo">10</div>
         <div>
-          <h1>Daily Top 10 Currencies Screener</h1>
-          <span>Automated Foreign Exchange Momentum Rankings</span>
+          <h1>Daily Top 10 Currencies & Crypto</h1>
+          <span>Automated Market Momentum Screener</span>
         </div>
       </div>
       <div class="controls">
-        <input type="text" id="searchInput" class="search-box" placeholder="Filter currency (e.g. GBP, JPY)..." />
+        <div class="tabs">
+          <button class="tab-btn active" id="tab-fx" onclick="switchCategory('fx')">💱 Fiat FX</button>
+          <button class="tab-btn" id="tab-crypto" onclick="switchCategory('crypto')">🪙 Crypto</button>
+        </div>
+        <input type="text" id="searchInput" class="search-box" placeholder="Search symbol or name..." />
         <button class="btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark Mode</button>
       </div>
     </div>
 
     <div class="status-bar">
       <div class="status-text"><span class="live-dot"></span><span id="status">Loading latest market rankings...</span></div>
-      <div class="status-text">Base Reference: <strong>USD ($)</strong> • Source: <strong>ECB Rates</strong></div>
+      <div class="status-text" id="source-info">Base: <strong>USD ($)</strong> • Source: <strong>ECB & CoinGecko</strong></div>
     </div>
 
     <div class="highlights" id="highlights"></div>
@@ -137,12 +140,12 @@
     <div class="grid">
       <div class="card">
         <div class="card-top">
-          <h2 class="buy-title">▲ Top 10 Currencies to Buy</h2>
+          <h2 class="buy-title" id="buy-heading">▲ Top 10 Currencies to Buy</h2>
           <span class="pill-tag pill-buy">Strongest Bullish</span>
         </div>
         <table>
           <thead>
-            <tr><th>#</th><th>Currency</th><th>USD Rate</th><th>24h %</th><th>vs 5d Avg</th><th>Score</th></tr>
+            <tr><th>#</th><th>Asset</th><th id="col-price">USD Rate</th><th>24h %</th><th id="col-trend">vs 5d Avg</th><th>Score</th></tr>
           </thead>
           <tbody id="buy-table"></tbody>
         </table>
@@ -150,12 +153,12 @@
 
       <div class="card">
         <div class="card-top">
-          <h2 class="sell-title">▼ Top 10 Currencies to Sell</h2>
+          <h2 class="sell-title" id="sell-heading">▼ Top 10 Currencies to Sell</h2>
           <span class="pill-tag pill-sell">Strongest Bearish</span>
         </div>
         <table>
           <thead>
-            <tr><th>#</th><th>Currency</th><th>USD Rate</th><th>24h %</th><th>vs 5d Avg</th><th>Score</th></tr>
+            <tr><th>#</th><th>Asset</th><th id="col-price-sell">USD Rate</th><th>24h %</th><th id="col-trend-sell">vs 5d Avg</th><th>Score</th></tr>
           </thead>
           <tbody id="sell-table"></tbody>
         </table>
@@ -163,12 +166,12 @@
     </div>
 
     <footer>
-      <p><strong>Disclaimer:</strong> Automated technical momentum screener based on public European Central Bank reference exchange rates. Provided for informational and educational purposes only and does not constitute financial or investment advice.</p>
+      <p><strong>Disclaimer:</strong> Automated technical momentum screener based on public ECB reference exchange rates and CoinGecko market data. Provided for informational and educational purposes only and does not constitute financial, cryptocurrency, or investment advice.</p>
     </footer>
   </div>
 
   <script>
-    const CURRENCY_NAMES = {
+    const FX_NAMES = {
       EUR: "Euro", GBP: "British Pound", JPY: "Japanese Yen", AUD: "Australian Dollar",
       CAD: "Canadian Dollar", CHF: "Swiss Franc", NZD: "New Zealand Dollar", SEK: "Swedish Krona",
       NOK: "Norwegian Krone", DKK: "Danish Krone", SGD: "Singapore Dollar", HKD: "Hong Kong Dollar",
@@ -179,6 +182,7 @@
     };
 
     let fullData = null;
+    let currentCategory = "fx";
 
     function toggleTheme() {
       document.body.classList.toggle("dark");
@@ -192,78 +196,108 @@
       document.getElementById("themeBtn").textContent = "☀️ Light Mode";
     }
 
+    function switchCategory(cat) {
+      currentCategory = cat;
+      document.getElementById("tab-fx").classList.toggle("active", cat === "fx");
+      document.getElementById("tab-crypto").classList.toggle("active", cat === "crypto");
+
+      const isCrypto = cat === "crypto";
+      document.getElementById("buy-heading").textContent = isCrypto ? "▲ Top 10 Cryptocurrencies to Buy" : "▲ Top 10 Currencies to Buy";
+      document.getElementById("sell-heading").textContent = isCrypto ? "▼ Top 10 Cryptocurrencies to Sell" : "▼ Top 10 Currencies to Sell";
+      document.getElementById("col-price").textContent = isCrypto ? "Price (USD)" : "USD Rate";
+      document.getElementById("col-price-sell").textContent = isCrypto ? "Price (USD)" : "USD Rate";
+      document.getElementById("col-trend").textContent = isCrypto ? "7d Change" : "vs 5d Avg";
+      document.getElementById("col-trend-sell").textContent = isCrypto ? "7d Change" : "vs 5d Avg";
+
+      renderAll();
+    }
+
     function fmt(val) {
       return `${val > 0 ? "+" : ""}${val.toFixed(2)}%`;
     }
 
-    function renderHighlights(data) {
-      const topBuy = data.top_10_buy[0];
-      const topSell = data.top_10_sell[0];
+    function formatPrice(val, isCrypto) {
+      if (val === undefined || val === null) return "—";
+      if (!isCrypto) return val.toFixed(4);
+      return val >= 1 ? "$" + val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "$" + val.toFixed(4);
+    }
+
+    function renderAll() {
+      if (!fullData || !fullData[currentCategory]) return;
+      const section = fullData[currentCategory];
+      const isCrypto = currentCategory === "crypto";
+      const filterText = document.getElementById("searchInput").value;
+
+      const topBuy = section.top_10_buy[0];
+      const topSell = section.top_10_sell[0];
+      const buyName = isCrypto ? topBuy.name : (FX_NAMES[topBuy.symbol] || topBuy.symbol);
+      const sellName = isCrypto ? topSell.name : (FX_NAMES[topSell.symbol] || topSell.symbol);
+
       document.getElementById("highlights").innerHTML = `
         <div class="stat-card">
-          <div class="stat-label">#1 Strongest Buy Signal</div>
+          <div class="stat-label">#1 Strongest Buy (${isCrypto ? "Crypto" : "FX"})</div>
           <div class="stat-value">
-            <span>${topBuy.pair} <small style="font-size:0.8rem;color:var(--muted);font-weight:500;">(${CURRENCY_NAMES[topBuy.currency] || topBuy.currency})</small></span>
-            <span class="score-badge badge-buy">+${topBuy.score.toFixed(3)}</span>
+            <span>${topBuy.pair} <small style="font-size:0.8rem;color:var(--muted);font-weight:500;">(${buyName})</small></span>
+            <span class="score-badge badge-buy">+${topBuy.score.toFixed(2)}</span>
           </div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">#1 Strongest Sell Signal</div>
+          <div class="stat-label">#1 Strongest Sell (${isCrypto ? "Crypto" : "FX"})</div>
           <div class="stat-value">
-            <span>${topSell.pair} <small style="font-size:0.8rem;color:var(--muted);font-weight:500;">(${CURRENCY_NAMES[topSell.currency] || topSell.currency})</small></span>
-            <span class="score-badge badge-sell">${topSell.score.toFixed(3)}</span>
+            <span>${topSell.pair} <small style="font-size:0.8rem;color:var(--muted);font-weight:500;">(${sellName})</small></span>
+            <span class="score-badge badge-sell">${topSell.score.toFixed(2)}</span>
           </div>
         </div>
       `;
+
+      renderRows(section.top_10_buy, "buy-table", true, filterText);
+      renderRows(section.top_10_sell, "sell-table", false, filterText);
     }
 
     function renderRows(items, tableId, isBuy, filterText = "") {
       const q = filterText.trim().toLowerCase();
+      const isCrypto = currentCategory === "crypto";
+
       const filtered = items.filter(item => {
-        const name = (CURRENCY_NAMES[item.currency] || "").toLowerCase();
-        return !q || item.pair.toLowerCase().includes(q) || name.includes(q);
+        const displayName = (isCrypto ? item.name : (FX_NAMES[item.symbol] || item.symbol)).toLowerCase();
+        return !q || item.pair.toLowerCase().includes(q) || displayName.includes(q);
       });
 
       const tbody = document.getElementById(tableId);
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px;">No matching currency in this Top 10 list.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px;">No matching asset in this Top 10 list.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered.map((item) => {
         const origRank = items.indexOf(item) + 1;
         const rankClass = origRank <= 3 ? `rank-${origRank}` : "";
+        const displayName = isCrypto ? item.name : (FX_NAMES[item.symbol] || item.symbol);
         return `
           <tr>
             <td><span class="rank-num ${rankClass}">${origRank}</span></td>
             <td>
               <span class="pair-name">${item.pair}</span>
-              <span class="curr-sub">${CURRENCY_NAMES[item.currency] || item.currency}</span>
+              <span class="curr-sub">${displayName}</span>
             </td>
-            <td class="rate-val">${item.rate ? item.rate.toFixed(4) : "—"}</td>
+            <td class="rate-val">${formatPrice(item.rate, isCrypto)}</td>
             <td class="${item.change_24h >= 0 ? 'pos' : 'neg'}">${fmt(item.change_24h)}</td>
-            <td class="${item.vs_5d_avg >= 0 ? 'pos' : 'neg'}">${fmt(item.vs_5d_avg)}</td>
-            <td><span class="score-badge ${isBuy ? 'badge-buy' : 'badge-sell'}">${item.score > 0 ? '+' : ''}${item.score.toFixed(3)}</span></td>
+            <td class="${item.trend_7d >= 0 ? 'pos' : 'neg'}">${fmt(item.trend_7d)}</td>
+            <td><span class="score-badge ${isBuy ? 'badge-buy' : 'badge-sell'}">${item.score > 0 ? '+' : ''}${item.score.toFixed(2)}</span></td>
           </tr>
         `;
       }).join("");
     }
 
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      if (!fullData) return;
-      renderRows(fullData.top_10_buy, "buy-table", true, e.target.value);
-      renderRows(fullData.top_10_sell, "sell-table", false, e.target.value);
-    });
+    document.getElementById("searchInput").addEventListener("input", renderAll);
 
     fetch("data.json?t=" + Date.now())
       .then(res => res.json())
       .then(data => {
         fullData = data;
         document.getElementById("status").innerHTML =
-          `Market Date: <strong>${data.market_date}</strong> &nbsp;•&nbsp; Last Updated: <strong>${data.updated_utc}</strong>`;
-        renderHighlights(data);
-        renderRows(data.top_10_buy, "buy-table", true);
-        renderRows(data.top_10_sell, "sell-table", false);
+          `FX Date: <strong>${data.market_date}</strong> &nbsp;•&nbsp; Auto-Updated: <strong>${data.updated_utc}</strong>`;
+        renderAll();
       })
       .catch(() => {
         document.getElementById("status").textContent = "Unable to load rankings right now.";
