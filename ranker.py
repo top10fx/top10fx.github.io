@@ -551,7 +551,6 @@ def generate_programmatic_pair_pages(payload):
       <p><strong>Disclaimer:</strong> Automated technical momentum analysis for informational purposes only. Does not constitute financial or investment advice.</p>
     </footer>
   </div>
-  <script defer src="https://cloudflareinsights.com" data-cf-beacon='{"token": "YOUR_CLOUDFLARE_TOKEN"}'></script>
 </body>
 </html>"""
         with open(slug, "w", encoding="utf-8") as pf:
@@ -690,7 +689,6 @@ def generate_csv_and_resources_page(payload):
       <p>Informational and educational purposes only. Does not constitute financial or investment advice.</p>
     </footer>
   </div>
-  <script defer src="https://cloudflareinsights.com" data-cf-beacon='{"token": "YOUR_CLOUDFLARE_TOKEN"}'></script>
 </body>
 </html>"""
     with open("resources.html", "w", encoding="utf-8") as rf:
@@ -807,7 +805,6 @@ def generate_educational_guide_page(payload):
       <p><strong>Disclaimer:</strong> Provided for educational and informational purposes only. Does not constitute financial, investment, or trading advice.</p>
     </footer>
   </div>
-  <script defer src="https://cloudflareinsights.com" data-cf-beacon='{"token": "YOUR_CLOUDFLARE_TOKEN"}'></script>
 </body>
 </html>"""
     with open("guide.html", "w", encoding="utf-8") as gf:
@@ -924,7 +921,6 @@ def generate_legal_compliance_page(payload):
       <p>&copy; {payload['market_date'][:4]} Top 10 Currencies &amp; Crypto Screener. All rights reserved.</p>
     </footer>
   </div>
-  <script defer src="https://cloudflareinsights.com" data-cf-beacon='{"token": "YOUR_CLOUDFLARE_TOKEN"}'></script>
 </body>
 </html>"""
     with open("legal.html", "w", encoding="utf-8") as lf:
@@ -1173,7 +1169,6 @@ def generate_top_platforms_directory(payload):
       <p><strong>Affiliate &amp; Regulatory Disclosure:</strong> Commercial links never alter rubric scores. Trading leveraged FX/CFDs carries high risk of loss; bank treasury products are subject to eligibility. Not financial advice.</p>
     </footer>
   </div>
-  <script defer src="https://cloudflareinsights.com" data-cf-beacon='{"token": "YOUR_CLOUDFLARE_TOKEN"}'></script>
 </body>
 </html>"""
     with open("platforms.html", "w", encoding="utf-8") as outf:
@@ -1215,6 +1210,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 
