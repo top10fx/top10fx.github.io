@@ -1,5 +1,5 @@
 # Top 10 Currencies & Crypto to Buy and Sell Today
-> Live hourly technical momentum & macro screener (https://top10fx.github.io/) updated at 2026-12-23 04:15 UTC (FX data date: 2026-12-22).
+> Live hourly technical momentum & macro screener (https://top10fx.github.io/) updated at 2026-12-23 04:17 UTC (FX data date: 2026-12-22).
 
 ## Global Macro & Market Sentiment Pulse
 - Market Fear & Greed Index: 10/100 (Extreme Fear)
@@ -43,28 +43,28 @@
 10. SGD/GBP (Singapore Dollar): Rate 1.6636 | 24h +0.02% | Score +0.02
 
 ## Top 10 Cryptocurrencies to Buy Today (USD)
-1. ZEC/USD (Zcash): Price $721.7 | 24h +16.59% | 7d +15.31% | RSI 46.0 | Score +16.08
-2. DOGE/USD (Dogecoin): Price $0.049372 | 24h +2.56% | 7d +10.20% | RSI 59.8 | Score +5.62
-3. CC/USD (Canton): Price $0.082753 | 24h +0.70% | 7d +11.92% | RSI 75.8 | Score +5.19
-4. ETH/USD (Ethereum): Price $1517.67 | 24h +0.78% | 7d +8.54% | RSI 56.6 | Score +3.89
-5. BTC/USD (Bitcoin): Price $47006 | 24h +2.54% | 7d +4.90% | RSI 53.4 | Score +3.48
-6. HYPE/USD (Hyperliquid): Price $66.18 | 24h +1.35% | 7d +6.27% | RSI 54.6 | Score +3.31
-7. LINK/USD (Chainlink): Price $7.66 | 24h -0.87% | 7d +8.69% | RSI 63.2 | Score +2.95
-8. UNI/USD (Uniswap): Price $4.25 | 24h -2.28% | 7d +9.90% | RSI 63.3 | Score +2.59
-9. SOL/USD (Solana): Price $58.46 | 24h +0.60% | 7d +4.95% | RSI 55.5 | Score +2.34
-10. WBT/USD (WhiteBIT Coin): Price $48.28 | 24h +1.17% | 7d +3.94% | RSI 51.3 | Score +2.28
+1. ZEC/USD (Zcash): Price $721.44 | 24h +16.54% | 7d +15.31% | RSI 46.0 | Score +16.05
+2. DOGE/USD (Dogecoin): Price $0.049378 | 24h +2.43% | 7d +10.20% | RSI 59.8 | Score +5.54
+3. CC/USD (Canton): Price $0.082739 | 24h +0.46% | 7d +11.92% | RSI 75.8 | Score +5.04
+4. ETH/USD (Ethereum): Price $1517.51 | 24h +0.65% | 7d +8.54% | RSI 56.6 | Score +3.81
+5. BTC/USD (Bitcoin): Price $47008 | 24h +2.47% | 7d +4.90% | RSI 53.4 | Score +3.44
+6. HYPE/USD (Hyperliquid): Price $66.23 | 24h +1.36% | 7d +6.27% | RSI 54.6 | Score +3.32
+7. LINK/USD (Chainlink): Price $7.66 | 24h -0.88% | 7d +8.69% | RSI 63.2 | Score +2.95
+8. UNI/USD (Uniswap): Price $4.26 | 24h -2.34% | 7d +9.90% | RSI 63.3 | Score +2.55
+9. SOL/USD (Solana): Price $58.49 | 24h +0.49% | 7d +4.95% | RSI 55.5 | Score +2.27
+10. WBT/USD (WhiteBIT Coin): Price $48.27 | 24h +1.08% | 7d +3.94% | RSI 51.3 | Score +2.23
 
 ## Top 10 Cryptocurrencies to Sell Today (USD)
-1. NEAR/USD (NEAR Protocol): Price $2.16 | 24h +0.13% | 7d -8.66% | RSI 36.9 | Score -3.39
-2. LEO/USD (LEO Token): Price $9.02 | 24h +0.07% | 7d -5.00% | RSI 26.3 | Score -1.96
-3. LTC/USD (Litecoin): Price $41.39 | 24h -1.25% | 7d -1.93% | RSI 51.3 | Score -1.52
-4. BCH/USD (Bitcoin Cash): Price $179.61 | 24h -1.39% | 7d -1.09% | RSI 46.9 | Score -1.27
-5. XLM/USD (Stellar): Price $0.113164 | 24h +0.56% | 7d -3.88% | RSI 39.9 | Score -1.22
-6. XAUT/USD (Tether Gold): Price $3579.28 | 24h -0.31% | 7d -2.49% | RSI 33.1 | Score -1.18
-7. HBAR/USD (Hedera): Price $0.045385 | 24h +0.43% | 7d -1.22% | RSI 43.9 | Score -0.23
-8. EURSAFO/USD (Spiko Amundi Overnight Swap Fund (EUR)): Price $1.09 | 24h -0.01% | 7d -0.45% | RSI 43.5 | Score -0.18
-9. TAO/USD (Bittensor): Price $159.56 | 24h -5.10% | 7d +7.62% | RSI 60.7 | Score -0.01
-10. RLUSD/USD (Ripple USD): Price $0.999796 | 24h -0.01% | 7d +0.00% | RSI 56.1 | Score -0.01
+1. NEAR/USD (NEAR Protocol): Price $2.16 | 24h +0.17% | 7d -8.66% | RSI 36.9 | Score -3.36
+2. LEO/USD (LEO Token): Price $9.02 | 24h +0.11% | 7d -5.00% | RSI 26.3 | Score -1.93
+3. LTC/USD (Litecoin): Price $41.41 | 24h -1.35% | 7d -1.93% | RSI 51.3 | Score -1.58
+4. BCH/USD (Bitcoin Cash): Price $179.78 | 24h -1.42% | 7d -1.09% | RSI 46.9 | Score -1.29
+5. XLM/USD (Stellar): Price $0.113172 | 24h +0.55% | 7d -3.88% | RSI 39.9 | Score -1.22
+6. XAUT/USD (Tether Gold): Price $3579.48 | 24h -0.31% | 7d -2.49% | RSI 33.1 | Score -1.18
+7. HBAR/USD (Hedera): Price $0.045383 | 24h +0.36% | 7d -1.22% | RSI 43.9 | Score -0.27
+8. EURSAFO/USD (Spiko Amundi Overnight Swap Fund (EUR)): Price $1.09 | 24h -0.03% | 7d -0.45% | RSI 43.5 | Score -0.20
+9. TAO/USD (Bittensor): Price $159.52 | 24h -5.21% | 7d +7.62% | RSI 60.7 | Score -0.08
+10. AVAX/USD (Avalanche): Price $5.69 | 24h -1.11% | 7d +1.60% | RSI 51.2 | Score -0.02
 
 ## Machine-Readable Feeds
 - JSON API: https://top10fx.github.io/data.json

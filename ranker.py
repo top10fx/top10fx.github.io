@@ -759,6 +759,102 @@ def generate_educational_guide_page(payload):
         with open("sitemap.xml", "w", encoding="utf-8") as smf:
             smf.write(sm)
 
+
+def generate_legal_compliance_page(payload):
+    paypal_link = "https://" + "paypal.me/dungavhai"
+    legal_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legal Disclosures, Risk Warnings &amp; Privacy Policy (GDPR) | Top 10 FX &amp; Crypto</title>
+  <meta name="description" content="Global regulatory disclosures (UK FCA, US CFTC Rule 4.41, EU ESMA), Risk Warnings, Terms of Use, Affiliate Disclosure, and UK/EU GDPR Privacy Policy." />
+  <link rel="canonical" href="{SITE_URL}/legal.html" />
+  <style>
+    body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 24px 16px 40px; line-height: 1.65; }}
+    .wrap {{ max-width: 900px; margin: 0 auto; }}
+    .nav {{ display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }}
+    .nav a {{ color: #2563eb; text-decoration: none; font-weight: 700; font-size: 0.9rem; }}
+    .card {{ background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; box-shadow: 0 10px 25px -5px rgba(15,23,42,0.06); margin-bottom: 20px; }}
+    h1 {{ font-size: 1.6rem; margin: 0 0 8px; }}
+    h2 {{ font-size: 1.15rem; margin: 0 0 10px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }}
+    p, li {{ font-size: 0.9rem; color: #334155; }}
+    ul {{ padding-left: 20px; margin: 8px 0; }}
+    .cftc-box {{ background: #f1f5f9; border-left: 4px solid #475569; padding: 14px 16px; border-radius: 8px; font-size: 0.84rem; color: #1e293b; margin-top: 10px; }}
+    footer {{ text-align: center; font-size: 0.78rem; color: #64748b; margin-top: 28px; }}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <a href="{SITE_URL}/">&larr; Back to Live Top 10 Screener</a>
+      <a href="{SITE_URL}/guide.html">📘 Trading Guide</a>
+    </div>
+
+    <div class="card">
+      <h1>Legal Disclosures, Risk Warnings &amp; Privacy Policy</h1>
+      <p style="color:#64748b;margin:0;">Last Updated: {payload['market_date']} &bull; Applies globally to visitors from the UK, European Union, United States, and international jurisdictions.</p>
+    </div>
+
+    <div class="card">
+      <h2>1. General Financial &amp; Investment Disclaimer (Non-Advice)</h2>
+      <p>All rankings, momentum scores, Relative Strength Index (RSI) readings, sparkline charts, calculators, and articles published on <strong>Top 10 Currencies &amp; Crypto Screener</strong> ({SITE_URL}/) are generated automatically from public mathematical formulas for <strong>informational and educational purposes only</strong>.</p>
+      <p>Nothing on this website constitutes investment advice, financial advice, trading advice, tax advice, or a personal recommendation to buy, sell, or hold any currency, cryptocurrency, CFD, or financial instrument. You should consult an independent, appropriately regulated financial advisor before making any financial decisions.</p>
+    </div>
+
+    <div class="card">
+      <h2>2. Regional Regulatory Notices (UK FCA, EU ESMA &amp; US CFTC)</h2>
+      <ul>
+        <li><strong>United Kingdom (FCA Financial Promotions Notice):</strong> This website is an independent informational data tool and is not authorised or regulated by the UK Financial Conduct Authority (FCA). Content on this site is not intended as a financial promotion under Section 21 of the Financial Services and Markets Act 2000 (FSMA). UK retail consumers should note that cryptoassets and leveraged CFDs are high-risk investments and may be subject to FCA marketing restrictions.</li>
+        <li><strong>European Union (ESMA &amp; MiCA Notice):</strong> Trading leveraged Contracts for Difference (CFDs) and foreign exchange on margin carries a high level of risk and may not be suitable for all investors. Across regulated EU providers, between 65% and 82% of retail investor accounts lose money when trading CFDs.</li>
+        <li><strong>United States (CFTC / NFA Notice):</strong> Retail off-exchange foreign currency (forex) and CFD products referenced by non-US platforms are not intended for residents of the United States unless expressly offered by a CFTC-registered and NFA-member firm.</li>
+        <li><strong>Jurisdiction Responsibility:</strong> It is your sole responsibility to ensure that accessing this website or using any third-party platform complies with the local laws and regulations of your country of residence.</li>
+      </ul>
+
+      <div class="cftc-box">
+        <strong>US CFTC Rule 4.41 Hypothetical Performance Disclaimer:</strong> Hypothetical or simulated performance results and illustrative case studies (including those in our Trading Guide) have certain limitations. Unlike an actual performance record, simulated results do not represent actual trading. Also, since the trades have not been executed, the results may have under-or-over compensated for the impact, if any, of certain market factors, such as lack of liquidity. No representation is being made that any account will or is likely to achieve profit or losses similar to those shown.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Affiliate &amp; Commercial Disclosure (UK ASA / US FTC)</h2>
+      <p>This website is free to use and ad-free. Some outbound links on our homepage, pair analysis pages, and <em>Recommended Tools</em> page are affiliate or referral links. If you click a partner link and open an account or complete a qualifying transaction, we may receive a referral commission at <strong>no additional cost to you</strong>. Algorithmic rankings in our Top 10 tables are strictly mathematical and are never influenced by commercial partnerships.</p>
+    </div>
+
+    <div class="card">
+      <h2>4. Privacy &amp; Cookie Policy (UK GDPR &amp; EU GDPR)</h2>
+      <ul>
+        <li><strong>No Tracking Cookies or Personal Accounts:</strong> We do not require user registration, do not collect names, emails, or payment details on this site, and do not set advertising or third-party tracking cookies.</li>
+        <li><strong>Local Browser Storage:</strong> We use your browser's local storage (<code>localStorage</code>) solely to remember your Light/Dark display preference locally on your device.</li>
+        <li><strong>Hosting &amp; Server Logs:</strong> This static website is hosted on GitHub Pages (GitHub, Inc.). GitHub may process standard technical connection logs (such as IP address and browser user-agent) for security and reliability under GitHub's Privacy Statement.</li>
+        <li><strong>Third-Party Links &amp; Data Feeds:</strong> Market data is retrieved from public European Central Bank (Frankfurter), CoinGecko, Alternative.me, and Federal Reserve (FRED) endpoints. Voluntary donations are processed externally by PayPal under PayPal's own Privacy Policy.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>5. Terms of Use &amp; Limitation of Liability</h2>
+      <p>Data is provided "AS IS" without warranties of accuracy, completeness, or uninterrupted availability. Hourly feeds may experience delays or third-party API outages. To the maximum extent permitted by law, the operators of this website disclaim all liability for any direct or indirect financial loss arising from reliance on data or tools presented here.</p>
+    </div>
+
+    <footer>
+      <p><a href="{paypal_link}" target="_blank" rel="noopener noreferrer" style="color:#d97706;font-weight:700;text-decoration:none;">☕ Support Free &amp; Transparent Market Data via PayPal</a></p>
+      <p>&copy; {payload['market_date'][:4]} Top 10 Currencies &amp; Crypto Screener. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+</html>"""
+    with open("legal.html", "w", encoding="utf-8") as lf:
+        lf.write(legal_html)
+
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with open("sitemap.xml", "r", encoding="utf-8") as smf:
+        sm = smf.read()
+    if "legal.html" not in sm:
+        entry = f"  <url>\n    <loc>{SITE_URL}/legal.html</loc>\n    <lastmod>{now_iso}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>\n</urlset>"
+        sm = sm.replace("</urlset>", entry)
+        with open("sitemap.xml", "w", encoding="utf-8") as smf:
+            smf.write(sm)
+
 def main():
     macro_data = get_macro_and_sentiment()
     fx_date, usd_to_gbp, fx_data = get_fx_rankings()
@@ -781,10 +877,12 @@ def main():
     generate_programmatic_pair_pages(payload)
     generate_csv_and_resources_page(payload)
     generate_educational_guide_page(payload)
+    generate_legal_compliance_page(payload)
     print(f"Generated full Macro + FX + Crypto + SEO suite ({payload['updated_utc']})")
 
 if __name__ == "__main__":
     main()
+
 
 
 
