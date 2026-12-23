@@ -1,4 +1,4 @@
-﻿[
+[
   {
     "name": "HSBC (Global Wallet & Corporate FX)",
     "category": "Global Multi-Currency Bank",
@@ -7,7 +7,7 @@
     "scores": { "safety": 5.0, "spreads": 4.5, "portal": 4.8, "hedging": 4.9, "speed": 4.8 },
     "summary": "Offers HSBC Global Wallet and HSBCnet FX, allowing businesses and premier clients to hold, send, and lock in exchange rates across 20+ currencies.",
     "benefit_highlight": "Eliminates double conversion fees when receiving USD/EUR from overseas buyers and paying suppliers in the same currency.",
-    "url": "https://hsbc.uk",
+    "url": "https://hsbc.co.uk",
     "warning": "Bank FX & hedging products are subject to eligibility criteria. Exchange rates fluctuate and forward contracts carry market commitment risk."
   },
   {

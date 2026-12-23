@@ -858,13 +858,13 @@ def generate_legal_compliance_page(payload):
 
 def generate_top_platforms_directory(payload):
     try:
-        with open("platforms.json", "r", encoding="utf-8") as pf:
+        with open("platforms.json", "r", encoding="utf-8-sig") as pf:
             platforms = json.load(pf)
     except Exception:
         platforms = []
 
     try:
-        with open("banks.json", "r", encoding="utf-8") as bf:
+        with open("banks.json", "r", encoding="utf-8-sig") as bf:
             banks = json.load(bf)
     except Exception:
         banks = []
@@ -1110,6 +1110,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 
