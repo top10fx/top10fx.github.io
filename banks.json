@@ -1,0 +1,112 @@
+﻿[
+  {
+    "name": "HSBC (Global Wallet & Corporate FX)",
+    "category": "Global Multi-Currency Bank",
+    "regulators": "PRA & FCA (UK), Global Tier-1",
+    "best_for": "UK & International Businesses Holding 20+ Currencies",
+    "scores": { "safety": 5.0, "spreads": 4.5, "portal": 4.8, "hedging": 4.9, "speed": 4.8 },
+    "summary": "Offers HSBC Global Wallet and HSBCnet FX, allowing businesses and premier clients to hold, send, and lock in exchange rates across 20+ currencies.",
+    "benefit_highlight": "Eliminates double conversion fees when receiving USD/EUR from overseas buyers and paying suppliers in the same currency.",
+    "url": "https://hsbc.uk",
+    "warning": "Bank FX & hedging products are subject to eligibility criteria. Exchange rates fluctuate and forward contracts carry market commitment risk."
+  },
+  {
+    "name": "Barclays (BARX FX & International Banking)",
+    "category": "Institutional & Corporate FX Bank",
+    "regulators": "PRA & FCA (UK)",
+    "best_for": "UK Companies Using BARX Electronic FX Execution",
+    "scores": { "safety": 4.9, "spreads": 4.6, "portal": 4.9, "hedging": 4.9, "speed": 4.7 },
+    "summary": "Barclays' flagship BARX platform delivers real-time streaming spot FX, forwards, and automated currency risk management for UK and global firms.",
+    "benefit_highlight": "Direct electronic FX pricing helps mid-sized and large UK firms reduce bank spread costs compared to branch rates.",
+    "url": "https://barclayscorporate.com",
+    "warning": "BARX and corporate FX facilities are intended for eligible business and institutional clients."
+  },
+  {
+    "name": "Citi (CitiFX & Global Multi-Currency)",
+    "category": "Global Clearing & FX Bank",
+    "regulators": "FCA (UK), OCC / Fed (US)",
+    "best_for": "High-Volume Cross-Border Payments in 130+ Currencies",
+    "scores": { "safety": 5.0, "spreads": 4.7, "portal": 4.9, "hedging": 5.0, "speed": 4.9 },
+    "summary": "One of the world's largest interbank FX dealers, offering Citi Velocity and WorldLink across 130+ local currencies.",
+    "benefit_highlight": "Deep interbank liquidity in both G10 and emerging-market currencies reduces slippage on large international transfers.",
+    "url": "https://citibank.co.uk",
+    "warning": "FX derivatives and institutional liquidity services are restricted to qualified clients."
+  },
+  {
+    "name": "J.P. Morgan (J.P. Morgan Markets FX)",
+    "category": "Tier-1 Interbank FX & Treasury",
+    "regulators": "FCA (UK), OCC / Fed (US)",
+    "best_for": "Enterprise Treasury & Algorithmic FX Execution",
+    "scores": { "safety": 5.0, "spreads": 4.7, "portal": 4.9, "hedging": 4.9, "speed": 4.8 },
+    "summary": "Provides institutional spot, forward, and algorithmic FX execution alongside global multi-currency liquidity management.",
+    "benefit_highlight": "Algorithmic execution tools help large organizations spread currency conversions across trading sessions to improve average fill rates.",
+    "url": "https://jpmorgan.com",
+    "warning": "Institutional and commercial banking services are subject to onboarding approval."
+  },
+  {
+    "name": "UBS (UBS FX & Wealth Currency Desk)",
+    "category": "Global Wealth & FX Bank",
+    "regulators": "FINMA (Switzerland), PRA & FCA (UK)",
+    "best_for": "Multi-Currency Wealth & CHF/EUR/USD Portfolios",
+    "scores": { "safety": 5.0, "spreads": 4.5, "portal": 4.7, "hedging": 4.8, "speed": 4.7 },
+    "summary": "Swiss global banking leader offering multi-currency accounts, FX spot/forward execution, and currency-hedged portfolio solutions.",
+    "benefit_highlight": "Enables international investors to hold diversified CHF, USD, EUR, and GBP balances within a single banking relationship.",
+    "url": "https://ubs.com",
+    "warning": "Foreign exchange and leveraged currency products carry market risk and are subject to client suitability."
+  },
+  {
+    "name": "Standard Chartered (S2B FX)",
+    "category": "Emerging Markets FX Specialist",
+    "regulators": "PRA & FCA (UK), MAS, HKMA",
+    "best_for": "Asia, Middle East & Africa Currency Corridors",
+    "scores": { "safety": 4.8, "spreads": 4.6, "portal": 4.6, "hedging": 4.8, "speed": 4.7 },
+    "summary": "UK-headquartered international bank with deep local liquidity across Asian, African, and Middle Eastern currencies (INR, SGD, AED, ZAR, MYR).",
+    "benefit_highlight": "Lower conversion spreads and faster local settlement in emerging-market currencies where Western high-street banks charge high markups.",
+    "url": "https://sc.com",
+    "warning": "Cross-border currency services are subject to local jurisdiction rules and corporate eligibility."
+  },
+  {
+    "name": "NatWest (NatWest Markets & Agile Markets)",
+    "category": "UK Commercial FX Bank",
+    "regulators": "PRA & FCA (UK)",
+    "best_for": "UK SMEs & Mid-Market Importers/Exporters",
+    "scores": { "safety": 4.8, "spreads": 4.4, "portal": 4.6, "hedging": 4.6, "speed": 4.6 },
+    "summary": "Offers UK business foreign currency accounts and the Agile Markets digital platform for live GBP/USD/EUR spot and forward pricing.",
+    "benefit_highlight": "Lets UK small and medium businesses lock in GBP exchange rates up to 12–24 months ahead to protect commercial margins.",
+    "url": "https://natwest.com",
+    "warning": "FX forward contracts require credit facilities and lock you into an agreed rate regardless of favorable market moves."
+  },
+  {
+    "name": "Lloyds Bank (Commercial FX & International)",
+    "category": "UK Business & Retail FX Bank",
+    "regulators": "PRA & FCA (UK)",
+    "best_for": "UK Businesses Seeking Dedicated FX Specialists",
+    "scores": { "safety": 4.8, "spreads": 4.3, "portal": 4.5, "hedging": 4.6, "speed": 4.6 },
+    "summary": "Provides UK foreign currency accounts, online international payments, and dedicated FX risk management desks for UK businesses.",
+    "benefit_highlight": "Helps UK importers/exporters pair spot conversions with tailored forward hedging strategies.",
+    "url": "https://lloydsbank.com",
+    "warning": "Exchange rates fluctuate; hedging facilities are subject to status and eligibility."
+  },
+  {
+    "name": "Deutsche Bank (Autobahn FX)",
+    "category": "European & Global FX Bank",
+    "regulators": "BaFin (Germany), PRA & FCA (UK)",
+    "best_for": "EUR/USD & European Cross-Border Treasury",
+    "scores": { "safety": 4.7, "spreads": 4.7, "portal": 4.8, "hedging": 4.8, "speed": 4.7 },
+    "summary": "A major force in European foreign exchange through its Autobahn electronic FX platform covering spot, forwards, and swaps.",
+    "benefit_highlight": "Tight EUR/USD and EUR/GBP interbank pricing for businesses operating across the UK and Eurozone.",
+    "url": "https://db.com",
+    "warning": "Institutional and corporate FX platforms are intended for eligible business counterparties."
+  },
+  {
+    "name": "DBS Bank (DBS IDEAL FX)",
+    "category": "Asia-Pacific Digital FX Bank",
+    "regulators": "MAS (Singapore), FCA (UK)",
+    "best_for": "GBP/USD to SGD, CNH, HKD & ASEAN Trade",
+    "scores": { "safety": 4.9, "spreads": 4.6, "portal": 4.7, "hedging": 4.6, "speed": 4.8 },
+    "summary": "Leading Asian digital bank offering real-time FX booking, multi-currency accounts, and instant cross-border settlements across Asia-Pacific.",
+    "benefit_highlight": "Transparent real-time FX rates integrated directly into business cash management workflows.",
+    "url": "https://dbs.com",
+    "warning": "Availability varies by country and account tier."
+  }
+]

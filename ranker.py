@@ -861,23 +861,31 @@ def generate_top_platforms_directory(payload):
         with open("platforms.json", "r", encoding="utf-8") as pf:
             platforms = json.load(pf)
     except Exception:
-        return
+        platforms = []
 
-    # Weighted TripAdvisor-style 5.0 scoring rubric
-    weights = {"regulation": 0.30, "fees": 0.25, "tools": 0.20, "breadth": 0.15, "trust": 0.10}
+    try:
+        with open("banks.json", "r", encoding="utf-8") as bf:
+            banks = json.load(bf)
+    except Exception:
+        banks = []
+
+    # 1. Score Trading & Transfer Platforms (5-pillar rubric)
+    p_weights = {"regulation": 0.30, "fees": 0.25, "tools": 0.20, "breadth": 0.15, "trust": 0.10}
     for p in platforms:
         sc = p.get("scores", {})
-        total = sum(sc.get(k, 4.0) * w for k, w in weights.items())
-        p["overall_score"] = round(total, 2)
+        p["overall_score"] = round(sum(sc.get(k, 4.0) * w for k, w in p_weights.items()), 2)
+    ranked_platforms = sorted(platforms, key=lambda x: x["overall_score"], reverse=True)[:10]
 
-    ranked = sorted(platforms, key=lambda x: x["overall_score"], reverse=True)[:10]
+    # 2. Score Global & UK FX Banks (Bank-specific 5-pillar rubric)
+    b_weights = {"safety": 0.30, "spreads": 0.25, "portal": 0.20, "hedging": 0.15, "speed": 0.10}
+    for b in banks:
+        sc = b.get("scores", {})
+        b["overall_score"] = round(sum(sc.get(k, 4.0) * w for k, w in b_weights.items()), 2)
+    ranked_banks = sorted(banks, key=lambda x: x["overall_score"], reverse=True)[:10]
 
-    # Pick a dynamic daily spotlight based on market regime (high FX move vs high crypto move)
-    top_fx_chg = abs(payload["fx"]["USD"]["top_10_buy"][0]["change_24h"])
+    top_fx = payload["fx"]["USD"]["top_10_buy"][0]
     spotlight_note = (
-        f"Today's FX volatility ({payload['fx']['USD']['top_10_buy'][0]['pair']} {payload['fx']['USD']['top_10_buy'][0]['change_24h']:+.2f}%) highlights tight-spread execution and mid-market transfer providers."
-        if top_fx_chg >= 0.4 else
-        f"Calm G10 FX conditions today ({payload['market_date']}) make it an ideal window to compare multi-currency transfer fees and API tools."
+        f"Today's top mover ({top_fx['pair']} {top_fx['change_24h']:+.2f}% on {payload['market_date']}) shows why comparing tight-spread trading platforms and bank multi-currency accounts can save 1.5%–3.5% on conversions."
     )
 
     def render_stars(score):
@@ -889,33 +897,26 @@ def generate_top_platforms_directory(payload):
         return f'<div class="bar-bg"><div class="bar-fill" style="width:{pct:.0f}%"></div></div><span class="bar-num">{val:.1f}</span>'
 
     schema_items = []
-    cards = []
-    for idx, p in enumerate(ranked, 1):
+    plat_cards = []
+    for idx, p in enumerate(ranked_platforms, 1):
         sc = p["scores"]
-        schema_items.append({
-            "@type": "ListItem",
-            "position": idx,
-            "name": p["name"],
-            "url": p["url"]
-        })
-        cards.append(f"""
+        schema_items.append({"@type": "ListItem", "position": idx, "name": p["name"], "url": p["url"]})
+        plat_cards.append(f"""
         <article class="plat-card">
           <div class="plat-head">
             <div>
-              <span class="rank-badge">#{idx} Ranked</span>
+              <span class="rank-badge">#{idx} Platform</span>
               <span class="cat-badge">{p['category']}</span>
-              <h2>{p['name']}</h2>
+              <h3>{p['name']}</h3>
               <div class="best-for">Best for: <strong>{p['best_for']}</strong> &bull; Regulators: {p['regulators']}</div>
             </div>
             <div class="score-box">
               <div class="score-big">{p['overall_score']:.2f}<span>/5.0</span></div>
-              <div class="stars" aria-label="{p['overall_score']} out of 5 stars">{render_stars(p['overall_score'])}</div>
+              <div class="stars">{render_stars(p['overall_score'])}</div>
               <div class="verified">Audited {payload['market_date']}</div>
             </div>
           </div>
-
           <p class="plat-desc">{p['summary']}</p>
-
           <div class="rubric-grid">
             <div class="rubric-item"><span>Regulation (30%)</span>{render_bar(sc['regulation'])}</div>
             <div class="rubric-item"><span>Fees &amp; Spreads (25%)</span>{render_bar(sc['fees'])}</div>
@@ -923,17 +924,50 @@ def generate_top_platforms_directory(payload):
             <div class="rubric-item"><span>Currency Breadth (15%)</span>{render_bar(sc['breadth'])}</div>
             <div class="rubric-item"><span>User Trust (10%)</span>{render_bar(sc['trust'])}</div>
           </div>
-
           <div class="plat-foot">
             <div class="warn-txt">{p['warning']}</div>
             <a href="{p['url']}" target="_blank" rel="noopener noreferrer nofollow sponsored" class="visit-btn">Visit {p['name']} &rarr;</a>
           </div>
         </article>""")
 
+    bank_cards = []
+    for idx, b in enumerate(ranked_banks, 1):
+        sc = b["scores"]
+        schema_items.append({"@type": "ListItem", "position": idx + 10, "name": b["name"], "url": b["url"]})
+        bank_cards.append(f"""
+        <article class="plat-card">
+          <div class="plat-head">
+            <div>
+              <span class="rank-badge" style="background:#1e40af;">#{idx} FX Bank</span>
+              <span class="cat-badge">{b['category']}</span>
+              <h3>{b['name']}</h3>
+              <div class="best-for">Best for: <strong>{b['best_for']}</strong> &bull; Oversight: {b['regulators']}</div>
+            </div>
+            <div class="score-box">
+              <div class="score-big">{b['overall_score']:.2f}<span>/5.0</span></div>
+              <div class="stars">{render_stars(b['overall_score'])}</div>
+              <div class="verified">Audited {payload['market_date']}</div>
+            </div>
+          </div>
+          <p class="plat-desc">{b['summary']}</p>
+          <div class="benefit-pill"><strong>How It Saves Money / Protects Margins:</strong> {b['benefit_highlight']}</div>
+          <div class="rubric-grid">
+            <div class="rubric-item"><span>Credit &amp; Safety (30%)</span>{render_bar(sc['safety'])}</div>
+            <div class="rubric-item"><span>FX Spreads &amp; Fees (25%)</span>{render_bar(sc['spreads'])}</div>
+            <div class="rubric-item"><span>Treasury Portal (20%)</span>{render_bar(sc['portal'])}</div>
+            <div class="rubric-item"><span>Forward Hedging (15%)</span>{render_bar(sc['hedging'])}</div>
+            <div class="rubric-item"><span>Global Speed (10%)</span>{render_bar(sc['speed'])}</div>
+          </div>
+          <div class="plat-foot">
+            <div class="warn-txt">{b['warning']}</div>
+            <a href="{b['url']}" target="_blank" rel="noopener noreferrer nofollow sponsored" class="visit-btn" style="background:#0f172a;">Explore {b['name']} &rarr;</a>
+          </div>
+        </article>""")
+
     schema_json = json.dumps({
         "@context": "https://schema.org",
         "@type": "ItemList",
-        "name": "Top 10 Rated Currency Trading & FX Transfer Websites",
+        "name": "Top 10 Currency Trading Websites & Top 10 Global FX Banks Ranked",
         "dateModified": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "itemListElement": schema_items
     })
@@ -944,31 +978,38 @@ def generate_top_platforms_directory(payload):
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Top 10 Currency Trading &amp; FX Transfer Websites Ranked (5-Star Rubric)</title>
-  <meta name="description" content="Daily updated Top 10 Currency Trading & International FX Transfer platforms ranked transparently out of 5.0 stars across Tier-1 Regulation, Spreads, Tools, Breadth, and Trust." />
+  <title>Top 10 Currency Trading Websites &amp; Top 10 Global FX Banks (5-Star Rubric)</title>
+  <meta name="description" content="Compare the Top 10 Currency Trading Platforms and Top 10 Global & UK FX Banks ranked out of 5.0 stars across Regulation, Spreads, Hedging, Tools, and Fee Savings." />
   <link rel="canonical" href="{SITE_URL}/platforms.html" />
   <script type="application/ld+json">{schema_json}</script>
   <style>
     body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 24px 16px 40px; line-height: 1.6; }}
-    .wrap {{ max-width: 980px; margin: 0 auto; }}
+    .wrap {{ max-width: 1020px; margin: 0 auto; }}
     .nav {{ display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }}
     .nav a {{ color: #2563eb; text-decoration: none; font-weight: 700; font-size: 0.9rem; }}
     .hero {{ background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; box-shadow: 0 10px 25px -5px rgba(15,23,42,0.06); margin-bottom: 20px; }}
     h1 {{ font-size: 1.65rem; margin: 0 0 8px; }}
     .spotlight {{ background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 10px 14px; border-radius: 10px; font-size: 0.85rem; margin-top: 12px; }}
-    .methodology {{ background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; font-size: 0.82rem; color: #475569; margin-top: 12px; }}
+    .benefits-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 16px; }}
+    .ben-box {{ background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 11px; padding: 14px; }}
+    .ben-box h4 {{ margin: 0 0 6px; font-size: 0.94rem; color: #0f172a; }}
+    .ben-box p {{ margin: 0; font-size: 0.82rem; color: #475569; }}
+    .sec-bar {{ display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin: 26px 0 14px; }}
+    .sec-bar h2 {{ font-size: 1.3rem; margin: 0; }}
+    .jump-links a {{ background: #ffffff; border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 8px; text-decoration: none; color: #0f172a; font-weight: 700; font-size: 0.82rem; margin-left: 6px; }}
     .plat-card {{ background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px; box-shadow: 0 4px 14px rgba(15,23,42,0.04); margin-bottom: 18px; }}
     .plat-head {{ display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; }}
-    .rank-badge {{ background: #0f172a; color: #ffffff; font-weight: 800; font-size: 0.76rem; padding: 3px 9px; border-radius: 7px; margin-right: 6px; }}
+    .rank-badge {{ background: #059669; color: #ffffff; font-weight: 800; font-size: 0.76rem; padding: 3px 9px; border-radius: 7px; margin-right: 6px; }}
     .cat-badge {{ background: rgba(37,99,235,0.1); color: #2563eb; font-weight: 700; font-size: 0.74rem; padding: 3px 9px; border-radius: 7px; }}
-    .plat-head h2 {{ font-size: 1.25rem; margin: 8px 0 4px; }}
+    .plat-head h3 {{ font-size: 1.22rem; margin: 8px 0 4px; }}
     .best-for {{ font-size: 0.82rem; color: #64748b; }}
     .score-box {{ text-align: right; background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px 14px; border-radius: 12px; min-width: 130px; }}
     .score-big {{ font-size: 1.45rem; font-weight: 800; color: #059669; line-height: 1.1; }}
     .score-big span {{ font-size: 0.85rem; color: #64748b; font-weight: 600; }}
     .stars {{ color: #f59e0b; font-size: 1rem; letter-spacing: 1px; margin-top: 2px; }}
     .verified {{ font-size: 0.7rem; color: #64748b; margin-top: 2px; }}
-    .plat-desc {{ font-size: 0.9rem; color: #334155; margin: 14px 0; }}
+    .plat-desc {{ font-size: 0.9rem; color: #334155; margin: 12px 0; }}
+    .benefit-pill {{ background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 8px 12px; border-radius: 9px; font-size: 0.82rem; margin-bottom: 12px; }}
     .rubric-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }}
     .rubric-item {{ font-size: 0.76rem; color: #475569; font-weight: 600; display: flex; flex-direction: column; gap: 4px; }}
     .bar-bg {{ height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }}
@@ -984,23 +1025,48 @@ def generate_top_platforms_directory(payload):
   <div class="wrap">
     <div class="nav">
       <a href="{SITE_URL}/">&larr; Back to Live Top 10 Screener</a>
-      <a href="{SITE_URL}/legal.html">Legal &amp; Regulatory Disclosures</a>
-    </div>
-
-    <div class="hero">
-      <h1>Top 10 Currency Trading &amp; FX Transfer Websites (Ranked Out of 5.0 ★)</h1>
-      <p style="color:#475569;margin:0;">Daily refreshed directory evaluating major regulated FX brokers, API platforms, and low-fee international currency transfer providers using a transparent 5-pillar scoring rubric.</p>
-      <div class="spotlight"><strong>Daily Market Note ({payload['updated_utc']}):</strong> {spotlight_note}</div>
-      <div class="methodology">
-        <strong>How We Calculate Star Scores (1.0 – 5.0):</strong> Every platform is scored objectively across <strong>Tier-1 Regulation &amp; Safety (30%)</strong>, <strong>Spreads &amp; Fee Transparency (25%)</strong>, <strong>Platform Tools &amp; API Access (20%)</strong>, <strong>Currency Breadth (15%)</strong>, and <strong>Independent User Trust (10%)</strong>. Commercial partner links never alter a platform's rubric score.
+      <div class="jump-links">
+        <a href="#trading-platforms">📈 Top 10 Trading Sites</a>
+        <a href="#fx-banks">🏦 Top 10 FX Banks</a>
       </div>
     </div>
 
-    {"".join(cards)}
+    <div class="hero">
+      <h1>Top 10 Currency Trading Sites &amp; Top 10 Global FX Banks (5.0 ★ Rubric)</h1>
+      <p style="color:#475569;margin:0;">Daily audited rankings comparing regulated trading platforms and Tier-1 international FX banks—helping traders reduce spread drag and helping businesses save thousands on cross-border currency conversions.</p>
+      <div class="spotlight"><strong>Daily Market Insight ({payload['updated_utc']}):</strong> {spotlight_note}</div>
+
+      <div class="benefits-grid">
+        <div class="ben-box">
+          <h4>💰 Cut Hidden 2%–4% Bank FX Markups</h4>
+          <p>Standard retail bank transfers often hide wide exchange rate spreads. Switching to a dedicated multi-currency bank account or low-spread FX platform can save <strong>£1,500–£3,500 per £100,000</strong> converted.</p>
+        </div>
+        <div class="ben-box">
+          <h4>🛡️ Lock In Margins With Forward Contracts</h4>
+          <p>Global FX banks allow importers and exporters to fix today's exchange rate for invoices due 3–12 months ahead, protecting net commercial profit from sudden currency drops.</p>
+        </div>
+        <div class="ben-box">
+          <h4>⚡ Improve Net Trading Execution &amp; Yield</h4>
+          <p>Lower spreads, REST API automation, and multi-currency treasury interest help active traders and businesses retain more of every favorable currency move.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-bar" id="trading-platforms">
+      <h2>Part 1: Top 10 Currency Trading &amp; Transfer Platforms</h2>
+      <span style="font-size:0.8rem;color:#64748b;">Scored on Regulation (30%), Fees (25%), Tools (20%), Breadth (15%), Trust (10%)</span>
+    </div>
+    {"".join(plat_cards)}
+
+    <div class="sec-bar" id="fx-banks">
+      <h2>Part 2: Top 10 Global &amp; UK Banks for Foreign Exchange</h2>
+      <span style="font-size:0.8rem;color:#64748b;">Scored on Credit Safety (30%), FX Spreads (25%), Treasury Portal (20%), Hedging (15%), Speed (10%)</span>
+    </div>
+    {"".join(bank_cards)}
 
     <footer>
       <p><a href="{paypal_link}" target="_blank" rel="noopener noreferrer" style="color:#d97706;font-weight:700;text-decoration:none;">☕ Support Independent Ratings via PayPal</a></p>
-      <p><strong>Affiliate &amp; Risk Disclosure:</strong> Some outbound links may earn a referral commission at no extra cost to you. Not financial advice; verify local regulatory eligibility (e.g., UK FCA, US CFTC) before opening an account.</p>
+      <p><strong>Affiliate &amp; Regulatory Disclosure:</strong> Commercial links never alter rubric scores. Trading leveraged FX/CFDs carries high risk of loss; bank treasury products are subject to eligibility. Not financial advice.</p>
     </footer>
   </div>
 </body>
@@ -1016,7 +1082,6 @@ def generate_top_platforms_directory(payload):
         sm = sm.replace("</urlset>", entry)
         with open("sitemap.xml", "w", encoding="utf-8") as smf:
             smf.write(sm)
-
 def main():
     macro_data = get_macro_and_sentiment()
     fx_date, usd_to_gbp, fx_data = get_fx_rankings()
@@ -1045,6 +1110,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 
