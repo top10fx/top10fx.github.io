@@ -1,4 +1,4 @@
-name: Hourly FX & Crypto Rankings Update
+﻿name: Hourly FX & Crypto Rankings Update
 
 on:
   schedule:
@@ -23,12 +23,12 @@ jobs:
       - name: Install dependencies
         run: pip install requests
 
-      - name: Run FX & Crypto ranker
+      - name: Run FX, Crypto & SEO generator
         run: python ranker.py
 
-      - name: Commit and push updated data.json
+      - name: Commit and push updated site & feeds
         run: |
           git config --local user.email "github-actions[bot]@github.com"
           git config --local user.name "github-actions[bot]"
-          git add data.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Hourly FX & Crypto rankings update" && git push)
+          git add data.json index.html llms.txt sitemap.xml robots.txt
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Hourly FX, Crypto & SEO feed update" && git push)
