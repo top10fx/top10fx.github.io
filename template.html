@@ -212,6 +212,12 @@
     summary::after { content: "+"; font-size: 1.1rem; color: var(--accent); font-weight: 800; }
     details[open] summary::after { content: "−"; }
     details p { margin-top: 8px; font-size: 0.86rem; color: var(--muted); line-height: 1.65; }
+      /* Macro & Sentiment Pulse Bar */
+    .macro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .macro-card { background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 14px 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; }
+    .macro-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+    .macro-main { font-size: 1.2rem; font-weight: 800; color: var(--text); display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .macro-sub { font-size: 0.76rem; color: var(--muted); font-weight: 500; margin-top: 4px; }
   </style>
 </head>
 <body>
@@ -242,6 +248,8 @@
       <div class="status-text"><span class="live-dot"></span><span id="status">FX Date: <strong>{{MARKET_DATE}}</strong> &nbsp;•&nbsp; Auto-Updated: <strong>{{UPDATED_UTC}}</strong></span></div>
       <div class="status-text" id="source-info">Updates: <strong>Hourly (24/7)</strong> • Feeds: <strong><a href="{{SITE_URL}}/llms.txt" style="color:var(--accent);text-decoration:none;">AI Feed (llms.txt)</a> &bull; <a href="{{SITE_URL}}/data.json" style="color:var(--accent);text-decoration:none;">JSON API</a></strong></div>
     </div>
+
+        <div class="macro-grid" id="macro-pulse">{{SSR_MACRO}}</div>
 
     <div class="highlights" id="highlights">{{SSR_HIGHLIGHTS}}</div>
 
@@ -371,7 +379,8 @@
       currentCategory = cat;
       document.getElementById("tab-fx").classList.toggle("active", cat === "fx");
       document.getElementById("tab-crypto").classList.toggle("active", cat === "crypto");
-      updateHeaders();
+      if (data.macro) renderMacro(data.macro);
+        updateHeaders();
       renderAll();
     }
 
@@ -379,7 +388,8 @@
       currentBase = base;
       document.getElementById("base-usd").classList.toggle("active", base === "USD");
       document.getElementById("base-gbp").classList.toggle("active", base === "GBP");
-      updateHeaders();
+      if (data.macro) renderMacro(data.macro);
+        updateHeaders();
       renderAll();
     }
 
@@ -416,6 +426,28 @@
       }).join(" ");
       const stroke = isPositive ? "#10b981" : "#ef4444";
       return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${coords}"/></svg>`;
+    }
+
+        function renderMacro(m) {
+      if (!m) return;
+      const fgColor = m.fear_greed_val >= 60 ? "var(--green)" : (m.fear_greed_val <= 40 ? "var(--red)" : "var(--accent)");
+      document.getElementById("macro-pulse").innerHTML = `
+        <div class="macro-card">
+          <div class="macro-top"><span>Market Sentiment</span><span>Fear &amp; Greed</span></div>
+          <div class="macro-main"><span style="color:${fgColor}">${m.fear_greed_val}/100</span><span class="rsi-pill">${m.fear_greed_label}</span></div>
+          <div class="macro-sub">Contrarian retail &amp; crypto sentiment</div>
+        </div>
+        <div class="macro-card">
+          <div class="macro-top"><span>Global Crypto Cap</span><span>24h Vol</span></div>
+          <div class="macro-main"><span>${m.global_mcap_t}T</span><span class="${m.global_mcap_chg >= 0 ? 'pos' : 'neg'}" style="font-size:0.85rem;">${m.global_mcap_chg >= 0 ? '+' : ''}${m.global_mcap_chg}%</span></div>
+          <div class="macro-sub">BTC Dominance: <strong>${m.btc_dominance}%</strong></div>
+        </div>
+        <div class="macro-card">
+          <div class="macro-top"><span>US 10Y Treasury</span><span>Macro Yield</span></div>
+          <div class="macro-main"><span>${m.us_10y_yield}%</span><span class="rsi-pill">Fed: ${m.fed_rate}%</span></div>
+          <div class="macro-sub">Key driver of USD &amp; GBP FX trends</div>
+        </div>
+      `;
     }
 
     function renderAll() {
@@ -504,6 +536,7 @@
         fullData = data;
         document.getElementById("status").innerHTML =
           `FX Date: <strong>${data.market_date}</strong> &nbsp;•&nbsp; Auto-Updated: <strong>${data.updated_utc}</strong>`;
+        if (data.macro) renderMacro(data.macro);
         updateHeaders();
         renderAll();
       })
@@ -511,4 +544,5 @@
   </script>
 </body>
 </html>
+
 

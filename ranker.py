@@ -30,6 +30,56 @@ def calc_rsi(prices, period=14):
     rs = avg_gain / avg_loss
     return round(100.0 - (100.0 / (1.0 + rs)), 1)
 
+def get_macro_and_sentiment():
+    macro = {
+        "fear_greed_val": 50,
+        "fear_greed_label": "Neutral",
+        "global_mcap_t": "—",
+        "global_mcap_chg": 0.0,
+        "btc_dominance": "—",
+        "us_10y_yield": "—",
+        "fed_rate": "—"
+    }
+
+    # 1. Alternative.me Fear & Greed Index (free, no key)
+    try:
+        fg_host = "api." + "alternative.me"
+        r = requests.get(f"https://{fg_host}/fng/?limit=1", timeout=10)
+        if r.ok:
+            item = r.json()["data"][0]
+            macro["fear_greed_val"] = int(item["value"])
+            macro["fear_greed_label"] = item["value_classification"]
+    except Exception:
+        pass
+
+    # 2. CoinGecko Global Market Cap & BTC Dominance (free, no key)
+    try:
+        cg_host = "api." + "coingecko.com"
+        r = requests.get(f"https://{cg_host}/api/v3/global", headers={"User-Agent": "FX-Crypto-Screener/2.3"}, timeout=10)
+        if r.ok:
+            g = r.json()["data"]
+            mcap_usd = g["total_market_cap"]["usd"]
+            macro["global_mcap_t"] = round(mcap_usd / 1e12, 2)
+            macro["global_mcap_chg"] = round(g["market_cap_change_percentage_24h_usd"], 2)
+            macro["btc_dominance"] = round(g["market_cap_percentage"]["btc"], 1)
+    except Exception:
+        pass
+
+    # 3. Federal Reserve (FRED) US 10-Year Yield & Fed Funds Rate (free public CSV, no key)
+    fred_host = "fred." + "stlouisfed.org"
+    for series, key in [("DGS10", "us_10y_yield"), ("DFF", "fed_rate")]:
+        try:
+            r = requests.get(f"https://{fred_host}/graph/fredgraph.csv?id={series}", timeout=10)
+            if r.ok:
+                lines = [ln.strip() for ln in r.text.strip().splitlines() if ln.strip() and not ln.endswith(".")]
+                if len(lines) > 1:
+                    val = float(lines[-1].split(",")[1])
+                    macro[key] = round(val, 2)
+        except Exception:
+            pass
+
+    return macro
+
 def get_fx_rankings():
     end_date = datetime.now(timezone.utc).date()
     start_date = end_date - timedelta(days=22)
@@ -111,7 +161,7 @@ def get_crypto_rankings(usd_to_gbp):
         "sparkline": "true",
         "price_change_percentage": "24h,7d"
     }
-    headers = {"User-Agent": "FX-Crypto-Screener/2.2"}
+    headers = {"User-Agent": "FX-Crypto-Screener/2.3"}
     response = requests.get(url, params=params, headers=headers, timeout=15)
     response.raise_for_status()
     coins = response.json()
@@ -210,6 +260,7 @@ def generate_seo_and_ai_files(payload):
     fx_usd = payload["fx"]["USD"]
     fx_gbp = payload["fx"]["GBP"]
     cr_usd = payload["crypto"]["USD"]
+    m = payload["macro"]
 
     top_buy = fx_usd["top_10_buy"][0]
     top_sell = fx_usd["top_10_sell"][0]
@@ -218,6 +269,26 @@ def generate_seo_and_ai_files(payload):
 
     with open("template.html", "r", encoding="utf-8") as f:
         html = f.read()
+
+    fg_color = "var(--green)" if m["fear_greed_val"] >= 60 else ("var(--red)" if m["fear_greed_val"] <= 40 else "var(--accent)")
+    mcap_cls = "pos" if m["global_mcap_chg"] >= 0 else "neg"
+    macro_html = f"""
+      <div class="macro-card">
+        <div class="macro-top"><span>Market Sentiment</span><span>Fear &amp; Greed</span></div>
+        <div class="macro-main"><span style="color:{fg_color}">{m['fear_greed_val']}/100</span><span class="rsi-pill">{m['fear_greed_label']}</span></div>
+        <div class="macro-sub">Contrarian retail &amp; crypto sentiment</div>
+      </div>
+      <div class="macro-card">
+        <div class="macro-top"><span>Global Crypto Cap</span><span>24h Vol</span></div>
+        <div class="macro-main"><span>${m['global_mcap_t']}T</span><span class="{mcap_cls}" style="font-size:0.85rem;">{m['global_mcap_chg']:+.2f}%</span></div>
+        <div class="macro-sub">BTC Dominance: <strong>{m['btc_dominance']}%</strong></div>
+      </div>
+      <div class="macro-card">
+        <div class="macro-top"><span>US 10Y Treasury</span><span>Macro Yield</span></div>
+        <div class="macro-main"><span>{m['us_10y_yield']}%</span><span class="rsi-pill">Fed: {m['fed_rate']}%</span></div>
+        <div class="macro-sub">Key driver of USD &amp; GBP FX trends</div>
+      </div>
+    """
 
     highlights_html = f"""
       <div class="stat-card">
@@ -235,12 +306,12 @@ def generate_seo_and_ai_files(payload):
     """
 
     summary_text = (
-        f"Updated at {payload['updated_utc']} (ECB market date {payload['market_date']}), the strongest bullish fiat currency is "
-        f"{top_buy['pair']} ({top_buy['name']}, 24h change {top_buy['change_24h']:+.2f}%, RSI {top_buy['rsi']}), while the strongest bearish currency is "
-        f"{top_sell['pair']} ({top_sell['name']}, 24h change {top_sell['change_24h']:+.2f}%, RSI {top_sell['rsi']}). "
+        f"Updated at {payload['updated_utc']} (ECB market date {payload['market_date']}), market sentiment sits at {m['fear_greed_val']}/100 ({m['fear_greed_label']}), "
+        f"with the US 10-Year Treasury yield at {m['us_10y_yield']}% and global crypto market cap at ${m['global_mcap_t']}T (BTC dominance {m['btc_dominance']}%). "
+        f"The strongest bullish fiat currency is {top_buy['pair']} ({top_buy['name']}, 24h {top_buy['change_24h']:+.2f}%, RSI {top_buy['rsi']}), while the strongest bearish currency is "
+        f"{top_sell['pair']} ({top_sell['name']}, 24h {top_sell['change_24h']:+.2f}%, RSI {top_sell['rsi']}). "
         f"In cryptocurrency markets, {cr_buy['pair']} ({cr_buy['name']}, {cr_buy['change_24h']:+.2f}% 24h) leads bullish momentum and "
-        f"{cr_sell['pair']} ({cr_sell['name']}, {cr_sell['change_24h']:+.2f}% 24h) leads bearish momentum. "
-        f"Rankings combine 24-hour momentum (60%) and 5-to-7 day moving trend (40%) across 27 fiat currencies and top liquid cryptocurrencies."
+        f"{cr_sell['pair']} ({cr_sell['name']}, {cr_sell['change_24h']:+.2f}% 24h) leads bearish momentum."
     )
 
     html = (
@@ -248,6 +319,7 @@ def generate_seo_and_ai_files(payload):
             .replace("{{ISO_UPDATED}}", now_iso)
             .replace("{{MARKET_DATE}}", payload["market_date"])
             .replace("{{UPDATED_UTC}}", payload["updated_utc"])
+            .replace("{{SSR_MACRO}}", macro_html)
             .replace("{{SSR_HIGHLIGHTS}}", highlights_html)
             .replace("{{SSR_BUY_ROWS}}", build_ssr_rows(fx_usd["top_10_buy"], True))
             .replace("{{SSR_SELL_ROWS}}", build_ssr_rows(fx_usd["top_10_sell"], False))
@@ -258,7 +330,12 @@ def generate_seo_and_ai_files(payload):
 
     llms_lines = [
         "# Top 10 Currencies & Crypto to Buy and Sell Today",
-        f"> Live hourly technical momentum screener ({SITE_URL}/) updated at {payload['updated_utc']} (FX data date: {payload['market_date']}).",
+        f"> Live hourly technical momentum & macro screener ({SITE_URL}/) updated at {payload['updated_utc']} (FX data date: {payload['market_date']}).",
+        "",
+        "## Global Macro & Market Sentiment Pulse",
+        f"- Market Fear & Greed Index: {m['fear_greed_val']}/100 ({m['fear_greed_label']})",
+        f"- Global Crypto Market Cap: ${m['global_mcap_t']}T ({m['global_mcap_chg']:+.2f}% 24h) | BTC Dominance: {m['btc_dominance']}%",
+        f"- US 10-Year Treasury Yield: {m['us_10y_yield']}% | US Fed Funds Rate: {m['fed_rate']}%",
         "",
         "## Top 10 Fiat Currencies to Buy Today (vs USD)",
         *[f"{i}. {x['pair']} ({x['name']}): Rate {x['rate']} | 24h {x['change_24h']:+.2f}% | vs 5d Avg {x['trend_7d']:+.2f}% | RSI {x['rsi']} | Score {x['score']:+.2f}" for i, x in enumerate(fx_usd["top_10_buy"], 1)],
@@ -356,6 +433,7 @@ def generate_rss_feed(payload):
         f.write(rss)
 
 def main():
+    macro_data = get_macro_and_sentiment()
     fx_date, usd_to_gbp, fx_data = get_fx_rankings()
     crypto_data = get_crypto_rankings(usd_to_gbp)
 
@@ -363,6 +441,7 @@ def main():
         "market_date": fx_date,
         "updated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "usd_to_gbp": round(usd_to_gbp, 4),
+        "macro": macro_data,
         "fx": fx_data,
         "crypto": crypto_data
     }
@@ -372,7 +451,7 @@ def main():
 
     generate_seo_and_ai_files(payload)
     generate_rss_feed(payload)
-    print(f"Generated pre-rendered index.html, data.json, llms.txt, sitemap.xml, robots.txt, and feed.xml ({payload['updated_utc']})")
+    print(f"Generated full Macro + FX + Crypto + SEO suite ({payload['updated_utc']})")
 
 if __name__ == "__main__":
     main()
