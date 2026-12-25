@@ -1,9 +1,9 @@
 # Top 10 Currencies & Crypto to Buy and Sell Today
-> Live hourly technical momentum & macro screener (https://top10fx.github.io/) updated at 2026-12-25 16:59 UTC (FX data date: 2026-12-24).
+> Live hourly technical momentum & macro screener (https://top10fx.github.io/) updated at 2026-12-25 21:53 UTC (FX data date: 2026-12-24).
 
 ## Global Macro & Market Sentiment Pulse
 - Market Fear & Greed Index: 15/100 (Extreme Fear)
-- Global Crypto Market Cap: $1.83T (-2.78% 24h) | BTC Dominance: 54.4%
+- Global Crypto Market Cap: $1.84T (-0.85% 24h) | BTC Dominance: 54.5%
 - US 10-Year Treasury Yield: 5.02% | US Fed Funds Rate: 4.14%
 
 ## Top 10 Fiat Currencies to Buy Today (vs USD)
@@ -43,27 +43,27 @@
 10. PHP/GBP (Philippine Peso): Rate 81.894 | 24h +0.10% | Score +0.14
 
 ## Top 10 Cryptocurrencies to Buy Today (USD)
-1. ZEC/USD (Zcash): Price $802.4 | 24h +4.08% | 7d +21.82% | RSI 72.0 | Score +11.18
-2. CC/USD (Canton): Price $0.086015 | 24h +5.34% | 7d +12.85% | RSI 66.4 | Score +8.35
-3. XMR/USD (Monero): Price $396.83 | 24h +4.59% | 7d +9.40% | RSI 67.3 | Score +6.51
-4. BTC/USD (Bitcoin): Price $49475 | 24h -0.60% | 7d +10.40% | RSI 71.5 | Score +3.80
-5. SOL/USD (Solana): Price $60.98 | 24h -0.84% | 7d +9.67% | RSI 71.1 | Score +3.36
-6. UNI/USD (Uniswap): Price $4.42 | 24h -1.20% | 7d +9.00% | RSI 68.9 | Score +2.88
-7. WBT/USD (WhiteBIT Coin): Price $50.64 | 24h -0.46% | 7d +7.84% | RSI 63.6 | Score +2.86
-8. ETH/USD (Ethereum): Price $1576.55 | 24h -0.30% | 7d +7.51% | RSI 59.8 | Score +2.82
-9. HYPE/USD (Hyperliquid): Price $68.97 | 24h -0.83% | 7d +7.98% | RSI 73.0 | Score +2.70
-10. DOGE/USD (Dogecoin): Price $0.050044 | 24h -1.54% | 7d +8.30% | RSI 64.0 | Score +2.40
+1. ZEC/USD (Zcash): Price $817.58 | 24h +7.64% | 7d +20.80% | RSI 73.2 | Score +12.90
+2. CC/USD (Canton): Price $0.08658 | 24h +6.14% | 7d +12.86% | RSI 64.2 | Score +8.83
+3. XMR/USD (Monero): Price $407.4 | 24h +5.09% | 7d +9.86% | RSI 60.4 | Score +7.00
+4. BTC/USD (Bitcoin): Price $49768 | 24h +2.68% | 7d +7.92% | RSI 73.7 | Score +4.78
+5. WBT/USD (WhiteBIT Coin): Price $50.85 | 24h +2.73% | 7d +5.45% | RSI 68.2 | Score +3.82
+6. XRP/USD (XRP): Price $0.818999 | 24h +2.72% | 7d +5.31% | RSI 67.1 | Score +3.75
+7. FIGR_HELOC/USD (Figure Heloc): Price $1.063 | 24h +3.79% | 7d +3.61% | RSI 54.4 | Score +3.71
+8. ETH/USD (Ethereum): Price $1588.01 | 24h +2.68% | 7d +4.99% | RSI 64.0 | Score +3.61
+9. SOL/USD (Solana): Price $61.33 | 24h +1.80% | 7d +5.55% | RSI 67.6 | Score +3.30
+10. HYPE/USD (Hyperliquid): Price $70.15 | 24h +0.88% | 7d +6.57% | RSI 67.2 | Score +3.15
 
 ## Top 10 Cryptocurrencies to Sell Today (USD)
-1. NEAR/USD (NEAR Protocol): Price $2.22 | 24h -1.68% | 7d -2.80% | RSI 46.9 | Score -2.13
-2. AVAX/USD (Avalanche): Price $5.91 | 24h -2.02% | 7d -0.35% | RSI 48.9 | Score -1.35
-3. HBAR/USD (Hedera): Price $0.047147 | 24h -1.88% | 7d +0.73% | RSI 55.0 | Score -0.84
-4. LEO/USD (LEO Token): Price $8.89 | 24h -0.28% | 7d -0.91% | RSI 46.4 | Score -0.53
-5. ADA/USD (Cardano): Price $0.129731 | 24h -2.06% | 7d +2.18% | RSI 53.5 | Score -0.37
-6. XLM/USD (Stellar): Price $0.118178 | 24h -1.41% | 7d +1.54% | RSI 56.6 | Score -0.23
-7. GRAM/USD (Gram (prev. Toncoin)): Price $0.740623 | 24h +0.65% | 7d -1.26% | RSI 40.7 | Score -0.12
-8. USDS/USD (USDS): Price $0.999758 | 24h -0.02% | 7d -0.03% | RSI 47.3 | Score -0.02
-9. USDY/USD (Ondo US Dollar Yield): Price $1.16 | 24h -0.03% | 7d +0.03% | RSI 56.3 | Score -0.01
+1. GRAM/USD (Gram (prev. Toncoin)): Price $0.736783 | 24h +0.55% | 7d -3.25% | RSI 49.0 | Score -0.97
+2. AVAX/USD (Avalanche): Price $5.92 | 24h +0.19% | 7d -2.03% | RSI 50.6 | Score -0.70
+3. LTC/USD (Litecoin): Price $41.86 | 24h -0.73% | 7d -0.54% | RSI 53.6 | Score -0.66
+4. NEAR/USD (NEAR Protocol): Price $2.25 | 24h +2.68% | 7d -5.53% | RSI 47.1 | Score -0.61
+5. LEO/USD (LEO Token): Price $8.91 | 24h -0.06% | 7d -1.35% | RSI 44.9 | Score -0.57
+6. XAUT/USD (Tether Gold): Price $3622.99 | 24h +0.12% | 7d -0.39% | RSI 46.2 | Score -0.09
+7. USDG/USD (Global Dollar): Price $0.999996 | 24h -0.01% | 7d -0.01% | RSI 55.4 | Score -0.01
+8. RLUSD/USD (Ripple USD): Price $0.999817 | 24h -0.02% | 7d +0.01% | RSI 60.5 | Score -0.01
+9. USDS/USD (USDS): Price $0.999871 | 24h -0.01% | 7d -0.01% | RSI 52.0 | Score -0.01
 10. BUIDL/USD (BlackRock USD Institutional Digital Liquidity Fund): Price $1.0 | 24h +0.00% | 7d +0.00% | RSI 50.0 | Score +0.00
 
 ## Machine-Readable Feeds
