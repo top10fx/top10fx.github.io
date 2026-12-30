@@ -1,9 +1,9 @@
 # Top 10 Currencies & Crypto to Buy and Sell Today
-> Live hourly technical momentum & macro screener (https://top10fx.github.io/) updated at 2026-12-30 01:06 UTC (FX data date: 2026-12-29).
+> Live hourly technical momentum & macro screener (https://top10fx.github.io/) updated at 2026-12-30 08:55 UTC (FX data date: 2026-12-29).
 
 ## Global Macro & Market Sentiment Pulse
 - Market Fear & Greed Index: 10/100 (Extreme Fear)
-- Global Crypto Market Cap: $1.78T (-4.19% 24h) | BTC Dominance: 54.3%
+- Global Crypto Market Cap: $1.77T (-2.28% 24h) | BTC Dominance: 55.1%
 - US 10-Year Treasury Yield: 5.04% | US Fed Funds Rate: 4.14%
 
 ## Top 10 Fiat Currencies to Buy Today (vs USD)
@@ -43,28 +43,28 @@
 10. HUF/GBP (Hungarian Forint): Rate 437.9953 | 24h -0.01% | Score -0.02
 
 ## Top 10 Cryptocurrencies to Buy Today (USD)
-1. ZEC/USD (Zcash): Price $867.36 | 24h +6.47% | 7d +11.05% | RSI 62.0 | Score +8.30
-2. CC/USD (Canton): Price $0.092505 | 24h +3.82% | 7d +9.23% | RSI 65.5 | Score +5.99
-3. NEAR/USD (NEAR Protocol): Price $2.32 | 24h +5.74% | 7d +4.13% | RSI 55.7 | Score +5.10
-4. TAO/USD (Bittensor): Price $179.83 | 24h +2.06% | 7d +7.79% | RSI 65.9 | Score +4.35
-5. XMR/USD (Monero): Price $397.86 | 24h +1.51% | 7d +5.10% | RSI 54.5 | Score +2.94
-6. FIGR_HELOC/USD (Figure Heloc): Price $1.035 | 24h +2.38% | 7d +0.15% | RSI 51.2 | Score +1.49
-7. UNI/USD (Uniswap): Price $4.55 | 24h -0.97% | 7d +4.28% | RSI 63.9 | Score +1.13
-8. TRX/USD (TRON): Price $0.285006 | 24h +0.22% | 7d +0.71% | RSI 60.9 | Score +0.42
-9. LEO/USD (LEO Token): Price $8.98 | 24h +0.36% | 7d -0.21% | RSI 49.6 | Score +0.13
-10. USYC/USD (Circle USYC): Price $1.15 | 24h +0.01% | 7d +0.07% | RSI 100.0 | Score +0.04
+1. ZEC/USD (Zcash): Price $957.56 | 24h +17.20% | 7d +32.73% | RSI 75.7 | Score +23.41
+2. CC/USD (Canton): Price $0.099699 | 24h +12.16% | 7d +21.42% | RSI 62.4 | Score +15.87
+3. NEAR/USD (NEAR Protocol): Price $2.38 | 24h +6.60% | 7d +9.86% | RSI 57.9 | Score +7.90
+4. XMR/USD (Monero): Price $398.29 | 24h +1.37% | 7d +7.48% | RSI 60.7 | Score +3.82
+5. UNI/USD (Uniswap): Price $4.63 | 24h -1.01% | 7d +8.86% | RSI 59.5 | Score +2.94
+6. ETH/USD (Ethereum): Price $1576.15 | 24h +1.01% | 7d +3.33% | RSI 50.7 | Score +1.94
+7. SOL/USD (Solana): Price $60.59 | 24h +1.22% | 7d +2.51% | RSI 49.0 | Score +1.73
+8. WBT/USD (WhiteBIT Coin): Price $49.86 | 24h +0.33% | 7d +2.54% | RSI 51.1 | Score +1.22
+9. BTC/USD (Bitcoin): Price $48729 | 24h +0.14% | 7d +2.79% | RSI 52.5 | Score +1.20
+10. BNB/USD (BNB): Price $460.19 | 24h -0.42% | 7d +2.03% | RSI 54.2 | Score +0.56
 
 ## Top 10 Cryptocurrencies to Sell Today (USD)
-1. GRAM/USD (Gram (prev. Toncoin)): Price $0.677577 | 24h -3.97% | 7d -8.60% | RSI 34.5 | Score -5.82
-2. HYPE/USD (Hyperliquid): Price $64.81 | 24h -6.23% | 7d -5.07% | RSI 50.1 | Score -5.77
-3. DOGE/USD (Dogecoin): Price $0.046121 | 24h -2.31% | 7d -9.65% | RSI 25.0 | Score -5.25
-4. LTC/USD (Litecoin): Price $39.26 | 24h -1.26% | 7d -7.49% | RSI 31.9 | Score -3.75
-5. BCH/USD (Bitcoin Cash): Price $178.22 | 24h -3.72% | 7d -3.32% | RSI 45.6 | Score -3.56
-6. LINK/USD (Chainlink): Price $7.39 | 24h -1.72% | 7d -5.89% | RSI 40.3 | Score -3.39
-7. AVAX/USD (Avalanche): Price $5.49 | 24h -2.01% | 7d -5.36% | RSI 41.4 | Score -3.35
-8. XRP/USD (XRP): Price $0.748214 | 24h -2.56% | 7d -3.67% | RSI 44.7 | Score -3.00
-9. XLM/USD (Stellar): Price $0.109413 | 24h -1.32% | 7d -5.00% | RSI 37.2 | Score -2.80
-10. SUI/USD (Sui): Price $0.547547 | 24h -0.95% | 7d -4.70% | RSI 43.2 | Score -2.45
+1. HYPE/USD (Hyperliquid): Price $64.93 | 24h -4.82% | 7d -2.79% | RSI 42.5 | Score -4.01
+2. TAO/USD (Bittensor): Price $165.7 | 24h -6.40% | 7d +1.04% | RSI 57.9 | Score -3.42
+3. GRAM/USD (Gram (prev. Toncoin)): Price $0.690785 | 24h -1.22% | 7d -5.24% | RSI 36.1 | Score -2.83
+4. DOGE/USD (Dogecoin): Price $0.046808 | 24h -0.47% | 7d -5.37% | RSI 27.8 | Score -2.43
+5. LTC/USD (Litecoin): Price $39.83 | 24h +0.09% | 7d -5.08% | RSI 36.2 | Score -1.98
+6. LINK/USD (Chainlink): Price $7.52 | 24h -1.60% | 7d -2.23% | RSI 39.2 | Score -1.85
+7. HBAR/USD (Hedera): Price $0.044945 | 24h -2.11% | 7d -1.00% | RSI 46.3 | Score -1.67
+8. XLM/USD (Stellar): Price $0.110041 | 24h -0.74% | 7d -2.95% | RSI 41.3 | Score -1.62
+9. XAUT/USD (Tether Gold): Price $3546.82 | 24h -1.56% | 7d -0.71% | RSI 36.6 | Score -1.22
+10. XRP/USD (XRP): Price $0.757143 | 24h -0.63% | 7d -1.42% | RSI 39.5 | Score -0.94
 
 ## Machine-Readable Feeds
 - JSON API: https://top10fx.github.io/data.json
