@@ -1,9 +1,9 @@
 # Top 10 Currencies & Crypto to Buy and Sell Today
-> Live hourly technical momentum & macro screener (https://top10fx.github.io/) updated at 2026-12-31 03:21 UTC (FX data date: 2026-12-30).
+> Live hourly technical momentum & macro screener (https://top10fx.github.io/) updated at 2026-12-31 11:51 UTC (FX data date: 2026-12-30).
 
 ## Global Macro & Market Sentiment Pulse
 - Market Fear & Greed Index: 19/100 (Extreme Fear)
-- Global Crypto Market Cap: $1.86T (+1.28% 24h) | BTC Dominance: 54.8%
+- Global Crypto Market Cap: $1.87T (+2.10% 24h) | BTC Dominance: 54.9%
 - US 10-Year Treasury Yield: 5.07% | US Fed Funds Rate: 4.14%
 
 ## Top 10 Fiat Currencies to Buy Today (vs USD)
@@ -43,28 +43,28 @@
 10. PHP/GBP (Philippine Peso): Rate 81.6971 | 24h +0.54% | Score +0.48
 
 ## Top 10 Cryptocurrencies to Buy Today (USD)
-1. ZEC/USD (Zcash): Price $987.51 | 24h +12.54% | 7d +40.71% | RSI 88.5 | Score +23.81
-2. CC/USD (Canton): Price $0.104706 | 24h +11.82% | 7d +33.11% | RSI 84.8 | Score +20.34
-3. NEAR/USD (NEAR Protocol): Price $2.66 | 24h +17.35% | 7d +20.03% | RSI 72.5 | Score +18.42
-4. UNI/USD (Uniswap): Price $5.0 | 24h +10.37% | 7d +14.74% | RSI 69.1 | Score +12.12
-5. ETH/USD (Ethereum): Price $1639.09 | 24h +6.06% | 7d +7.70% | RSI 60.5 | Score +6.71
-6. BTC/USD (Bitcoin): Price $50804 | 24h +5.35% | 7d +8.32% | RSI 65.0 | Score +6.54
-7. WBT/USD (WhiteBIT Coin): Price $51.79 | 24h +5.15% | 7d +7.48% | RSI 63.7 | Score +6.08
-8. BCH/USD (Bitcoin Cash): Price $190.26 | 24h +5.85% | 7d +4.79% | RSI 53.5 | Score +5.42
-9. OKB/USD (OKB): Price $88.96 | 24h +1.96% | 7d +8.25% | RSI 69.0 | Score +4.48
-10. BNB/USD (BNB): Price $473.35 | 24h +3.72% | 7d +4.46% | RSI 57.3 | Score +4.02
+1. ZEC/USD (Zcash): Price $1053.22 | 24h +11.23% | 7d +38.00% | RSI 86.2 | Score +21.94
+2. CC/USD (Canton): Price $0.106469 | 24h +8.82% | 7d +26.92% | RSI 65.1 | Score +16.06
+3. NEAR/USD (NEAR Protocol): Price $2.65 | 24h +8.28% | 7d +17.21% | RSI 70.6 | Score +11.85
+4. UNI/USD (Uniswap): Price $5.0 | 24h +7.27% | 7d +10.21% | RSI 64.1 | Score +8.45
+5. OKB/USD (OKB): Price $91.88 | 24h +5.49% | 7d +8.54% | RSI 74.3 | Score +6.71
+6. HYPE/USD (Hyperliquid): Price $71.31 | 24h +9.77% | 7d +1.70% | RSI 29.6 | Score +6.54
+7. BTC/USD (Bitcoin): Price $51021 | 24h +4.79% | 7d +5.50% | RSI 58.9 | Score +5.08
+8. WBT/USD (WhiteBIT Coin): Price $51.84 | 24h +3.99% | 7d +4.24% | RSI 56.1 | Score +4.09
+9. ETH/USD (Ethereum): Price $1639.45 | 24h +3.59% | 7d +3.82% | RSI 52.6 | Score +3.68
+10. BNB/USD (BNB): Price $474.27 | 24h +2.86% | 7d +2.30% | RSI 50.6 | Score +2.63
 
 ## Top 10 Cryptocurrencies to Sell Today (USD)
-1. FIGR_HELOC/USD (Figure Heloc): Price $1.027 | 24h -0.81% | 7d +0.07% | RSI 51.3 | Score -0.46
-2. EURSAFO/USD (Spiko Amundi Overnight Swap Fund (EUR)): Price $1.082 | 24h -0.20% | 7d -0.79% | RSI 35.2 | Score -0.44
-3. XAUT/USD (Tether Gold): Price $3557.11 | 24h +0.39% | 7d -1.23% | RSI 27.0 | Score -0.25
-4. XLM/USD (Stellar): Price $0.110998 | 24h +1.69% | 7d -3.03% | RSI 38.8 | Score -0.20
-5. BUIDL/USD (BlackRock USD Institutional Digital Liquidity Fund): Price $1.0 | 24h +0.00% | 7d +0.00% | RSI 50.0 | Score +0.00
-6. USDG/USD (Global Dollar): Price $1.0 | 24h +0.01% | 7d +0.01% | RSI 54.7 | Score +0.01
-7. RLUSD/USD (Ripple USD): Price $0.999814 | 24h +0.01% | 7d +0.00% | RSI 57.7 | Score +0.01
-8. USDS/USD (USDS): Price $1.0 | 24h +0.01% | 7d +0.01% | RSI 53.3 | Score +0.01
-9. USD1/USD (USD1): Price $0.999098 | 24h +0.02% | 7d +0.03% | RSI 60.9 | Score +0.03
-10. USYC/USD (Circle USYC): Price $1.15 | 24h +0.01% | 7d +0.07% | RSI 100.0 | Score +0.04
+1. XLM/USD (Stellar): Price $0.108952 | 24h -0.85% | 7d -7.23% | RSI 28.2 | Score -3.40
+2. XRP/USD (XRP): Price $0.759111 | 24h +0.32% | 7d -4.32% | RSI 37.6 | Score -1.54
+3. AVAX/USD (Avalanche): Price $5.68 | 24h +0.90% | 7d -4.87% | RSI 30.4 | Score -1.41
+4. GRAM/USD (Gram (prev. Toncoin)): Price $0.699619 | 24h +0.98% | 7d -4.95% | RSI 30.0 | Score -1.39
+5. HBAR/USD (Hedera): Price $0.045151 | 24h +0.24% | 7d -3.70% | RSI 35.2 | Score -1.33
+6. DOGE/USD (Dogecoin): Price $0.047887 | 24h +2.17% | 7d -5.22% | RSI 25.4 | Score -0.79
+7. XAUT/USD (Tether Gold): Price $3547.85 | 24h +0.48% | 7d -2.62% | RSI 6.7 | Score -0.76
+8. SUI/USD (Sui): Price $0.566318 | 24h +1.13% | 7d -3.23% | RSI 35.8 | Score -0.61
+9. EURSAFO/USD (Spiko Amundi Overnight Swap Fund (EUR)): Price $1.082 | 24h -0.11% | 7d -0.75% | RSI 31.8 | Score -0.37
+10. LINK/USD (Chainlink): Price $7.71 | 24h +1.80% | 7d -2.89% | RSI 35.7 | Score -0.07
 
 ## Machine-Readable Feeds
 - JSON API: https://top10fx.github.io/data.json
