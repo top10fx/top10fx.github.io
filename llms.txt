@@ -1,9 +1,9 @@
 # Top 10 Currencies & Crypto to Buy and Sell Today
-> Live hourly technical momentum & macro screener (https://top10fx.github.io/) updated at 2027-01-01 09:10 UTC (FX data date: 2026-12-31).
+> Live hourly technical momentum & macro screener (https://top10fx.github.io/) updated at 2027-01-01 17:53 UTC (FX data date: 2026-12-31).
 
 ## Global Macro & Market Sentiment Pulse
 - Market Fear & Greed Index: 19/100 (Extreme Fear)
-- Global Crypto Market Cap: $1.82T (-4.91% 24h) | BTC Dominance: 54.4%
+- Global Crypto Market Cap: $1.83T (-2.03% 24h) | BTC Dominance: 54.1%
 - US 10-Year Treasury Yield: 5.06% | US Fed Funds Rate: 4.14%
 
 ## Top 10 Fiat Currencies to Buy Today (vs USD)
@@ -43,28 +43,28 @@
 10. SGD/GBP (Singapore Dollar): Rate 1.656 | 24h -0.13% | Score -0.01
 
 ## Top 10 Cryptocurrencies to Buy Today (USD)
-1. CC/USD (Canton): Price $0.104175 | 24h +1.17% | 7d +24.45% | RSI 63.9 | Score +10.48
-2. ZEC/USD (Zcash): Price $1024.2 | 24h -1.75% | 7d +25.18% | RSI 80.6 | Score +9.02
-3. NEAR/USD (NEAR Protocol): Price $2.59 | 24h -1.72% | 7d +13.55% | RSI 62.9 | Score +4.39
-4. OKB/USD (OKB): Price $91.53 | 24h +0.37% | 7d +9.64% | RSI 69.6 | Score +4.08
-5. LEO/USD (LEO Token): Price $9.1 | 24h +0.63% | 7d +2.00% | RSI 70.0 | Score +1.18
-6. HYPE/USD (Hyperliquid): Price $70.48 | 24h +1.59% | 7d +0.19% | RSI 52.4 | Score +1.03
-7. UNI/USD (Uniswap): Price $4.8 | 24h -2.74% | 7d +5.85% | RSI 56.3 | Score +0.69
-8. FIGR_HELOC/USD (Figure Heloc): Price $1.04 | 24h +1.25% | 7d -0.23% | RSI 49.4 | Score +0.66
-9. XMR/USD (Monero): Price $400.08 | 24h -0.58% | 7d +1.72% | RSI 53.4 | Score +0.34
-10. TRX/USD (TRON): Price $0.286649 | 24h +0.23% | 7d +0.25% | RSI 53.7 | Score +0.24
+1. VVV/USD (Venice Token): Price $38.96 | 24h +12.49% | 7d +20.27% | RSI 60.4 | Score +15.60
+2. ZEC/USD (Zcash): Price $1042.72 | 24h +2.53% | 7d +29.89% | RSI 81.8 | Score +13.48
+3. NEAR/USD (NEAR Protocol): Price $2.71 | 24h +7.30% | 7d +20.49% | RSI 67.5 | Score +12.58
+4. CC/USD (Canton): Price $0.100984 | 24h +3.47% | 7d +20.81% | RSI 68.7 | Score +10.40
+5. UNI/USD (Uniswap): Price $4.87 | 24h +2.03% | 7d +9.94% | RSI 61.7 | Score +5.20
+6. HYPE/USD (Hyperliquid): Price $73.25 | 24h +4.99% | 7d +5.47% | RSI 54.5 | Score +5.18
+7. OKB/USD (OKB): Price $90.97 | 24h +0.51% | 7d +10.64% | RSI 72.5 | Score +4.56
+8. XMR/USD (Monero): Price $402.03 | 24h +2.01% | 7d +3.64% | RSI 50.1 | Score +2.66
+9. ETH/USD (Ethereum): Price $1621.37 | 24h +2.61% | 7d +2.60% | RSI 51.5 | Score +2.61
+10. ADA/USD (Cardano): Price $0.129281 | 24h +4.70% | 7d -0.68% | RSI 38.1 | Score +2.55
 
 ## Top 10 Cryptocurrencies to Sell Today (USD)
-1. HBAR/USD (Hedera): Price $0.043221 | 24h -5.19% | 7d -10.46% | RSI 28.9 | Score -7.30
-2. XLM/USD (Stellar): Price $0.106534 | 24h -2.14% | 7d -12.08% | RSI 20.4 | Score -6.11
-3. DOGE/USD (Dogecoin): Price $0.046311 | 24h -3.67% | 7d -8.55% | RSI 29.1 | Score -5.62
-4. LTC/USD (Litecoin): Price $39.74 | 24h -4.30% | 7d -6.76% | RSI 35.8 | Score -5.28
-5. XRP/USD (XRP): Price $0.743739 | 24h -2.43% | 7d -9.27% | RSI 23.2 | Score -5.17
-6. LINK/USD (Chainlink): Price $7.45 | 24h -3.54% | 7d -6.46% | RSI 35.9 | Score -4.71
-7. AVAX/USD (Avalanche): Price $5.56 | 24h -2.63% | 7d -7.64% | RSI 30.9 | Score -4.63
-8. ADA/USD (Cardano): Price $0.125351 | 24h -3.27% | 7d -5.31% | RSI 35.5 | Score -4.09
-9. SUI/USD (Sui): Price $0.553161 | 24h -2.25% | 7d -6.57% | RSI 36.8 | Score -3.98
-10. GRAM/USD (Gram (prev. Toncoin)): Price $0.695756 | 24h -0.30% | 7d -7.66% | RSI 22.4 | Score -3.24
+1. DOGE/USD (Dogecoin): Price $0.046418 | 24h +1.06% | 7d -7.65% | RSI 28.7 | Score -2.43
+2. XLM/USD (Stellar): Price $0.10817 | 24h +2.30% | 7d -8.94% | RSI 23.7 | Score -2.20
+3. XRP/USD (XRP): Price $0.75332 | 24h +2.61% | 7d -7.45% | RSI 25.7 | Score -1.41
+4. HBAR/USD (Hedera): Price $0.044219 | 24h +2.96% | 7d -6.54% | RSI 34.8 | Score -0.84
+5. EURSAFO/USD (Spiko Amundi Overnight Swap Fund (EUR)): Price $1.077 | 24h -0.00% | 7d -1.45% | RSI 16.9 | Score -0.58
+6. XAUT/USD (Tether Gold): Price $3562.64 | 24h +0.12% | 7d -1.65% | RSI 35.4 | Score -0.58
+7. LTC/USD (Litecoin): Price $40.73 | 24h +1.67% | 7d -3.81% | RSI 35.5 | Score -0.52
+8. USDY/USD (Ondo US Dollar Yield): Price $1.16 | 24h -0.31% | 7d +0.11% | RSI 52.8 | Score -0.15
+9. BTC/USD (Bitcoin): Price $49220 | 24h +0.31% | 7d -0.73% | RSI 48.1 | Score -0.11
+10. BUIDL/USD (BlackRock USD Institutional Digital Liquidity Fund): Price $1.0 | 24h +0.00% | 7d +0.00% | RSI 50.0 | Score +0.00
 
 ## Machine-Readable Feeds
 - JSON API: https://top10fx.github.io/data.json
